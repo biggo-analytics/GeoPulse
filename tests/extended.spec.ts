@@ -131,6 +131,15 @@ test("catalogue searches by province and format, downloads a local dataset and l
     /^https:\/\/data\.worldpop\.org\/.*\.tif$/,
   );
   await expect(original).toHaveAttribute("target", "_blank");
+  await search.fill("GHSL CSV");
+  await expect(catalog.getByRole("status")).toContainText("พบ 3 ไฟล์");
+  const rows = page.waitForEvent("download");
+  await catalog.getByRole("link", { name: /รัศมี 500 ม\./ }).click();
+  const csv = await readFile(await (await rows).path(), "utf8");
+  expect(csv.trimEnd().split("\n")).toHaveLength(10523);
+  expect(csv).toContain(
+    "8899210200795,83,8301,830101,7.89671,98.38388,500,9225,48.93",
+  );
   await search.fill("impossible-search-9999999");
   await expect(catalog.getByRole("status")).toContainText("ไม่พบข้อมูล");
   await catalog.getByRole("button", { name: "ล้างคำค้น" }).click();
@@ -229,6 +238,9 @@ test("stacked GHSL years reproduce native cell values and radius totals around V
   await expect(table).toContainText("+19,985 ตร.ม.");
   await page.getByRole("button", { name: "250 ม.", exact: true }).click();
   await expect(table).toContainText("+6,911 ตร.ม.");
+  await expect(
+    page.getByRole("link", { name: /CSV รอบจุดบริการ/ }),
+  ).toHaveAttribute("href", "/data/overlays/250.csv");
   await page.getByRole("button", { name: "1000 ม.", exact: true }).click();
   await expect(table).toContainText("+62,967 ตร.ม.");
   await page.getByText("ความทึบแยกชั้น", { exact: true }).click();

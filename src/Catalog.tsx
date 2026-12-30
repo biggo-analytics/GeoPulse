@@ -218,6 +218,18 @@ function catalog(rows: Row[], inventory: Inventory): Section[] {
   }
   return [
     national,
+    {
+      title: "ข้อมูลซ้อนรอบจุดบริการสุขภาพทั่วประเทศ",
+      links: [250, 500, 1000].map((radius) =>
+        file(
+          "รัศมี " + radius + " ม. · 10,522 จุด",
+          "ประชากร · ต้นไม้ · สิ่งปลูกสร้าง · แสงไฟ · เศรษฐกิจจังหวัด",
+          "overlays/" + radius + ".csv",
+          "CSV",
+          "สถานบริการ ภาพดาวเทียม ความยากจน GHSL WorldPop VIIRS ESA DGA ข้อมูลซ้อน",
+        ),
+      ),
+    },
     local,
     { title: "ขอบเขตและจุดบริการแยกจังหวัด", links: geodata },
     grids,

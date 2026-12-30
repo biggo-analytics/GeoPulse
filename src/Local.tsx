@@ -351,6 +351,13 @@ function Inspector({
           {selection.length > 0 && (
             <Footprint point={point} radius={radius} selection={selection} />
           )}
+          <a
+            className="link siteExport"
+            href={"/data/overlays/" + radius + ".csv"}
+            download={"geopulse-services-" + radius + "m.csv"}
+          >
+            <Download aria-hidden /> CSV รอบจุดบริการทั้งประเทศ · {radius} ม.
+          </a>
           <small>
             นับเฉพาะช่องกริดที่มีค่าในวงกลม ไม่ตัดตามเขตปกครอง ระยะทางเป็นเส้นตรง
           </small>

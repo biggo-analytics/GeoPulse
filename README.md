@@ -74,6 +74,7 @@ Use `GET /api/v1` for the original data index, or `GET /api/v1/population?provin
 | [Poverty](docs/poverty.md) | NESDC consumption poverty rates for 2011–2025. In 2025, estimates are available for 74 provinces. |
 | [Built-up surface](docs/built.md) | Satellite-derived GHSL footprint at five-year intervals from 2000 to 2020. |
 | [Hospitals](docs/health.md) and [facilities](docs/facilities.md) | 1,093 eligible hospitals in the 2022 registry. Local uses a separate set of 10,522 verified DGA service locations from 2020. |
+| [Site overlays](docs/site-overlays.md) | Three national CSVs combine service sites, administrative areas, population, land cover, building footprints, night lights, elevation and provincial indicators. Each file covers 10,522 points. |
 | [Raster data](docs/grids.md) | ESA WorldCover 2021, WorldPop 2025, MODIS Terra, VIIRS Black Marble and terrain. Includes reproduction instructions, units and attribution. |
 | [Grid analysis](docs/grid-analysis.md) and [clustering](docs/clusters.md) | Provincial comparisons across population models and registration statistics, with diagnostics and limits. |
 | [Forecasts and policy scenarios](docs/analysis.md) | Assumptions, calculations, backtests, data governance and field validation. |

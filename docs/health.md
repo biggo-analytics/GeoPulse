@@ -1,27 +1,27 @@
-# จำนวนและพิกัดโรงพยาบาลรายจังหวัด
+# Provincial hospital counts and matched locations
 
-GeoPulse นับ **โรงพยาบาลที่ไม่ได้ระบุสังกัดเป็นเอกชน 1,093 แห่ง** ในทะเบียนที่ใช้ ครอบคลุมทั้ง 77 จังหวัด รวมกรุงเทพมหานคร ในจำนวนนี้จับคู่กับพิกัดจากอีกชุดข้อมูลได้ 875 แห่ง
+GeoPulse counts **1,093 hospitals with non-private affiliations** in the selected registry across 77 provinces, including Bangkok. Of these, 875 match an earlier public location dataset. See [the full facility catalogue](facilities.md) for coverage beyond that subset.
 
-| ข้อมูล | เจ้าของข้อมูลและรุ่น | สิทธิ์ |
+| Dataset | Publisher and vintage | License |
 | --- | --- | --- |
-| [ข้อมูลทั่วไปของโรงพยาบาล](https://data.go.th/dataset/hospital) จาก [ระบบการรับรองคุณภาพสถานพยาบาล](https://data.ha.or.th/dataset/hospital) | สถาบันรับรองคุณภาพสถานพยาบาล (องค์การมหาชน) หรือ สรพ. ข้อมูลกำกับไฟล์ระบุวันที่ปรับปรุง 5 ธันวาคม 2565 ไฟล์ CSV แก้ไขเมื่อ 12 พฤษภาคม 2566 | Creative Commons Attribution ตามที่ระบุในทะเบียน ไม่ระบุรุ่น |
-| [ข้อมูลพิกัดสถานพยาบาลของรัฐจากระบบ CITIZENinfo](https://data.go.th/dataset/health-citizeninfo) | สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน) ไฟล์ `citizeninfo_health_20200314.csv` เดือนมีนาคม 2563 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Hospital information](https://data.go.th/dataset/hospital) from the [accreditation registry](https://data.ha.or.th/dataset/hospital) | Healthcare Accreditation Institute (Public Organization), Thailand. The resource metadata gives December 5, 2022 as the data update date. The CSV was last modified on May 12, 2023. | Creative Commons Attribution, version unspecified in the catalogue |
+| [CITIZENinfo public health facility locations](https://data.go.th/dataset/health-citizeninfo) | Digital Government Development Agency (Public Organization), Thailand. The file `citizeninfo_health_20200314.csv` dates from March 2020. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-## การประมวลผล
+## Method
 
-- อ่าน CSV ฉบับเต็มจาก สรพ. 1,581 แถว กรองเฉพาะ `สถานะ = TRUE` ตัด `สังกัด = เอกชน` และ `ชนิด รพ. = ศูนย์บริการสาธารณสุข` ตรวจว่ารหัส H Code ไม่ซ้ำ จับคู่ชื่อจังหวัดกับรหัสสองหลักใน `public/data/thailand.json` และรวมยอดใน `public/data/health.json`
-- เลือกเฉพาะรายการ CITIZENinfo ที่ระบุว่าไม่พบความผิดปกติของหมุด จับคู่ชื่อภาษาไทยตรงกันเพียงรายการเดียว โดยยอมรับรูปแบบที่มีคำว่า “จังหวัด” และชื่อจังหวัดต่อท้ายด้วย ปัดพิกัดเป็นทศนิยม 5 ตำแหน่ง และตรวจว่าจุดอยู่ในขอบเขตจังหวัดของโรงพยาบาล
-- บันทึกเฉพาะพิกัดที่ผ่านเกณฑ์ใน `public/data/hospitals.json` แต่ละรายการประกอบด้วย `code` รหัสจังหวัด, `name` ชื่อโรงพยาบาล, `id` รหัส H Code ตามไฟล์ต้นทาง, `lat` ละติจูด และ `lon` ลองจิจูด
+- Read all 1,581 registry rows. Keep active entries, excluding private affiliations and public health service centers. Check for unique H Codes and join Thai province names to the two-digit codes in `public/data/thailand.json`. Write the totals to `public/data/health.json`.
+- Keep CITIZENinfo points that the source flags as free of detected anomalies. Require a unique Thai name match, allowing a province suffix. Round the coordinates to five decimal places and verify that each point falls inside the hospital's province.
+- Store only matched locations in `public/data/hospitals.json` with province `code`, Thai `name`, H Code `id`, latitude `lat` and longitude `lon`.
 
-## ข้อจำกัด
+## Interpretation
 
-ทะเบียนนี้รวมโรงพยาบาลสังกัดมหาวิทยาลัย สภากาชาดไทย และหน่วยงานอื่นด้วย เป็นข้อมูลจากระบบรับรองคุณภาพซึ่งอาจครอบคลุมสถานพยาบาลในแต่ละพื้นที่ไม่ครบ การนับใช้สถานะในทะเบียนโดยไม่มีการยืนยันว่าเปิดให้บริการในปัจจุบัน จำนวนโรงพยาบาลเพียงอย่างเดียวใช้วัดจำนวนเตียง ระยะเวลาเดินทาง คุณภาพ หรือสิทธิรับบริการของประชาชนไม่ได้ หากหารด้วยประชากรต่างปี ควรระบุปีของทั้งสองชุดข้อมูลเสมอ
+The registry includes universities, the Thai Red Cross and other organizations. It can miss facilities outside the accreditation system. The activity flag reflects the historical registry entry. Hospital counts alone cannot establish capacity, travel time, quality, patient eligibility or current availability. Report both reference years when combining datasets of different vintages.
 
-พิกัดมาจากปีก่อนทะเบียนโรงพยาบาลและครอบคลุมเพียงบางส่วน โรงพยาบาลที่จับคู่ไม่ได้ 218 แห่งยังอยู่ในยอดรวมจังหวัด ห้ามใช้จำนวนหมุดแทนจำนวนโรงพยาบาล หรือใช้ตำแหน่งเหล่านี้เพื่อนำทางในกรณีฉุกเฉิน
+The 218 unmatched hospitals remain in the provincial totals. The location subset is unsuitable for estimating totals or for emergency navigation.
 
-## สร้างข้อมูลซ้ำ
+## Rebuild
 
-ไฟล์ JSON อยู่ในโครงการแล้ว ขั้นตอนนี้ใช้เมื่อต้องการตรวจสอบหรือปรับปรุงข้อมูลโดยเฉพาะ ใช้ Python 3.12 และ Shapely 2 ในสภาพแวดล้อมแยก จากโฟลเดอร์รากของโครงการรัน
+The app ships with generated JSON. To reproduce it, use Python 3.12 with Shapely 2 in a virtual environment and run these commands at the repository root.
 
 ```sh
 python3 -m pip install 'shapely>=2,<3'
@@ -29,4 +29,4 @@ python3 scripts/health.py
 git diff -- public/data/health.json public/data/hospitals.json
 ```
 
-สคริปต์ตรวจ SHA-256 ของ CSV ทั้งสองไฟล์ก่อนเขียนผล หากแหล่งข้อมูลเปลี่ยนให้ตรวจรุ่น สัญญาอนุญาต โครงสร้าง และจำนวนรายการใหม่ก่อนนำมาใช้
+The importer checks both source files against pinned SHA-256 digests. When updating the upstream release, review the vintage, license, schema and expected totals before accepting a new snapshot.

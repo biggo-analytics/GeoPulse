@@ -7,7 +7,15 @@ import {
   type Row,
 } from "./model.ts";
 
+type Context = {
+  cover: Record<string, { tree: number; built: number }>;
+  nationalPoverty: Row["poverty"];
+};
+
 const measures = {
+  poverty: ["คนจน", "ความยากจน", "ยากจน", "poverty", "จนที่สุด"],
+  tree: ["ไม้ยืนต้น", "พื้นที่ป่า", "ป่าไม้", "ต้นไม้", "เรือนยอดไม้", "treecover"],
+  built: ["สิ่งปลูกสร้าง", "พื้นที่ก่อสร้าง", "พื้นที่อาคาร", "built", "ghsl"],
   light: ["แสงไฟ", "แสงกลางคืน", "สว่าง", "nightlight"],
   access: ["ต่อโรงพยาบาล", "ต่อรพ", "การเข้าถึง"],
   density: ["ความหนาแน่น", "หนาแน่น", "แออัด", "ต่อตารางกิโลเมตร", "density"],
@@ -48,6 +56,7 @@ function normalize(text: string) {
   return text
     .toLowerCase()
     .replace(/[๐-๙]/g, (digit) => String(digit.charCodeAt(0) - 0xe50))
+    .replace(/(?:ปี\s*|พ\.?ศ\.?\s*)([4-9]\d)(?!\d)/g, "ปี25$1")
     .replace(/พ\.?ศ\.?(?=\s*\d)|ค\.?ศ\.?(?=\s*\d)/g, "")
     .replace(/[\s.,?]/g, "");
 }
@@ -106,13 +115,14 @@ function places(q: string, rows: Row[]) {
 }
 
 const help =
-  "ถามได้จากข้อมูลรายจังหวัดเรื่องประชากร จำนวนบ้าน พื้นที่ ความหนาแน่น โรงพยาบาล และ GPP เช่น “เชียงใหม่มีประชากรกี่คน ปี 2568” หรือ “5 จังหวัดที่มีประชากรมากที่สุด”";
+  "ถามได้จากข้อมูลรายจังหวัดเรื่องประชากร จำนวนบ้าน พื้นที่ ความหนาแน่น โรงพยาบาล GPP ความยากจน พื้นที่สิ่งปลูกสร้าง และไม้ยืนต้น เช่น “เชียงใหม่มีประชากรกี่คน ปี 2568” หรือ “5 จังหวัดที่มีประชากรมากที่สุด”";
 
 export function answer(
   question: string,
   rows: Row[],
   year: number,
   current?: string,
+  context?: Context,
 ): string {
   const q = normalize(question.slice(0, 500));
   if (!q || !rows.length) return help;
@@ -124,7 +134,7 @@ export function answer(
     return "ข้อมูลนี้รองรับระดับจังหวัดและทั่วประเทศเท่านั้น " + help;
   }
   if (
-    /คาดการณ์|ทำนาย|พยากรณ์|ทำไม|สาเหตุ|รายได้|อายุ|เด็ก|เกิดใหม่|ย้ายถิ่น|คนจน|ตกงาน|เตียง|เอกชน|ครัวเรือน/.test(
+    /คาดการณ์|ทำนาย|พยากรณ์|ทำไม|สาเหตุ|รายได้|อายุ|เด็ก|เกิดใหม่|ย้ายถิ่น|ตกงาน|เตียง|เอกชน|ครัวเรือน/.test(
       q,
     )
   ) {
@@ -153,6 +163,8 @@ export function answer(
       ? "pop"
       : undefined);
   if (!key) return help;
+  if (/ปี\d{1,3}(?!\d)/.test(q))
+    return "กรุณาระบุปี พ.ศ. หรือ ค.ศ. 4 หลัก เช่น 2568 หรือ 2025";
 
   const years = [
     ...new Set(
@@ -160,18 +172,40 @@ export function answer(
     ),
   ].sort((a, b) => a - b);
   if (years.length > 2) return "เปรียบเทียบได้ครั้งละสองปี กรุณาระบุปีเริ่มต้นและปีสิ้นสุด";
-  const metric = key === "hospitals" ? "access" : key === "area" ? "pop" : key;
-  const available = period(metric);
+  if (key === "poverty" && /กี่คน|จำนวนคนจน|จำนวนผู้ยากจน|กี่ครอบครัว/.test(q)) {
+    return "สศช. เผยแพร่สัดส่วนคนจนเป็นร้อยละในชุดข้อมูลนี้ ไม่สามารถนำไปคูณกับยอดทะเบียนเพื่อหาจำนวนคนได้";
+  }
+  const isCover =
+    key === "tree" ||
+    (key === "built" &&
+      (/worldcover|esa|ภาพดาวเทียม/.test(q) ||
+        (!growth && /สัดส่วน|ร้อยละ|เปอร์เซ็นต์|%/.test(q))));
+  if (isCover && !context?.cover) return "ยังไม่มีข้อมูล ESA WorldCover สำหรับคำถามนี้";
+  const metric =
+    key === "hospitals"
+      ? "access"
+      : key === "area" || key === "tree"
+        ? "pop"
+        : key;
+  const available = isCover ? [2021] : period(metric);
+  if (isCover && /ตรกม|ตารางกิโลเมตร|กี่ไร่/.test(q))
+    return "ESA WorldCover ปี 2564 ในระบบแสดงสัดส่วนพื้นที่เป็นร้อยละ ลองถามสัดส่วนพื้นที่ไม้ยืนต้นหรือสิ่งปลูกสร้าง";
   const latest = available.at(-1)!;
   const end =
-    years.at(-1) ?? (available.length === 1 ? latest : Math.min(year, latest));
-  const start = years.length === 2 ? years[0] : growth ? end - 1 : undefined;
+    years.at(-1) ??
+    (available.includes(year) && !q.includes("ล่าสุด") ? year : latest);
+  const interval = key === "built" && !isCover && !/ปีก่อน|ปีที่แล้ว/.test(q) ? 5 : 1;
+  const start =
+    years.length === 2 ? years[0] : growth ? end - interval : undefined;
   if (key === "area" && start !== undefined)
     return "พื้นที่ในระบบใช้ขอบเขตจังหวัดชุดเดียว จึงเทียบต่างปีไม่ได้";
   if (
     !available.includes(end) ||
     (start !== undefined && !available.includes(start))
   ) {
+    if (isCover) return "ภาพ ESA WorldCover มีเฉพาะปี 2564 จึงเทียบต่างปีไม่ได้";
+    if (key === "built")
+      return `พื้นที่สิ่งปลูกสร้างของ JRC มีเฉพาะปี พ.ศ. ${available.map(thYear).join(", ")}`;
     if (available.length === 1)
       return `${key === "hospitals" ? "จำนวนโรงพยาบาล" : metrics[metric][0]} มีเฉพาะปี ${thYear(latest)} จึงเทียบต่างปีไม่ได้`;
     return `ไม่มีข้อมูลปีที่ขอ ช่วงปีที่มีคือ พ.ศ. ${thYear(available[0])}–${thYear(latest)}`;
@@ -194,9 +228,26 @@ export function answer(
   if (!targets.length && q.includes("จังหวัดนี้"))
     return "เลือกจังหวัดบนแผนที่หรือระบุชื่อจังหวัดในคำถาม";
 
-  const percent = start !== undefined && /อัตรา|ร้อยละ|เปอร์เซ็นต์|%|โตเร็ว/.test(q);
+  const percent =
+    key !== "poverty" &&
+    start !== undefined &&
+    /อัตรา|ร้อยละ|เปอร์เซ็นต์|%|โตเร็ว/.test(q);
   const perCapita = key === "gpp" && /ต่อคน|ต่อหัว/.test(q);
+  const coverSource =
+    "ESA WorldCover (2564)" +
+    (!targets.length && !ranking
+      ? " · ค่าเฉลี่ยถ่วงน้ำหนักตามเนื้อที่จังหวัดโดยประมาณ"
+      : "");
   const [label, unit, source] = {
+    poverty: [
+      "สัดส่วนคนจนด้านรายจ่าย",
+      "%",
+      "สศช. · สำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน",
+    ],
+    built: isCover
+      ? ["สัดส่วนพื้นที่สิ่งปลูกสร้าง", "%", coverSource]
+      : ["พื้นที่สิ่งปลูกสร้างโดยประมาณ", "ตร.กม.", "JRC · GHS-BUILT-S"],
+    tree: ["สัดส่วนพื้นที่ไม้ยืนต้น", "%", coverSource + " · อาจรวมพื้นที่เพาะปลูกไม้ยืนต้น"],
     pop: [
       sex === 0 ? "ประชากรชาย" : sex === 1 ? "ประชากรหญิง" : "ประชากรตามทะเบียน",
       "คน",
@@ -224,7 +275,19 @@ export function answer(
     ],
     area: ["พื้นที่โดยประมาณ", "ตร.กม.", "OpenGISData-Thailand"],
   }[key];
+  const changeUnit = unit === "%" ? "จุดเปอร์เซ็นต์" : unit;
   function read(row: Row, y: number) {
+    if (isCover && context) {
+      const field = key === "tree" ? "tree" : "built";
+      if (row.code === "TH")
+        return (
+          rows.reduce(
+            (sum, r) => sum + r.area * context.cover[r.code]?.[field],
+            0,
+          ) / row.area
+        );
+      return context.cover[row.code]?.[field] ?? NaN;
+    }
     if (key === "hospitals") return row.health;
     if (key === "area") return row.area;
     if (key === "pop" && sex !== undefined) return row.pop[y][sex];
@@ -234,13 +297,26 @@ export function answer(
   function result(row: Row) {
     const now = read(row, end);
     const then = start === undefined ? undefined : read(row, start);
+    const missing: number[] = [];
+    if (start !== undefined && !Number.isFinite(then)) missing.push(start);
+    if (!Number.isFinite(now)) missing.push(end);
+    if (missing.length) {
+      const cause =
+        key === "poverty" && missing.some((y) => row.poverty?.[y] === null)
+          ? "ไม่มีการเผยแพร่"
+          : "ไม่มีข้อมูล";
+      return {
+        score: NaN,
+        text: `${cause}ปี ${missing.map(thYear).join(", ")}`,
+      };
+    }
     const diff = then === undefined ? now : now - then;
     const score = percent && then !== undefined ? (diff / then) * 100 : diff;
     const change = diff > 0 ? "เพิ่มขึ้น" : diff < 0 ? "ลดลง" : "เท่าเดิม";
     const delta =
       then === undefined
         ? ""
-        : ` (${change} ${display.format(Math.abs(score))}${percent ? "%" : " " + unit})`;
+        : ` (${change} ${display.format(Math.abs(score))}${percent ? "%" : " " + changeUnit})`;
     const before = then === undefined ? "" : display.format(then) + " → ";
     const sexes =
       key === "pop" &&
@@ -264,6 +340,7 @@ export function answer(
     const ascending = /น้อย|ต่ำ|เล็ก|ลดลง|ลดมาก|หดตัว|bottom/.test(q);
     const rank = rows
       .map((row) => ({ row, ...result(row) }))
+      .filter((item) => Number.isFinite(item.score))
       .sort((a, b) => (ascending ? 1 : -1) * (a.score - b.score));
     const limit = Number(
       q
@@ -281,14 +358,21 @@ export function answer(
       (item) =>
         `${rank.findIndex((r) => r.score === item.score) + 1}. ${item.row.name} ${item.text}`,
     );
+    for (const row of targets)
+      if (!rank.some((item) => item.row === row))
+        lines.push(`${row.name} ${result(row).text}`);
+    if (!lines.length) lines.push("ไม่มีข้อมูลที่ใช้จัดอันดับได้");
+    if (rank.length < rows.length)
+      lines.push(`มีข้อมูลครบ ${rank.length} จาก ${rows.length} จังหวัด`);
     return `${title} เรียงจาก${ascending ? "น้อย" : "มาก"}\n${lines.join("\n")}${footer}`;
   }
   const lines = targets.length
     ? targets.map((row) => `${row.name} ${result(row).text}`)
-    : [`ทั่วประเทศ ${result(combine(rows)).text}`];
+    : [`ทั่วประเทศ ${result(combine(rows, context?.nationalPoverty)).text}`];
   if (targets.length === 2 && start === undefined) {
     const difference = Math.abs(read(targets[0], end) - read(targets[1], end));
-    lines.push(`ต่างกัน ${display.format(difference)} ${unit}`);
+    if (Number.isFinite(difference))
+      lines.push(`ต่างกัน ${display.format(difference)} ${changeUnit}`);
   }
   return `${title}\n${lines.join("\n")}${footer}`;
 }

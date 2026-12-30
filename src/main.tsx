@@ -1,3 +1,8 @@
+import { lazy, Suspense } from "react";
+
+import { Catalog } from "./Catalog.tsx";
+import { ScanSearch } from "lucide-react";
+const Local = lazy(() => import("./Local.tsx"));
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import {
@@ -12,6 +17,7 @@ import {
   Layers,
   X,
   ChevronDown,
+  ChevronRight,
   Check,
   ArrowUpRight,
   Send,
@@ -64,6 +70,31 @@ const initialMetric: Record<Mode, Metric> = {
 const layers: Metric[] = ["pop", "density", "houses", "gpp", "access", "light"];
 const latest = (m: Metric) => period(m).at(-1)!;
 const sources = [
+  [
+    "ความยากจน • 2554–2568",
+    "สศช. ตาราง 1.5 และ 1.2 พื้นที่ที่ตัวอย่างไม่เพียงพอไม่มีค่า",
+    "https://www.nesdc.go.th/?p=74805&ddl=124197",
+  ],
+  [
+    "พื้นที่สิ่งปลูกสร้าง • 2543–2563",
+    "JRC GHS-BUILT-S R2023A • CC BY 4.0",
+    "https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA",
+  ],
+  [
+    "สิ่งปกคลุมดิน • 2564",
+    "ESA WorldCover 2021 v200 • Sentinel-1 และ Sentinel-2 • CC BY 4.0",
+    "https://doi.org/10.5281/zenodo.7254221",
+  ],
+  [
+    "กริดประชากร • 2568",
+    "WorldPop R2025A • กริดค่าประมาณ • CC BY 4.0",
+    "https://www.worldpop.org/",
+  ],
+  [
+    "ขอบเขตท้องถิ่น",
+    "GeoThai และ RTSD/OCHA • CC BY 3.0 IGO และ GeoThai/data • CC BY 4.0",
+    "https://github.com/GeoThai/boundaries",
+  ],
   [
     "ประชากรและบ้าน • 2554–2568",
     "ทะเบียนราษฎร กรมการปกครอง ตรวจยอดปี 2568 กับการเคหะแห่งชาติ จำนวนผู้มีชื่อในทะเบียนอาจต่างจากจำนวนผู้อาศัยจริง",
@@ -135,12 +166,16 @@ function Modal({
   );
 }
 function Assistant({
+  cover,
+  nationalPoverty,
   rows,
   selected,
   year,
 }: {
   rows: Row[];
   selected: string;
+  cover: Data["cover"];
+  nationalPoverty: Row["poverty"];
   year: number;
 }) {
   const [log, update] = useState<string[]>([]);
@@ -148,7 +183,11 @@ function Assistant({
   const thread = useRef<HTMLDivElement>(null);
   function ask(s: string) {
     if (s.trim()) {
-      update([...log, s.trim(), answer(s, rows, year, selected)]);
+      update([
+        ...log,
+        s.trim(),
+        answer(s, rows, year, selected, { cover, nationalPoverty }),
+      ]);
       type("");
     }
   }
@@ -168,6 +207,8 @@ function Assistant({
             "เปรียบเทียบประชากรเชียงใหม่กับภูเก็ต",
             "GPP ชลบุรี ปี 2567",
             "จังหวัดไหนมีโรงพยาบาลมากที่สุด",
+            "จังหวัดไหนมีสัดส่วนคนจนมากที่สุด",
+            "จังหวัดไหนมีไม้ยืนต้นมากที่สุด",
           ].map((a) => (
             <button className="prompt" key={a} onClick={() => ask(a)}>
               {a}
@@ -311,7 +352,11 @@ function SearchBox({
     </div>
   );
 }
-function App({ data: { features, rows } }: { data: Data }) {
+function App({
+  data: { features, rows, cover, nationalPoverty },
+}: {
+  data: Data;
+}) {
   const [view] = useState(() => {
     const state = new URLSearchParams(location.hash.slice(1));
     const mode =
@@ -321,7 +366,7 @@ function App({ data: { features, rows } }: { data: Data }) {
       mode === "Atlas"
         ? ["pop", "density", "houses"]
         : mode === "Signals"
-          ? ["gpp", "light", "growth"]
+          ? ["gpp", "light", "growth", "built", "poverty"]
           : [initialMetric[mode]];
     const metric =
       available.find((m) => m === state.get("layer")) ?? initialMetric[mode];
@@ -345,6 +390,9 @@ function App({ data: { features, rows } }: { data: Data }) {
       params,
     };
   });
+  const [local, explore] = useState(
+    () => new URLSearchParams(location.hash.slice(1)).get("view") === "local",
+  );
   const [mode, tab] = useState<Mode>(view.mode),
     [metric, layer] = useState<Metric>(view.metric),
     [year, setYear] = useState(view.year);
@@ -401,12 +449,17 @@ function App({ data: { features, rows } }: { data: Data }) {
       layer: metric,
       year: String(year),
     });
+    if (local) paramsURL.set("view", "local");
     if (selected) paramsURL.set("province", selected);
     if (metric === "policy")
       for (const [name, v] of Object.entries(params))
         paramsURL.set(name, String(v));
     const atHome =
-      !selected && mode === "Atlas" && metric === "pop" && year === 2025;
+      !local &&
+      !selected &&
+      mode === "Atlas" &&
+      metric === "pop" &&
+      year === 2025;
     const timer = setTimeout(
       () =>
         history.replaceState(
@@ -417,14 +470,19 @@ function App({ data: { features, rows } }: { data: Data }) {
       120,
     );
     return () => clearTimeout(timer);
-  }, [mode, metric, year, selected, params]);
-  const country = useMemo(() => combine(rows), [rows]);
+  }, [mode, metric, year, selected, params, local]);
+  const country = useMemo(
+    () => combine(rows, nationalPoverty),
+    [rows, nationalPoverty],
+  );
   const region = rows.find((r) => r.code === selected) ?? country;
   const scenario = useMemo(() => simulate(rows, params), [rows, params]);
   const values = Object.fromEntries(
     rows.map((r) => [r.code, value(r, metric, year, scenario.allocation)]),
   );
-  const ranking = [...rows].sort((a, b) => values[b.code] - values[a.code]);
+  const ranking = rows
+    .filter((r) => Number.isFinite(values[r.code]))
+    .sort((a, b) => values[b.code] - values[a.code]);
   function select(code: string, fly = false) {
     set(code);
     show("");
@@ -438,10 +496,14 @@ function App({ data: { features, rows } }: { data: Data }) {
     sidebar.current?.scrollTo(0, 0);
   }
   function change(m: Metric, next: Mode) {
+    explore(false);
     tab(next);
     layer(m);
     setYear(
-      period(m).includes(year) && mode === next && period(metric).length > 1
+      period(m).includes(year) &&
+        mode === next &&
+        next !== "Signals" &&
+        period(metric).length > 1
         ? year
         : latest(m),
     );
@@ -455,9 +517,22 @@ function App({ data: { features, rows } }: { data: Data }) {
   }
   function download() {
     const url = URL.createObjectURL(
-      new Blob([csv(ranking, metric, year, params)], {
-        type: "text/csv;charset=utf-8",
-      }),
+      new Blob(
+        [
+          csv(
+            [
+              ...ranking,
+              ...rows.filter((r) => !Number.isFinite(values[r.code])),
+            ],
+            metric,
+            year,
+            params,
+          ),
+        ],
+        {
+          type: "text/csv;charset=utf-8",
+        },
+      ),
     );
     const a = document.createElement("a");
     a.href = url;
@@ -487,8 +562,8 @@ function App({ data: { features, rows } }: { data: Data }) {
             const Icon = tabs[t];
             return (
               <button
-                className={mode === t ? "active" : ""}
-                aria-pressed={mode === t}
+                className={!local && mode === t ? "active" : ""}
+                aria-pressed={!local && mode === t}
                 key={t}
                 onClick={() => {
                   change(initialMetric[t], t);
@@ -500,6 +575,20 @@ function App({ data: { features, rows } }: { data: Data }) {
               </button>
             );
           })}
+          <button
+            className={local ? "active" : ""}
+            title="สำรวจพื้นที่"
+            aria-pressed={local}
+            onClick={() => {
+              change("pop", "Atlas");
+              setYear(2025);
+              set(selected || "10");
+              explore(true);
+            }}
+          >
+            <ScanSearch />
+            Local
+          </button>
         </nav>
         <div className="actions">
           <button
@@ -521,177 +610,214 @@ function App({ data: { features, rows } }: { data: Data }) {
           </button>
         </div>
       </header>
-      <main>
-        <MapView
-          {...{
-            features,
-            rows,
-            values,
-            metric,
-            select,
-            selected,
-            expanded,
-            reset,
-            focus,
-          }}
-          toggle={() => {
-            expand(!expanded);
-            list(expanded && !mobile);
-            open(false);
-          }}
-          hospitals={mode === "Access" && locations ? sites : []}
-          showLegend={!mobile && !expanded}
-        />
-        {!expanded && (
-          <>
-            <SearchBox rows={rows} choose={(c) => select(c, true)} />
-            <aside key={mode} className={drawer ? "shown" : ""} ref={sidebar}>
-              {mobile && (
-                <button className="closeDrawer" onClick={() => open(false)}>
-                  <ArrowLeft size={16} /> กลับไปแผนที่
+      {local ? (
+        <Suspense fallback={<div className="loading">กำลังเตรียมแผนที่…</div>}>
+          <Local
+            rows={rows}
+            code={selected || "10"}
+            go={set}
+            exit={() => {
+              explore(false);
+              select("");
+            }}
+            downloads={() => show("แหล่งข้อมูล")}
+          />
+        </Suspense>
+      ) : (
+        <main>
+          <MapView
+            {...{
+              features,
+              rows,
+              values,
+              metric,
+              select,
+              selected,
+              expanded,
+              reset,
+              focus,
+            }}
+            toggle={() => {
+              expand(!expanded);
+              list(expanded && !mobile);
+              open(false);
+            }}
+            hospitals={mode === "Access" && locations ? sites : []}
+            showLegend={!mobile && !expanded}
+          />
+          {!expanded && (
+            <>
+              <SearchBox rows={rows} choose={(c) => select(c, true)} />
+              <aside key={mode} className={drawer ? "shown" : ""} ref={sidebar}>
+                {mobile && (
+                  <button className="closeDrawer" onClick={() => open(false)}>
+                    <ArrowLeft size={16} /> กลับไปแผนที่
+                  </button>
+                )}
+                {selected && (
+                  <button
+                    className="drill panel"
+                    onClick={() => {
+                      change("pop", "Atlas");
+                      setYear(2025);
+                      explore(true);
+                    }}
+                  >
+                    <ScanSearch size={16} />
+                    สำรวจตำบลและภาพดาวเทียม
+                    <ChevronRight size={16} />
+                  </button>
+                )}
+                <Panels
+                  onSignal={(m) => change(m, "Signals")}
+                  {...{
+                    mode,
+                    region,
+                    rows,
+                    year,
+                    metric,
+                    values,
+                    ranking,
+                    setYear,
+                    params,
+                    setParams,
+                    scenario,
+                    locations,
+                  }}
+                  toggleLocations={() => toggle(!locations)}
+                  select={(c) => select(c, true)}
+                  all={() => {
+                    show("อันดับจังหวัด");
+                    sort(false);
+                  }}
+                />
+                {mode === "Access" && err && (
+                  <p role="alert">โหลดพิกัดไม่สำเร็จ กรุณาลองใหม่</p>
+                )}
+              </aside>
+              {mobile && !drawer && (
+                <button
+                  className="mobileSummary panel"
+                  aria-label={
+                    mode === "Policy Lab" ? "จำลองงบประมาณ" : region.name
+                  }
+                  onClick={() => {
+                    open(true);
+                    list(false);
+                  }}
+                >
+                  <BarChart3 size={17} />
+                  <span>
+                    {mode === "Policy Lab" ? "จำลองงบประมาณ" : region.name}
+                    {mode !== "Policy Lab" && (
+                      <b>
+                        {fmt(value(region, metric, year), metric)}{" "}
+                        {metrics[metric][1]}
+                      </b>
+                    )}
+                  </span>
+                  <ChevronUp size={15} />
                 </button>
               )}
-              <Panels
-                {...{
-                  mode,
-                  region,
-                  rows,
-                  year,
-                  metric,
-                  values,
-                  ranking,
-                  setYear,
-                  params,
-                  setParams,
-                  scenario,
-                  locations,
-                }}
-                toggleLocations={() => toggle(!locations)}
-                select={(c) => select(c, true)}
-                all={() => {
-                  show("อันดับจังหวัด");
-                  sort(false);
-                }}
-              />
-              {mode === "Access" && err && (
-                <p role="alert">โหลดพิกัดไม่สำเร็จ กรุณาลองใหม่</p>
-              )}
-            </aside>
-            {mobile && !drawer && (
-              <button
-                className="mobileSummary panel"
-                aria-label={
-                  mode === "Policy Lab" ? "จำลองงบประมาณ" : region.name
-                }
-                onClick={() => {
-                  open(true);
-                  list(false);
-                }}
-              >
-                <BarChart3 size={17} />
-                <span>
-                  {mode === "Policy Lab" ? "จำลองงบประมาณ" : region.name}
-                  {mode !== "Policy Lab" && (
-                    <b>
-                      {fmt(value(region, metric, year), metric)}{" "}
-                      {metrics[metric][1]}
-                    </b>
-                  )}
-                </span>
-                <ChevronUp size={15} />
-              </button>
-            )}
-            <div className={"panel layers " + (catalog ? "" : "closed")}>
-              <button
-                className="between"
-                aria-expanded={catalog}
-                aria-label="ชั้นข้อมูล"
-                onClick={() => {
-                  list(!catalog);
-                  if (mobile) open(false);
-                }}
-              >
-                <h3>
-                  {catalog ? (
-                    <>
-                      <Layers />
-                      ชั้นข้อมูล
-                    </>
-                  ) : (
-                    <>
-                      {mobile ? (
+              <div className={"panel layers " + (catalog ? "" : "closed")}>
+                <button
+                  className="between"
+                  aria-expanded={catalog}
+                  aria-label="ชั้นข้อมูล"
+                  onClick={() => {
+                    list(!catalog);
+                    if (mobile) open(false);
+                  }}
+                >
+                  <h3>
+                    {catalog ? (
+                      <>
                         <Layers />
-                      ) : (
-                        <>
-                          <Active />
-                          {metrics[metric][0]}
-                        </>
-                      )}
-                    </>
-                  )}
-                </h3>
-                {!mobile || catalog ? (
-                  catalog ? (
-                    <ChevronUp />
-                  ) : (
-                    <ChevronDown />
-                  )
-                ) : null}
-              </button>
-              {catalog && (
-                <div>
-                  {(mode === "Signals"
-                    ? [...layers, "growth" as const]
-                    : layers
-                  ).map((m) => {
-                    const Icon = icons[m];
-                    return (
-                      <button
-                        key={m}
-                        aria-pressed={metric === m}
-                        className={metric === m ? "enabled" : ""}
-                        onClick={() =>
-                          change(
-                            m,
-                            m === "access"
-                              ? "Access"
-                              : m === "growth" || m === "gpp" || m === "light"
-                                ? "Signals"
-                                : "Atlas",
-                          )
-                        }
-                      >
-                        <Icon size={17} color={metrics[m][3]} />
-                        {metrics[m][0]}
-                        {metric === m && <Check size={16} />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-            <Timeline
-              key={metric}
-              year={year}
-              metric={metric}
-              change={setYear}
-            />
-          </>
-        )}
-        <button className="credit" onClick={() => show("แหล่งข้อมูล")}>
-          <Info size={12} /> Natural Earth · Mapzen · NASA · OpenGISData-TH
-        </button>
-      </main>
+                        ชั้นข้อมูล
+                      </>
+                    ) : (
+                      <>
+                        {mobile ? (
+                          <Layers />
+                        ) : (
+                          <>
+                            <Active />
+                            {metrics[metric][0]}
+                          </>
+                        )}
+                      </>
+                    )}
+                  </h3>
+                  {!mobile || catalog ? (
+                    catalog ? (
+                      <ChevronUp />
+                    ) : (
+                      <ChevronDown />
+                    )
+                  ) : null}
+                </button>
+                {catalog && (
+                  <div>
+                    {(mode === "Signals"
+                      ? [...layers, "growth" as const]
+                      : layers
+                    ).map((m) => {
+                      const Icon = icons[m];
+                      return (
+                        <button
+                          key={m}
+                          aria-pressed={metric === m}
+                          className={metric === m ? "enabled" : ""}
+                          onClick={() =>
+                            change(
+                              m,
+                              m === "access"
+                                ? "Access"
+                                : m === "growth" || m === "gpp" || m === "light"
+                                  ? "Signals"
+                                  : "Atlas",
+                            )
+                          }
+                        >
+                          <Icon size={17} color={metrics[m][3]} />
+                          {metrics[m][0]}
+                          {metric === m && <Check size={16} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+              <Timeline
+                key={metric}
+                year={year}
+                metric={metric}
+                change={setYear}
+              />
+            </>
+          )}
+          <button className="credit" onClick={() => show("แหล่งข้อมูล")}>
+            <Info size={12} /> Natural Earth · Mapzen · NASA · OpenGISData-TH
+          </button>
+        </main>
+      )}
       {modal && (
         <Modal title={modal} close={close}>
           {modal === "AI Assistant" ? (
-            <Assistant rows={rows} selected={selected} year={year} />
+            <Assistant
+              cover={cover}
+              nationalPoverty={nationalPoverty}
+              rows={rows}
+              selected={selected}
+              year={year < 2011 ? 2025 : year}
+            />
           ) : modal === "แหล่งข้อมูล" ? (
             <>
               <p>
-                ชุดข้อมูลสถิติรายปีระดับจังหวัด • สีบนแผนที่แบ่งตามอันดับ 7 กลุ่ม ยกเว้น Policy
-                Lab ที่แบ่งตามจำนวนหน่วยบริการ
+                คลังข้อมูลและแผนที่ • สีบนแผนที่แบ่งตามอันดับ 7 กลุ่ม ยกเว้น Policy Lab
+                ที่แบ่งตามจำนวนหน่วยบริการ
               </p>
+              <Catalog rows={rows} />
               {sources.map(([title, detail, url]) => (
                 <div className="source" key={title}>
                   <a href={url} target="_blank" rel="noreferrer">

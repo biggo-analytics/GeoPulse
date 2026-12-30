@@ -1,0 +1,118 @@
+.gpCatalog {
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+}
+.gpCatalog > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #050d1d88;
+  border: 1px solid #ffffff23;
+  border-radius: 10px;
+  color: var(--muted);
+  padding: 0 11px;
+  margin: 12px 0 7px;
+}
+.gpCatalog > div:focus-within {
+  border-color: var(--teal);
+}
+.gpCatalog input {
+  color: #ecf5ff;
+  outline: none;
+  flex: 1;
+  height: 42px;
+  font-size: 16px;
+}
+.gpCatalog input::placeholder {
+  font-size: 14px;
+  color: var(--muted);
+}
+.gpCatalog > small {
+  display: block;
+  margin-bottom: 12px;
+}
+.gpCatalog details {
+  margin: 6px 0;
+  border-radius: 10px;
+  background: #ffffff06;
+  border: 1px solid var(--line);
+  overflow: clip;
+}
+.gpCatalog summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 500;
+  list-style: none;
+}
+.gpCatalog summary::-webkit-details-marker {
+  display: none;
+}
+.gpCatalog summary svg {
+  flex: none;
+  color: var(--muted);
+  transform: rotate(-90deg);
+}
+.gpCatalog summary span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--teal);
+  background: #40e1ea11;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.gpCatalog details[open] summary {
+  color: var(--teal);
+  background: #40e1ea0b;
+}
+.gpCatalog details[open] summary svg {
+  transform: none;
+  color: currentColor;
+}
+.gpCatalog a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #e6edfc;
+}
+.gpCatalog a span:first-child {
+  overflow-wrap: anywhere;
+}
+.gpCatalog a span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--teal);
+}
+.gpCatalog small {
+  display: block;
+  font-size: 11.5px;
+  margin-top: 2px;
+  line-height: 1.55;
+}
+.gpCatalog button {
+  min-height: 40px;
+  color: var(--teal);
+  font-size: 13px;
+}
+.gpCatalog details button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.gpCatalog details :is(a, summary, button):hover {
+  background: #40e1ea09;
+  color: var(--teal);
+}
+.gpCatalog details :focus-visible {
+  outline-offset: -2px;
+}

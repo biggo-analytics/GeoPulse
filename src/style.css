@@ -1491,3 +1491,40 @@ form button {
     border-top: 0;
   }
 }
+@media (min-width: 801px) {
+  header {
+    gap: clamp(12px, 3.4vw, 55px);
+  }
+  nav {
+    gap: clamp(2px, 0.85vw, 18px);
+  }
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  header {
+    gap: 14px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 0 7px;
+  }
+}
+@media (min-width: 801px) and (max-width: 920px) {
+  nav button svg {
+    display: none;
+  }
+  .actions button {
+    width: 30px;
+  }
+  header {
+    gap: 8px;
+  }
+}
+.drill {
+  color: var(--teal);
+  padding: 11px;
+  font-size: 13px;
+  border-radius: 11px;
+  flex: none;
+}

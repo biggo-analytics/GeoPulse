@@ -17,6 +17,12 @@ const houses = load<Record<string, Row["houses"]>>("houses");
 const health = load<Record<string, number>>("health");
 const gpp = load<Record<string, Row["gpp"]>>("gpp");
 const light = load<Record<string, number>>("brightness");
+const built = load<Record<string, Row["built"]>>("built");
+const poverty = load<Record<string, Row["poverty"]>>("poverty");
+const extra = {
+  cover: load<Record<string, { tree: number; built: number }>>("grids/cover"),
+  nationalPoverty: poverty.TH,
+};
 const rows: Row[] = load<{ features: Province[] }>("thailand").features.map(
   ({ properties: p }) => ({
     ...p,
@@ -25,9 +31,11 @@ const rows: Row[] = load<{ features: Province[] }>("thailand").features.map(
     health: health[p.code],
     gpp: gpp[p.code],
     light: light[p.code],
+    built: built[p.code],
+    poverty: poverty[p.code],
   }),
 );
-const ask = (q: string, code?: string) => answer(q, rows, 2025, code);
+const ask = (q: string, code?: string) => answer(q, rows, 2025, code, extra);
 
 test("answers the suggested prompts with dates, units and sources", () => {
   assert.match(
@@ -88,4 +96,54 @@ test("shows sex breakdowns, respects fixed-date measures and explains missing se
   assert.match(ask("ประชากรจังหวัดนี้"), /เลือกจังหวัด/);
   assert.match(ask("ประชากรจังหวัดสมมติ", "50"), /ไม่พบชื่อจังหวัด/);
   assert.match(ask("ประชากรจังหวัดนี้", "50"), /เชียงใหม่ 1,798,588 คน/);
+});
+
+test("uses published poverty estimates and percentage points without imputing suppressed cells", () => {
+  assert.match(ask("สัดส่วนคนจนทั่วประเทศ ปี 2568", "10"), /ทั่วประเทศ 3.27 %/);
+  assert.match(ask("เปรียบเทียบสัดส่วนคนจนปี 2567 กับ 2568"), /ลดลง 1.59 จุดเปอร์เซ็นต์/);
+  assert.match(ask("ความยากจนของภูเก็ต 2568"), /ภูเก็ต ไม่มีการเผยแพร่ปี 2568/);
+  assert.match(ask("สัดส่วนคนจนปี 2562 นนทบุรี"), /นนทบุรี 0.22 %/);
+  const comparison = ask("สัดส่วนคนจน นนทบุรี เทียบ กรุงเทพฯ");
+  assert.match(comparison, /นนทบุรี ไม่มีการเผยแพร่ปี 2568\nกรุงเทพมหานคร 0.34 %/);
+  assert.doesNotMatch(comparison, /ต่างกัน|NaN/);
+  assert.match(ask("สัดส่วนคนจนภูเก็ต 2567–2568"), /ไม่มีการเผยแพร่ปี 2568/);
+  assert.match(
+    ask("จังหวัดไหนมีสัดส่วนคนจนมากที่สุด"),
+    /1. แม่ฮ่องสอน 25.37 %\nมีข้อมูลครบ 74 จาก 77 จังหวัด/,
+  );
+  assert.match(ask("อันดับคนจนขอนแก่นปี 2568"), /ขอนแก่น ไม่มีการเผยแพร่ปี 2568/);
+  assert.match(ask("จำนวนคนจนเชียงใหม่"), /ไม่สามารถนำไปคูณ/);
+  assert.match(ask("สัดส่วนคนจน นนทบุรี ปี ๖๒"), /ปี 2562\nนนทบุรี 0.22 %/);
+  assert.match(ask("สัดส่วนคนจน นนทบุรี ปี 256"), /4 หลัก/);
+  assert.match(answer("สัดส่วนคนจนทั่วประเทศ", rows, 2025), /ไม่มีข้อมูล/);
+});
+
+test("uses the five GHSL snapshots and does not fill missing years", () => {
+  assert.match(ask("พื้นที่สิ่งปลูกสร้างทั่วประเทศ"), /ปี 2563\nทั่วประเทศ 6,709.23 ตร.กม./);
+  assert.match(
+    ask("ชลบุรี พื้นที่สิ่งปลูกสร้างเพิ่มขึ้นเท่าไรจากปี 2543 ถึงปี 2563"),
+    /เพิ่มขึ้น 119.12 ตร.กม./,
+  );
+  assert.match(ask("พื้นที่สิ่งปลูกสร้างเพิ่มขึ้นเท่าไรในปี 2563"), /2558–2563/);
+  assert.match(ask("พื้นที่สิ่งปลูกสร้าง 2561"), /2543, 2548, 2553, 2558, 2563/);
+  assert.match(
+    ask("จังหวัดไหนมีพื้นที่สิ่งปลูกสร้างมากที่สุด"),
+    /กรุงเทพมหานคร 333.23 ตร.กม./,
+  );
+});
+
+test("distinguishes WorldCover proportions from built-up area and rejects unavailable years", () => {
+  assert.match(
+    ask("สัดส่วนพื้นที่สิ่งปลูกสร้าง กทม."),
+    /ปี 2564\nกรุงเทพมหานคร 48.73 %\nที่มา · ESA WorldCover/,
+  );
+  assert.match(ask("จังหวัดไหนมีไม้ยืนต้นมากที่สุด"), /ยะลา 91.76 %/);
+  assert.match(
+    ask("พื้นที่ป่าไม้ทั่วประเทศ"),
+    /ทั่วประเทศ 55.33 %\nที่มา · ESA WorldCover.*ถ่วงน้ำหนัก/,
+  );
+  assert.match(ask("ไม้ยืนต้น ภูเก็ต 2564"), /ภูเก็ต 65.38 %/);
+  assert.match(ask("พื้นที่ป่าไม้ปี 2568"), /เฉพาะปี 2564/);
+  assert.match(ask("ต้นไม้เชียงใหม่ปี 2559 กับ 2564"), /เทียบต่างปีไม่ได้/);
+  assert.match(answer("ต้นไม้เชียงใหม่", rows, 2025), /ยังไม่มีข้อมูล ESA/);
 });

@@ -1,0 +1,1198 @@
+[
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/394.jpeg",
+    "sha256": "45dd452852b651d8f9259d2b5cfa7199bfe4888a57e72e65a178338d745ffe47"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/394.jpeg",
+    "sha256": "c21643e3ebd9d0c898de09a573eb3a12a2bba151bb3e5d2df6ad4be961e169c8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/394.jpeg",
+    "sha256": "74e163c66cf83a237d9d472ca53d9a9bd9ef6b462800cf3b8a0579f22bb53f91"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/394.jpeg",
+    "sha256": "11b167a3f90d46a000c891c1c5325bb9f85fa385d67490032606a9d2beabefda"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/394.jpeg",
+    "sha256": "0e1084795e8a538f94bebd8042894994085d0b6dfabb0be50e0d6067702d7df5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/394.jpeg",
+    "sha256": "33de56390892042afc76b4a2be9cad96c13b0fafcb1f01a422897a43841fa971"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/394.jpeg",
+    "sha256": "db679f7e9106ee08e33b9799f30b0893fc3c147c665e2a9974c00aff59184c55"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/394.jpeg",
+    "sha256": "3bd09774c48e335fbfc28e1fd3111227f889c386ab07d8be544ce9abe043dfed"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/394.jpeg",
+    "sha256": "600178daeda2de7853c6fb139c4ccadfc1dc4fa98142bfd7684c4b84c0a60ccb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/394.jpeg",
+    "sha256": "85339e408275e77993bcfbb9810a25cf3990f49f9ba2404ec486c7b793c08b68"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/394.jpeg",
+    "sha256": "102e2ef026dec0ffda826919520ade4564e0a60f52541e96e0fd728008fae610"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/394.jpeg",
+    "sha256": "2f7e325725d914a5cd7b8e53149fc78cfc6004a71201e40b541b1192e151e20c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/394.jpeg",
+    "sha256": "40388392d306f5a82a4dbe335163bc11f39c43dfdef6417fa08dea093b8f17f5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/394.jpeg",
+    "sha256": "efd6dbc9a1376fcfaee1c0dc1806da0dbc2a456d5e06621ea51e1c2dfd6f00fc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/394.jpeg",
+    "sha256": "6eb35f5775718abe68837dfcdd6848fb2bf2945a4fe4ec0f4a5ed5a528871382"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/394.jpeg",
+    "sha256": "41dfa104c1e9b2bfab6fd75751a1c7753e561001c9f62c80ea9ba4775df12fe8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/394.jpeg",
+    "sha256": "6580fd089213b35def466a9b7d6234bc6447fe754ef2167f70a4c90778d5d073"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/394.jpeg",
+    "sha256": "a0bfad85441f23e7a5d215e8f757d8d76ca2f053a9bd7cc43ae14e26cf7f81dd"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/394.jpeg",
+    "sha256": "22821e599fb1acf5bdb1be7bdc75633f26fbf42f490f7b0b0f9063b0bbd103fb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/394.jpeg",
+    "sha256": "242bd4da69c0ad7f635aee2fe511fbb32fb55439eb777151149ae25a37c777da"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/394.jpeg",
+    "sha256": "d0ff1fc121dcd3dd0ce8a8ec8d7052d1d77bef8c46961662d7503dc3f8fd2785"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/394.jpeg",
+    "sha256": "c700253e3e110bd6d3f21b84816eb83a4c72055c1eb37b53fe91a6d3306086bb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/394.jpeg",
+    "sha256": "ff855929cf5807a0d63b9c96ea5c2e8278369afc77ebbb5de55ca0377d0e89e0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/395.jpeg",
+    "sha256": "6487c0ebbf6fef13a236c4b87f094e016f9f7700265837974350e219deaafc2b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/395.jpeg",
+    "sha256": "115bead452f25ee7922c8090c2771f6f75b74170afdde963cd633644858f9622"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/395.jpeg",
+    "sha256": "00891dec75cd3b84eb9ea0584d7db31daffeca0d2b0d68d7389711f4a7041130"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/395.jpeg",
+    "sha256": "f5ac3265031d228cf5b8b9e2f26c8c399f24c2725a196368695a833d37264d11"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/395.jpeg",
+    "sha256": "4d0716b88b7af2ed06b7f186d49566f120dad3bb1c3efc49e0ccec342b669e3c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/395.jpeg",
+    "sha256": "9a2640737ca31a248e48cea3fb75d0ebe9cb3a505b2f9c196adcb2ba995eedcc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/395.jpeg",
+    "sha256": "0992d7d252d7f1505a1f75eb2f1b817a6561f966ef646a6e02bf413eb9fc67eb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/395.jpeg",
+    "sha256": "ec79ffdd34e88f4c7c333078e3e70f5ba15099f72ad3e00d2a3607bf55e662a0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/395.jpeg",
+    "sha256": "f7141481bab9e9969e26ca853678d085b6610c7466e12b91247b976db48734f5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/395.jpeg",
+    "sha256": "247f543bdd91eaa732d6e6eedf8bf27f5e5cb16b89cae5c5cbcafb58dd4129e4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/395.jpeg",
+    "sha256": "bc00d5356c4d1836bf4df449d7dffc0793c90d824de9174924ede58b84c95814"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/395.jpeg",
+    "sha256": "315e64c33c209250d09d860d1b26d1f23041975ca26a1e0f3f4c4e4b4f80d7c2"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/395.jpeg",
+    "sha256": "34365a58c5d3b1d0ab1c4bf005971f2e4d281b8a99738640bd693349a861ece9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/395.jpeg",
+    "sha256": "b71d1254fe8cdecef72c77274269ba66ffb63c2ae7c9d07e0629af142927d96b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/395.jpeg",
+    "sha256": "8cf74afc25fe075446f1972d86a7239ea1f9345bf17ae9a6efa6b8ad6d1bae61"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/395.jpeg",
+    "sha256": "68940394907c9fcf963860df63e82ca50f2fb85d7e4cf1427333822165403654"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/395.jpeg",
+    "sha256": "62c12f5739406c7ab7834b92b82af92362ecde3c51b05c27f08ad1bfb61abca5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/395.jpeg",
+    "sha256": "bd59ec44320ab2faf4fb40697934e8d532bda654f6b0913f20d425e574980b32"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/395.jpeg",
+    "sha256": "755abeb7e61d477f1981bcf2b26f341d046e8aa0d04bb7313ba02611229dbf81"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/395.jpeg",
+    "sha256": "5c6c078e6052faef718679e3feee1049ddeaabb1c0ab24263329a1293456e459"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/395.jpeg",
+    "sha256": "e25da2bef86ab8ddf7cb3d540ab5a8b32ca201325e24366280c05d79d1b70679"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/395.jpeg",
+    "sha256": "992880a925d0c9acdbe61ab5ea638c6f9d9909f4c2d0a4a5dce683592659348f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/395.jpeg",
+    "sha256": "48cd222746fda95234fac46b50ee84f498c76a97502e9538b6e7d8ef7c3aa328"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/396.jpeg",
+    "sha256": "8d6da32d463a3df5a2d8be88f1c571a0921add2cb1ed9e0b181e516e2571b92c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/396.jpeg",
+    "sha256": "22ccbff3787e8aac7622f845c72d319006d326a0dcf13acf02cc21b2a94bd4d9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/396.jpeg",
+    "sha256": "947b41467f5fcb57fbfc0fcd36ed516de0b4d2b825e10682e17205351b7101f6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/396.jpeg",
+    "sha256": "1a25f0b9598faa7c72977f1c7c165a072f6c80a436567e8070500c2899568b81"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/396.jpeg",
+    "sha256": "b403206e79345e5103654a8d3fc1eddad863634e8fdf2a2ba4701536c2c43e24"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/396.jpeg",
+    "sha256": "a27b28b8ac87fab9bb3c787ecd526eee7e490e3b0d98a524bee858c41f53729d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/396.jpeg",
+    "sha256": "1d0d8a946e14cdf0a05743eac04ce4e587a2707840a7db0e2f175d606ff3e5fc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/396.jpeg",
+    "sha256": "6b4e2ebed0e00bd3b40f4541d20ad07958c05217f48239f4da1e364c45a84f1a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/396.jpeg",
+    "sha256": "28d72d088cf1a0eab4224084c8b12ebfe7b3c21e0038d430f1fe958fd782ea4d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/396.jpeg",
+    "sha256": "ac3fab1a8f7849969862b881102d28dd84ce5f76db793535939d1b50c88da19d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/396.jpeg",
+    "sha256": "a4363e960da2ed693d29bda77e7f1453fbfd3084ef032761e454c6cde2033706"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/396.jpeg",
+    "sha256": "e06a2ec5b3a5766ea6e3e7479355beb4e710762421db03100e1556da8652adfb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/396.jpeg",
+    "sha256": "667245e27c94205fcfbd4998f04414e3d91050080bff941ac83eedd74d81a3e5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/396.jpeg",
+    "sha256": "b60fe77d9171b126159290b9ba2f7a07e5095513686cbef3dae5c6f2557e16ad"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/396.jpeg",
+    "sha256": "b34cd51c0b00da5d56f1f6979f47f5dcfbf59758f942084dddcc5bf1caab0859"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/396.jpeg",
+    "sha256": "0ec22998269f748ec87ddd50805c1a92149f562f265b69802ae8b9e6f191b505"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/396.jpeg",
+    "sha256": "77489d0f2b55bb324b50a3934b8fb5e03b6e6a9c908b683828c4ccef1ac0e6db"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/396.jpeg",
+    "sha256": "495fe029e465f1974ee11e26d6ce962fc7f7745a9826eb86fb7105cd5cf2c377"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/396.jpeg",
+    "sha256": "af8d1696a747454370b9c35ffde573274073f5ccaf5fecd07033a5a1cf778839"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/396.jpeg",
+    "sha256": "af2ed5570a643637ef752b98888ebcd64e8e98df2de3b2b2111a32a084da8af8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/396.jpeg",
+    "sha256": "3ad48a31db8dce95cfa31085c497039937e252b61aa5c51d3387df7cf71c2738"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/396.jpeg",
+    "sha256": "f97de12c35c5bb2e01176f1293f34da99e1fca98e190e2820ab351f28d30cb7d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/396.jpeg",
+    "sha256": "0b47c35e8115bc59d7eb7e38849608227c676cb4041eea5b53eb525f33c05539"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/397.jpeg",
+    "sha256": "6b2ba33bbd7b856dcb90550d1cbf6139a694a1c027015123cf2b4b6802a28d93"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/397.jpeg",
+    "sha256": "54bfd3e28dbbf9840732a7eeefa49cd4f16afee159ff302e6dcac77b43200201"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/397.jpeg",
+    "sha256": "deafd510e8e514512344e66fd06d97ed71ac457c51627cceade97265a04889eb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/397.jpeg",
+    "sha256": "25c8f8dc999f28ba99fef932dd78198733b0b2ad26b27ad246532d0a321f239a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/397.jpeg",
+    "sha256": "15186de551b315df13034f936b3de5f65372130a90ce3afe7d77a0f24e2a4e09"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/397.jpeg",
+    "sha256": "d4ebf200103aad9c89ee038e07f155b324fcecb9ec04e392baf77540c8a299a8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/397.jpeg",
+    "sha256": "563539704aba3f5d8b19a427d41d1494dc259393fd4dcc625807a60d7d1deaf0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/397.jpeg",
+    "sha256": "02ecaf7e49feae496bf252e8ceb455e220cbd08e5a28226036f44c872543958b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/397.jpeg",
+    "sha256": "74a14922b1a7d4783ea5a9a61d722d2044ebc0eecfe7e8d42bbf9ce3b9d4878c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/397.jpeg",
+    "sha256": "a3e8b8b50fc4430d460cf9a47784b712cafc4d4e8a83b65379386a7496d033d1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/397.jpeg",
+    "sha256": "3ff88c50c4190718bc3202c896181fb2e0bbb538b9b050930579a9d4557b3581"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/397.jpeg",
+    "sha256": "7b5ceb48e094def8cafbb3ff7c51d992dc27a1e16b25cac344f66f9e88d7423c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/397.jpeg",
+    "sha256": "934a96f9f5e9e8cedc4c3f63cc4f61950f198a096c15eb0e54320bacc31100c7"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/397.jpeg",
+    "sha256": "6972cdcc9b58a950e9b377cec153f40ce7a949d382e832ba0a6c9f7357e397f6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/397.jpeg",
+    "sha256": "9774c60a6237cea09f4e023b1930aa2e69bfe77e148b9ee77e0d0965c5d76870"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/397.jpeg",
+    "sha256": "96b949e79f8780948f0b08999593e49bb85ebcb4a9c58ed804aea8eda4ceee9f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/397.jpeg",
+    "sha256": "1b36b099cd2f7c4373e0d85e6b74d9ff75de1e6c52d10bbcf59f13cccd9be8c6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/397.jpeg",
+    "sha256": "b3515d2c3a7703174b4f032e48c46e6e9b53c0fdd6f42d107aa11943e086daa3"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/397.jpeg",
+    "sha256": "739e286e31fc51b03614ddc81a95cbe6c47c9eb07f9d4b9a79d2c35d6493524c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/397.jpeg",
+    "sha256": "e3946dc52d57c07a951fc08de474662723ab39e7f97ebae14ee9776a60472f3a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/397.jpeg",
+    "sha256": "e29b4bca49e684b3cae42926e9756ac91024c94e291306b5c380779462f15ef1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/397.jpeg",
+    "sha256": "1cdf130941c36bb4293c2c11e67265fa4a8c24ac739e837d8b1169aff32ba270"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/397.jpeg",
+    "sha256": "c6b4af5a9e80f2821df92c1698dd4910a9df144703e689d60611dea24613bab9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/398.jpeg",
+    "sha256": "92ced557983d451ccafdee74aacf27fe44581ad7d1454b578e915d9e38abca91"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/398.jpeg",
+    "sha256": "9a5a22bfb5dbaeb4673a88fcdf6f028a3896614679405a51624c8873ab51ff40"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/398.jpeg",
+    "sha256": "53bf3a43d976019b0f5d060679bde33218f108a01278dd50cef4addd431f564e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/398.jpeg",
+    "sha256": "0ce9ff619ef98e55e449a75a62a7a8497e9ab30f56861345e2fc186d219d0b24"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/398.jpeg",
+    "sha256": "2ebc1ef59432e39a28629e5d6d589417f28b764626c1f6d324507106da69547d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/398.jpeg",
+    "sha256": "146474046ce203a525e4747cbebf6a7e9f75798a214ec8ed85ea10194f8b3162"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/398.jpeg",
+    "sha256": "c8b537c556b3c62a7dca35a2e0e5dfb02ea3829d1d5959c255afae5de080d31b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/398.jpeg",
+    "sha256": "c94de468cd5ba586d001e44fe2bf3d65f262bfc674ba037c1740966633360fbc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/398.jpeg",
+    "sha256": "56d8009eb469818f1dd90e46942c0f82f045aa579974a353bb27461db0438b26"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/398.jpeg",
+    "sha256": "2a28573d673d67b79db8437df616b0f736e5905be59b81d6e1dd69a6d1ddfe1e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/398.jpeg",
+    "sha256": "15794e4623b516c1f282285ac0c49746f59fbc416e0b0769a52ecf9d6fca697b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/398.jpeg",
+    "sha256": "072a83abb6a41e20aa66835ba3d4fec5d89a8ac4d1142ac3e33247c35aa19ed3"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/398.jpeg",
+    "sha256": "a603f98ca3b94943d39cf6feedfadda53537d5cf1369ccd5282557419da58ce8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/398.jpeg",
+    "sha256": "49d6586cb1ee9fded52ea06bf3e73fdd1a94a8d69f9a01ddbc585536993df755"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/398.jpeg",
+    "sha256": "dc2f31c89886e65e32e449f273451141586a98624cabade48bada10acfe8f0a8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/398.jpeg",
+    "sha256": "3efc7186bf15ee7eb0e0220658699fd707148803a2f0d538c64b5dc89de8400d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/398.jpeg",
+    "sha256": "3e99b4476d1e944fea062adb4dad542e2d0423bc42df8f3faac71805f5a74053"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/398.jpeg",
+    "sha256": "7a41ea0fc67db775e4927002bfa0433fe5b8d0ec29d0efafac07b7b92dac3dbe"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/398.jpeg",
+    "sha256": "cad7658810f7fcba72a35eba68bcad34a9fdf399271dce1b3aef9b1c5d013a9a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/398.jpeg",
+    "sha256": "5a8ad99861e8d479c94d766fa661528966c030b0799329a705e8bfb698b4d330"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/398.jpeg",
+    "sha256": "1a698fa050bbc89b59a3dcc933a865605d86282a88c0e3ca818db91fd68807b6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/398.jpeg",
+    "sha256": "4bb5a3a4baccf293c42cf7cca10355f8d446cad96a886a3c39901f9c7f749fb6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/398.jpeg",
+    "sha256": "968920ff0197944d23554b025d3479904742378615c8ea7394f77869e7e98b7f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/399.jpeg",
+    "sha256": "88d4aed6f1f143ad4a1eb730e1031615d3586f58ff33ad3a0e05bcb855b0c6b4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/399.jpeg",
+    "sha256": "d4b507fd9b9814b5ff01b182d1f747e76b58d8f0668f40d49919939a045ba741"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/399.jpeg",
+    "sha256": "3b020d5fd81b5b982ce911fff9cad54fa6f7b64cef72cc13e7dd8fdb0b0ff1cf"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/399.jpeg",
+    "sha256": "3fc8b9edfcae4bee0909e7f31a3eee14e2c1e0793c3e5cd313bbe602ddbe6389"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/399.jpeg",
+    "sha256": "31cf2da0d23c1f4cd19a537f653b467fa4317a0d62f2a0b4c8d5fcbe8927165b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/399.jpeg",
+    "sha256": "bf2a21423686dc66456c13fa09f9a2580033319deb6fd1f855aab1e683dae2fc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/399.jpeg",
+    "sha256": "6498321c8169308a6a269b2cfd2d5893d3985c3095dfc7091b6fae120580244c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/399.jpeg",
+    "sha256": "01e7cf24d1333b238e0e28c05517ec5c542b8496e3654960d3ccac631eb40c3e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/399.jpeg",
+    "sha256": "ef83f6fcee8f0e38430ed0230c3554437e8fbb5a49cbe80a2a342612e7c9defe"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/399.jpeg",
+    "sha256": "f273b3ab44a98957410647fc8c8af37ad6996fc6ee48b3d876d20a2a0f44429f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/399.jpeg",
+    "sha256": "0d0a0f23a3d8fc3eeae70188ea6e9d2975fbd39d786d03700ad1c9395cc56c0f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/399.jpeg",
+    "sha256": "2395c1e69394bf0b2bce4e49f6cebcd3fe293da2340086b0f071768e25d65b73"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/399.jpeg",
+    "sha256": "41448881c8d976ac9c2e640399c8f1250ae53df2e83a5f302df09d9150e306d2"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/399.jpeg",
+    "sha256": "0947741e40efaa77c953dbe1dc25eeae04a4f907aefba5123fe5a60a58ea2f8d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/399.jpeg",
+    "sha256": "55e05b055ff931227bb0a0b598174f5213333d1006608e86fd298ae8a3a8f8a3"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/399.jpeg",
+    "sha256": "a272eeac17e366cb20a3234f9c9022c4dd5f0f42fa93d2e1ec2f920f862c9e7a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/399.jpeg",
+    "sha256": "3a70042d9b3d97d45e60c5833335ecd2ad7ec57d8b46bb03f614b2d0da159a6b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/399.jpeg",
+    "sha256": "468d50e1b8529f91ce88e4b39c121dcb32fca135babfa0bbfc856913099aa50c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/399.jpeg",
+    "sha256": "b5c8e759ed56faebfffc4ccf3a3b97cae32fbb723c9b28e4842c7c296bd20785"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/399.jpeg",
+    "sha256": "728abd7e5485d09e65757d3a4ccf30ba22087b46302602dfb2797b78ae547bf8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/399.jpeg",
+    "sha256": "d48ff7c3151cbdb950b8f2994de2cebadfdb314660bd09ce365ca1b71d65bc75"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/399.jpeg",
+    "sha256": "6390b619c792296c2841596c7bceaa2239e7e7f0248650c12c833167f411c476"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/399.jpeg",
+    "sha256": "aa0063405148b6a6195d101bcffc35dbf4a3b1c55ee3a7396b3200b95c85a694"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/400.jpeg",
+    "sha256": "7b878b74bb334b90bcb4a2c4024c01ec16cf429c7c4606454679ca799f43dbed"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/400.jpeg",
+    "sha256": "815aa54d4712ed4692ce0b1f2aa9467c0140080eef0891889533a761fbedf197"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/400.jpeg",
+    "sha256": "2d791275be7be77e3b5ff2b9c12d69d48196fd62bf20c94c98a944934a37d4af"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/400.jpeg",
+    "sha256": "2ac864a6986e843f2daf027dd6bd37ed3146604708f66bad2538311f6d8cdcd7"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/400.jpeg",
+    "sha256": "5aa44230ce06f70515d23e8422384a550faf6210196b8bea2d437341ab1deeee"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/400.jpeg",
+    "sha256": "5c3046a5d2d9f637520702c97d7f6045dcf2f2dd645736cc2d7ed9689248145c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/400.jpeg",
+    "sha256": "a6fd504da69036a4653384f0d7b64c0c4697071fbe3cfbc3c14cb6a8cc470485"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/400.jpeg",
+    "sha256": "6a2bf6362b0e9c86858e449c42bdda172297c1e3e4bc931011ee05644c24d8c0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/400.jpeg",
+    "sha256": "6f9874f0210ff30539525222249ee01f7dfc73ab0d206de71195422c6cca050a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/400.jpeg",
+    "sha256": "c86a710ead6f65dc6bc7033ac31dd595577a27562c1b97f21d783e6b09dff902"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/400.jpeg",
+    "sha256": "4704cb5970018df8ea2dff3bf9810f4e90a20c1b7fe3d37826d314c9b14abe77"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/400.jpeg",
+    "sha256": "767379314a9b517cd8938f09cdc66df8196d2ac112515af7aaa094dfc1285301"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/400.jpeg",
+    "sha256": "a65cb9a2e754fbba8c0f45ed87d1d728fada3a1bf84404072341958033c2eb36"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/400.jpeg",
+    "sha256": "3cbe8413231a4d39006a451bc07e1081e33b19f02289e3ce11ccf72186614851"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/400.jpeg",
+    "sha256": "0944ddd8d8185c74a88bae802249bd191057040c7d1874449d3d3cc8f1466129"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/400.jpeg",
+    "sha256": "de274d002b2e73f6e911fe3a6e56d3a2fefe966df1445d09535398ff47d474db"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/400.jpeg",
+    "sha256": "04b3f89bf7ba779a77ba0d4b1605a9581e880096e548afc429efc38848354fb8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/400.jpeg",
+    "sha256": "81b956bfcf50f02243a60811cff7978047899f944bfc64e66a92d4968a27336b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/400.jpeg",
+    "sha256": "7cbb34e518e9c6b2c1e7036e832ce89f6626319f0012b8ea20fbaadf9606cde5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/400.jpeg",
+    "sha256": "14643f0b0a1324611d52c31d5fb033ead40239edc93ce5215624285524673e60"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/400.jpeg",
+    "sha256": "e142370d319eefdc42fa87b1c1e8776a82e8bd28ab0d7c25331bba77828ec573"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/400.jpeg",
+    "sha256": "073dfe65f79dab34ed225f209b6dd94cdccb2813d4590d162c78d1e6a39a53cc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/400.jpeg",
+    "sha256": "5534c34e85b3799895de5f75c8b01906d6e159ead08190e9c3cd22b48ba2ae40"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/401.jpeg",
+    "sha256": "7fd11aee2bd534763b53a53e45e46027a48059060a73d35abda034100b7a8580"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/401.jpeg",
+    "sha256": "30ae817a135a7e935a030772035183f0f0ac55bf43d7079320b5901e8754213b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/401.jpeg",
+    "sha256": "2d2f97881d08d9c93de834dd9fa66da108bfc80e4438de5865396150f7da8965"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/401.jpeg",
+    "sha256": "a7331d2b4b2e51f5963208ca741e639fa4b3fc04e1538eed09ba893fe0cfc2ac"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/401.jpeg",
+    "sha256": "1b379ca46ab4b37e5a6c029ad439a9d0807287ff8d70b7a204e4eba50b5f4dce"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/401.jpeg",
+    "sha256": "15e60d2850f4575ce0cab3ac8314f203f06a6c1afce3ca985cfbbc49a26f9154"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/401.jpeg",
+    "sha256": "3fc206ec75c336188a78a93ef2400c5a367f055dd73cddf36d2240e106d95fe6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/401.jpeg",
+    "sha256": "9e219f9ceb0c2813cdae84b8774590945683cc2f1c146397c75db0d4ac071b98"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/401.jpeg",
+    "sha256": "c1200920a7f26d4511d9e799ef57224da76d607241506c2abea967e69ffc9cb7"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/401.jpeg",
+    "sha256": "a2a0039af59600e256443ac8187da8eea7879a7b839d9efa3aad3f8371bedad1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/401.jpeg",
+    "sha256": "2b88fd5fa8016ef1e1a76e46f944f1919b80858da1897746feb93611038e3981"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/401.jpeg",
+    "sha256": "6098baa7c324e81bb002e45c8d3e12387903734890dcd15d5b212444fd466069"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/401.jpeg",
+    "sha256": "98a8874ebafa9a0ccf3193ea64703986199692dc25c09b6768fff47de55ea593"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/401.jpeg",
+    "sha256": "701d407b399d1b463e2ecf879a945900e9cb70695e3c124d9f7c4ca1c58735fa"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/401.jpeg",
+    "sha256": "42668f98b7b1ab7721abdfcf86e4f3537d7ed939c8a8a10aa1e4e301538a694f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/401.jpeg",
+    "sha256": "3960a894b74c4fedd29f6a8fe2c016bf941471b8ee9054240c41f846e39c9054"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/401.jpeg",
+    "sha256": "6a6d84dba98ca921c1205eab092c019b273bba212e4fe17e8f7fe8aa14f3e9b7"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/401.jpeg",
+    "sha256": "e51ed11c31374547ad1005b4800dbb41be0d5317985f5a77b29485a389e7c9d3"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/401.jpeg",
+    "sha256": "dbc21f9123e1fa9022a021c62b4e16c8fa621d5a472cafd80cbc7fefb70a3d01"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/401.jpeg",
+    "sha256": "8eec5f874ef1f426284d0e4b70bfe13b6b7a49b04e57ff09310075ad2fd77afc"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/401.jpeg",
+    "sha256": "e652409cf48020bf0794f39cc6a2432ef9458a795fcc7cb2342efa48d3e31675"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/401.jpeg",
+    "sha256": "769fcdfec2b89dd28edb4fca7b61652c49d5a8a877c47d4b5995299256a46df6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/401.jpeg",
+    "sha256": "6dbb00de75f4d043ba87082165dc2d3b27bc78dd6dc325e56b176e1077c2d0e7"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/402.jpeg",
+    "sha256": "66c19fbfe81203e5f398a19f09773a4c432fbd1c23fbf0eb5e557ff5f1602afa"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/402.jpeg",
+    "sha256": "28e6e13075f60d5ef6be37a3403ae178432fcd0eebdcefd45678f976e5cbedf9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/402.jpeg",
+    "sha256": "2acd71cd872f97068d853bee333a935a49ce828ddb566dc21837f0df981d37ae"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/402.jpeg",
+    "sha256": "a4ea0cfbe9d307efb8c6ada423d7dc2a55a2550106ce42838d6f435b31914a77"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/402.jpeg",
+    "sha256": "d003f686a8ce95321636bff103ba7338450cd32f890582231bd21a2b03aae15b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/402.jpeg",
+    "sha256": "a8d7ea9d000363fc042fa8d5a1d9ebf81fe9884bbd8b8083010b30441545d215"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/402.jpeg",
+    "sha256": "51a08b294b326447e281961bcb5a9684fa50031916d73ee012ba9a9a16da07e5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/402.jpeg",
+    "sha256": "bd938ced387ef566804c46ba04714f9ae3c8acf975cf410c637642f4603c80b2"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/402.jpeg",
+    "sha256": "660b07f5a0379cbc748b945c023ace190e01bd2323530e0eefad7dfcaf9f2c03"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/402.jpeg",
+    "sha256": "7e71132f72986bf1de0afbfcf22e7752d810b8e0c16558990be99760a2c1802e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/402.jpeg",
+    "sha256": "b100530887d2e477f7ac8923b284eb97435cc9481326b5755056fa409a23b022"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/402.jpeg",
+    "sha256": "5749b56d07cd55bbfed692fad942dda769e4b279e7d0085273259a1c3a1cf16d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/402.jpeg",
+    "sha256": "caf108657b3e1ea5c750d085d62ee91f8081a51300df537a5ec78eec2f299857"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/402.jpeg",
+    "sha256": "1f29c27526513520bb589fca93ff20897579892097dad5310b0fcb4c194abee9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/402.jpeg",
+    "sha256": "f0341b93be816e9e4ce8039564b612ccc1bcfae3e45b8183a06ffefe9c77a977"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/402.jpeg",
+    "sha256": "814f1eeb16ac7b8930ddbd852211d975bbc9efa844b33916ce237ec48ba174f5"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/402.jpeg",
+    "sha256": "25b10c694e581d8a8c02a044ed6b097afd67329143163552e4531de128ce1317"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/402.jpeg",
+    "sha256": "1e50dff08cf8e17ae49925dd8594e95696bbe428a3364bfed821724a83454de4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/402.jpeg",
+    "sha256": "c860fe35902bba2c4f5b284cfb305b3d9ac6c26c614f5460bbc099eacef56d7d"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/402.jpeg",
+    "sha256": "249a5790c1192ca5a464242461d786d02562005301af9cc74eb4ccb81f8eb609"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/402.jpeg",
+    "sha256": "acd2dcc28298886f9ddd30a9b8da7bb171e36d85f6af4817197706cc9434d034"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/402.jpeg",
+    "sha256": "2b72e5f2160261e511a7266197ad37c3f503be21b87005d98623eab4433afc44"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/402.jpeg",
+    "sha256": "5c6dca4e03397d8e5c7610caacafeab5181d9d30f720b5ab3429c7db8d26f48a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/403.jpeg",
+    "sha256": "71e613ea7f524aff042530d219f3ce44182f862e6fe24ee2e5be5e0f39c9d21b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/403.jpeg",
+    "sha256": "15017ddc8fd07a333ddb30c7f98e92d7327a370d2ea3d2976150e9628a23e2c1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/403.jpeg",
+    "sha256": "3e9a4afea1cf0a7a09c68c7b11074eb4dbf7b7e498c51e2046fbc3bf3495e3e9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/403.jpeg",
+    "sha256": "b434efa4109ef22605470016b8571c289153add721f8a44b9d8bfc82e2730c86"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/403.jpeg",
+    "sha256": "136eee0193fe1f59ed455225b9a860490d0d8f15db313cf7ecffa1d605cbeb53"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/403.jpeg",
+    "sha256": "1d01e212fa11af908b234c5102e796f8a20e003a5deb79bd71a479830538d487"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/403.jpeg",
+    "sha256": "f0371bad07f02f3f8bef3c5306de48e9b3354d8569d7fac504a90022d86ec68e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/403.jpeg",
+    "sha256": "73de5b7ef5a86cedf6eb3bb4f693262493bdb48e98f26ca990c51a90f8254a1a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/403.jpeg",
+    "sha256": "46acbb43397fb7ba4e4b54dae0f861509c20e526844250b5abec8a297a3661a4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/403.jpeg",
+    "sha256": "ad24628ad692d603ce05d6c2bb9252930c5191faf424ff9e7cfbd6ac51b2c4d9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/403.jpeg",
+    "sha256": "37d9b6b1f424b57fa0e31cc38693f3e8675a804128221111d2c62faeda909059"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/403.jpeg",
+    "sha256": "746e24a5c9a31b8b3b7154da0498477c4432f5e7a9be422f9fde3abfdbf9a705"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/403.jpeg",
+    "sha256": "20c59e1fb6b9b5dd5237a99331342e981e4d996059ecd5372f6ea8278950fc47"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/403.jpeg",
+    "sha256": "2aca9aa4a4e433cdac7014571e0480b9f1a097f444f7aa1c7d59969ee5bc2127"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/403.jpeg",
+    "sha256": "0c8c35bbdd2a56ec7339503605a5c9cb0f6d14a29879752e6fcb72b267f33be6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/403.jpeg",
+    "sha256": "07465500bf9713a519841a9beef045ac5975d7962b8a06578627e8b841c19f4f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/403.jpeg",
+    "sha256": "f8fb9a0ec8c72be7f9f1ef9e22a087572c00a6bcbfb08d7198786e26eea2f0ec"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/403.jpeg",
+    "sha256": "7e1b5614f6b7b9613df80d51928701f9efeb49088bc253f8c354490aa967ab7c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/403.jpeg",
+    "sha256": "ffa982ae56ac00863759a42d58c7837aed5f1df269df9f64b26df5c5da757c01"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/403.jpeg",
+    "sha256": "4958e3778a15b448f0ab2f345967f64b38686507b8a7d386d81a8d4d23559e3c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/403.jpeg",
+    "sha256": "a97841bb29098714766030eaebb0c60305af7621f9df80e3e213f2339338017f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/403.jpeg",
+    "sha256": "8928c65485a1eb9004e7fc821807492e377c435d0f7ad92bee473cd659cca6db"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/403.jpeg",
+    "sha256": "68aff839d7571fefae0260f81cf724b90b96f85e2a323f9afc0570fc5a60516b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/404.jpeg",
+    "sha256": "07c9058dbfcc4c61256c6e614bb488d507766ee1acde58160d7133cde0579cfa"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/404.jpeg",
+    "sha256": "a196b2f6b1cbc6f63216c3511a55b535fb233041b6d2ab05db866812d3a1ee19"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/404.jpeg",
+    "sha256": "940da03414cf2bb55e8cdd199db69925f9d7d792f34bf0630799ef08893fd126"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/404.jpeg",
+    "sha256": "47bce7eb44230f79d3ea7ce2771f62bae2735b8862de308bb5b82437475fa246"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/404.jpeg",
+    "sha256": "60032db6bf73a5eef879962a692a440e2641dfadcb3eb808a49f870bc6f93384"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/404.jpeg",
+    "sha256": "becc930ac8a248ceb61987a64a2e8e871714ddaf41bb318a895ba3730bab69e6"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/404.jpeg",
+    "sha256": "2f8c12b481d8560d04dd25b6bd6290f0e5e7529828c99e7c818c070876ff73c1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/404.jpeg",
+    "sha256": "9ad0f3ef71c63a2a53f69bf80e07b55536365628a94a60aa8be3ef0c6c4a013f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/404.jpeg",
+    "sha256": "89762d24ab78c2821c7371970ae1291f9c169adf53d7b42b42dbd913de535095"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/404.jpeg",
+    "sha256": "3d2e6544eb4359a68f8dee0843cf966e60c81732f077db0e9890e66642205780"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/404.jpeg",
+    "sha256": "0a0d915d1156099592320f769b25d51e064fd1b5c24f7a11b126b2870b885f58"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/404.jpeg",
+    "sha256": "f8b303fe667c522eddc14e522edb88645517e3de1ccfb8a1b92151ac2d9ea66a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/404.jpeg",
+    "sha256": "f0249b6db384d5567fc7358a92630c823f804792d8c1d65c59cb00bf62a8ce41"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/404.jpeg",
+    "sha256": "965efa350ce481c720e78757cb5838273031f3f5ed654ba983555eb8cd9e94c4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/404.jpeg",
+    "sha256": "b50a1bf036871e59a7f8d33180176d4c7c02acf5ab0ead37e682544fa06fc498"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/404.jpeg",
+    "sha256": "70e20c2f7dbfaaddda5be2365e56faf87e5f6190ddba29ec50cff62505fb7aee"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/404.jpeg",
+    "sha256": "88c0f0a3d13f1ec3c954bd5c074c2cc32b58782703872409174337395cdb3923"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/404.jpeg",
+    "sha256": "ce9f77fa812ef05c4cc03df3aefb3b5fd9942858ba9d9b9df64fd8fa36423ef8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/404.jpeg",
+    "sha256": "0b45ca7b274c5cb6687bfbd0b9a53ef50a81752fad0731b61f9869427c102b26"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/404.jpeg",
+    "sha256": "8c67b5e8b8e6f61d54613b5bfd37e4fd86ac4a4edf7d42a0d064926df9ea4fe4"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/404.jpeg",
+    "sha256": "395cde3d134ede4d2b13cbe2bc0dbe27c3eb51a670f3e786dd0c6df768582262"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/404.jpeg",
+    "sha256": "85eb7285a41cae9813aa8f23d7afbae2476703e5c8382017d3098ff9e805f278"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/404.jpeg",
+    "sha256": "75e8a5f3a8d267217d5e39b00f44715176238a424e0dd922f11c6047c19868b9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/405.jpeg",
+    "sha256": "8764e6d8c03d375b88925e83ac210cd1eefb47af5a174368aac867ac1e0a35a2"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/405.jpeg",
+    "sha256": "f9698da38adf0fb49e8c215886172781ddc5a131a260d6b87df23404bea1a4d9"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/405.jpeg",
+    "sha256": "02ec05095c0645187c3c1535fa566fc2611d8a1a11c0933f6b41bd0960e8d01b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/405.jpeg",
+    "sha256": "f3d997ddc2fd73acd3de15398b4a7824211c30f2df8e6fc009cdb4921e8b0ee8"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/405.jpeg",
+    "sha256": "e9f8c546814ab182920989de511cd1e2ec305dfba9f229499ff61d37074e4668"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/405.jpeg",
+    "sha256": "477e50bd3b971a7d72b49c7b3d1ca023daa35dc4d9f2e178c20fbb0cd7ebb6cf"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/405.jpeg",
+    "sha256": "aab182bef297df7694762489e95f57d91510b1271ee2e9329671cdfe86badd53"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/405.jpeg",
+    "sha256": "794eb261e03ba97263887a1a256fd8ced710181463d0bb0f9afcfcab1bf088d2"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/405.jpeg",
+    "sha256": "50bd4c10c41efec439e517b8eb3811118473e6e31ab424eb025eedeae968c274"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/405.jpeg",
+    "sha256": "aec38e316a3da60a0192073fb6f6285afd7f4bdeee101a91ef5d5bbd01b8bf53"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/405.jpeg",
+    "sha256": "40d500aaf3290f402f21c5ae8c3ee40f87a7ddc7e0a3ad1df7a784dedcde16ea"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/405.jpeg",
+    "sha256": "9f340d0931b54b81a50e48b1f665dcd5a8d2badc014cf92058dff6b3ecd95e11"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/405.jpeg",
+    "sha256": "6f2ba622c4ad33188692c727ebfa20a33ef14bb483cd02d1e4bd568b77784478"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/405.jpeg",
+    "sha256": "19e75f45c0f9e90923fe522d742caa32d03f5955a14583af50df184dc0b41c4c"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/405.jpeg",
+    "sha256": "8ea1da538dbc8c338c988b28c9f5c1f63897d1172ed34b514c46bfe6c0980bbf"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/405.jpeg",
+    "sha256": "b41c62e69462feeb663208e627a13be8a5c1a6f49df4bb1e52be313abbd3415b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/405.jpeg",
+    "sha256": "480d20a42badaa26a47292c512176dffa562454c4d2173c5023860c6ab51a95e"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/405.jpeg",
+    "sha256": "028821a5c4aa1811d573640bd71d7818b45e9e13f853cc12999559f89df60ff0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/405.jpeg",
+    "sha256": "1113c9b6407b7df7099aaddaf11e123494ef008c41e71d61da62c088313f04db"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/405.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/405.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/405.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/405.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/226/406.jpeg",
+    "sha256": "a7c5b200e42dce13fce4d63de9403a7a676424fcf5456eb666264243625e996b"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/227/406.jpeg",
+    "sha256": "98fb1ed794b45d3f98d30eb194404186c338065aa0ff89476712501cd4d3f8ca"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/228/406.jpeg",
+    "sha256": "7cbf695188cfc94cc45c79fc336583ef2283f9e7930316ef77b8288bbe1e0b15"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/229/406.jpeg",
+    "sha256": "87f07f410f264d933e9f6fd3ce6c7d9665b8760ef0a7a9d92efcaef6bac7e801"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/230/406.jpeg",
+    "sha256": "352cdb0f50438a84a5df000f1fcc4e1c0e0ba08774ce3897caaab6ec301ff848"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/231/406.jpeg",
+    "sha256": "65595cc62156e0f11271a14c9084340172af39094d6c86ef63e94e76dd0f3d95"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/232/406.jpeg",
+    "sha256": "4d4c0d39a326b1407eab0d8c36c29806ca2d20bdaa0f2b99329649ed14c72d30"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/233/406.jpeg",
+    "sha256": "9cd185da4a90e6775e22adabf35fe3c1ebaf540f6c945ed1604e435d61a641eb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/234/406.jpeg",
+    "sha256": "a795bd8405eaf8eb83d56b50999cb71ba332e06a871122ba8eb3740fbfdd0d3f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/235/406.jpeg",
+    "sha256": "0efe90a330e5d5457b86a037a1d9415b38d8a6542cefedb85f3af10faf0c4cfb"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/236/406.jpeg",
+    "sha256": "e228db4f487a0d536d4f157c5f4903eec9d49d22cc2cb0cc1a5689026d222828"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/237/406.jpeg",
+    "sha256": "5d29e63ff94fa54fe9a3401bb1b42109115f2f0f3b1b76a57352fd29e6cda222"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/238/406.jpeg",
+    "sha256": "8d2abe41605534c436fecb9f0e4634c354d18f4bd84d06b3f29fe787d7d2305a"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/239/406.jpeg",
+    "sha256": "ec99c25c346f897f34a2a08619f8abaa67cd2fedc9f3aabece1258abb55f1be1"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/240/406.jpeg",
+    "sha256": "562bb9b9d58e13e4472ab04d74a1ff3460c95fd59f29795541f8ebd7f2b5ba1f"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/241/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/242/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/243/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/244/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/245/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/246/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/247/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-01-10/GoogleMapsCompatible_Level9/9/248/406.jpeg",
+    "sha256": "1e66d737e7fa11a9d5a0e02832431ac06f4fa5dda6f4a17f729a3ded152d8eb0"
+  }
+]

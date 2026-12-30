@@ -1,21 +1,21 @@
-# ขอบเขตจังหวัด 77 จังหวัด
+# Province boundaries
 
-ไฟล์ [thailand.json](../public/data/thailand.json) ดัดแปลงจาก [OpenGISData-Thailand โดย chingchai](https://github.com/chingchai/OpenGISData-Thailand/tree/fafcea179cda88b689f5697c3866a449e79cd298) ซึ่งอ้างอิงข้อมูลขอบเขตการปกครองจากกรมการปกครอง กระทรวงมหาดไทย เผยแพร่ข้อมูลชุดที่ดัดแปลงนี้ภายใต้ [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) เช่นเดียวกับต้นทาง โปรดระบุที่มา สัญญาอนุญาต และการปรับเปลี่ยนเมื่อนำไปเผยแพร่ต่อ
+[thailand.json](../public/data/thailand.json) is adapted from [chingchai/OpenGISData-Thailand](https://github.com/chingchai/OpenGISData-Thailand/tree/fafcea179cda88b689f5697c3866a449e79cd298), which credits Thailand's Department of Provincial Administration, Ministry of Interior. This derivative dataset retains the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license. Credit the source, link the license and describe modifications when redistributing.
 
-ไฟล์เป็น GeoJSON FeatureCollection ตาม RFC 7946 ใช้ Polygon และ MultiPolygon ระบบ WGS84 เรียงพิกัดเป็นลองจิจูด ละติจูด ตัวอย่างกรุงเทพมหานครมีรหัส `10` และบึงกาฬมีรหัส `38`
+The RFC 7946 GeoJSON FeatureCollection contains 77 Polygon or MultiPolygon features with WGS84 longitude, latitude coordinates. Bangkok has code `10` and Bueng Kan has code `38`.
 
-| ฟิลด์ | ต้นทาง | ความหมาย |
+| Field | Source | Meaning |
 | --- | --- | --- |
-| `code` | `pro_code` | รหัสจังหวัดแบบข้อความสองหลักสำหรับเชื่อมตาราง |
-| `name` | `pro_th` | ชื่อจังหวัดภาษาไทย |
-| `en` | `pro_en` | ชื่อจังหวัดภาษาอังกฤษตามต้นทาง |
-| `area` | `area_sqkm` | พื้นที่โดยประมาณจากชุดข้อมูลเดิม หน่วย ตร.กม. ปัดสามตำแหน่ง |
+| `code` | `pro_code` | Two-digit province code as a string |
+| `name` | `pro_th` | Thai name |
+| `en` | `pro_en` | English name as supplied |
+| `area` | `area_sqkm` | Approximate original area in km², rounded to three decimal places |
 
-ปรับเส้นขอบที่เหลื่อมกัน ลดจำนวนจุดโดยใช้แนวเขตร่วม ปัดพิกัดเป็นทศนิยมสี่ตำแหน่ง และตัดฟิลด์ที่ไม่ได้ใช้ออก รวมทั้งรหัสไปรษณีย์ เหมาะกับการแสดงภาพระดับประเทศ พื้นที่ตามชุดข้อมูลนี้อาจต่างจากสถิติทางราชการ การรังวัดหรือการยืนยันเขตทางกฎหมายควรใช้เอกสารจากหน่วยงานที่เกี่ยวข้อง
+The conversion repairs overlapping edges, simplifies shared lines, rounds coordinates to four decimal places and drops unused fields including postcodes. These boundaries support national-scale visualization. Area estimates may differ from administrative statistics. Consult the responsible authority for survey or legal use.
 
-## สร้างซ้ำ
+## Reproduce
 
-สั่งจากไดเรกทอรีว่างด้วย Node.js 24 และ npm จากนั้นเปรียบเทียบไฟล์ที่ได้กับไฟล์ใน `public/data/`
+Run the following in an empty directory with Node.js 24 and npm. Compare the generated file with `public/data/thailand.json`.
 
 ```sh
 set -eu
@@ -30,4 +30,4 @@ npx --yes mapshaper@0.8.40 province.geojson \
 echo 'ff0bdf38e59a18ab54ed52f4a27d6d736d05b78a62bf2cbe1c367235cd109a35  thailand.json' | sha256sum -c -
 ```
 
-ตรวจสอบไฟล์ที่ได้ด้วย Shapely 2.2.0 และ GEOS 3.14.1 แล้ว พบ 77 รหัสตรงตามชุดจังหวัด ชื่อไทยและอังกฤษไม่ซ้ำกัน ทุกพื้นที่มีรูปทรงถูกต้อง และการตรวจ `coverage_is_valid(geometries, gap_width=0.0001)` ผ่าน
+Checks with Shapely 2.2.0 and GEOS 3.14.1 confirmed the expected set of 77 province codes, unique names in each language and valid geometries. The shared-edge check `coverage_is_valid(geometries, gap_width=0.0001)` passed.

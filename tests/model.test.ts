@@ -33,6 +33,8 @@ const gpp = data<Record<string, Row["gpp"]>>("gpp");
 const health = data<Record<string, number>>("health");
 const light = data<Record<string, number>>("brightness");
 const hospitals = data<Hospital[]>("hospitals");
+const poverty = data<Record<string, NonNullable<Row["poverty"]>>>("poverty");
+const built = data<Record<string, NonNullable<Row["built"]>>>("built");
 const rows = map.features.map(({ properties }) => {
   const { code } = properties;
   return {
@@ -42,6 +44,8 @@ const rows = map.features.map(({ properties }) => {
     gpp: gpp[code],
     health: health[code],
     light: light[code],
+    built: built[code],
+    poverty: poverty[code],
   };
 });
 
@@ -54,7 +58,7 @@ test("all layers join to 77 distinct province codes including Bangkok and Bueng 
   const codes = rows.map((r) => r.code).sort();
   assert.equal(rows.find((r) => r.code === "10")?.name, "กรุงเทพมหานคร");
   assert.equal(rows.find((r) => r.code === "38")?.name, "บึงกาฬ");
-  for (const table of [pop, houses, gpp, light, health]) {
+  for (const table of [pop, houses, gpp, light, health, built]) {
     assert.deepEqual(Object.keys(table).sort(), codes);
   }
   for (const { geometry, properties } of map.features) {
@@ -139,10 +143,15 @@ test("metric calendars cover exactly the years available in each dataset", () =>
   assert.deepEqual(period("access"), [2022]);
   assert.deepEqual(period("policy"), [2022]);
   assert.deepEqual(period("light"), [2016]);
+  assert.deepEqual(period("poverty"), full);
+  assert.deepEqual(period("built"), [2000, 2005, 2010, 2015, 2020]);
   for (const row of rows) {
     assert.deepEqual(Object.keys(row.pop), full.map(String));
     assert.deepEqual(Object.keys(row.houses), full.map(String));
     assert.deepEqual(Object.keys(row.gpp), period("gpp").map(String));
+    assert.deepEqual(Object.keys(row.built), period("built").map(String));
+    for (const v of Object.values(row.built))
+      assert.ok(Number.isFinite(v) && v >= 0 && v <= row.area);
     assert.ok(Number.isSafeInteger(row.health) && row.health > 0);
     assert.ok(Number.isFinite(row.light) && row.light >= 0 && row.light <= 100);
     for (const year of full) {
@@ -170,6 +179,25 @@ test("national totals agree with published population, housing, GPP and registry
   assert.equal(value(th, "access", 2022), 66_090_475 / 1093);
   assert.ok(Math.abs(value(th, "gpp", 2024) - 18_683_885.256589) < 0.001);
   assert.equal(gpp["10"][2024], 6_351_791.655076);
+});
+
+test("built area sums across provinces while national poverty keeps the published estimate", () => {
+  const country = combine(rows, poverty.TH);
+  for (const y of period("built")) {
+    assert.equal(
+      value(country, "built", y),
+      rows.reduce((sum, row) => sum + row.built[y], 0),
+    );
+  }
+  assert.equal(fmt(value(country, "poverty", 2025), "poverty"), "3.27");
+  const missing = value(
+    rows.find((r) => r.code === "12")!,
+    "poverty",
+    2025,
+  );
+  assert.ok(Number.isNaN(missing));
+  assert.equal(fmt(missing, "poverty"), "ไม่มีข้อมูล");
+  assert.ok(Number.isNaN(value(combine(rows), "poverty", 2025)));
 });
 
 function sample(code: string, people: number, facilities = 1): Row {
@@ -283,7 +311,17 @@ test("CSV preserves Thai, year-specific fields, calendar and scenario parameters
         assert.equal(cell("province_code"), row.code);
         assert.equal(cell("province_th"), row.name);
         assert.equal(+cell("year_ce"), year);
-        assert.equal(+cell("population"), population(row, year));
+        if (m === "built") {
+          assert.equal(+cell("built_surface_km2"), row.built[year]);
+          assert.ok(!header.includes("population"));
+        } else assert.equal(+cell("population"), population(row, year));
+        if (m === "poverty") {
+          const rate = row.poverty[year];
+          assert.equal(
+            cell("poverty_headcount_pct"),
+            rate === null ? "" : String(rate),
+          );
+        }
         if (m === "gpp") {
           const field =
             year === 2024

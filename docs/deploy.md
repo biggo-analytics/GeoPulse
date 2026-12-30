@@ -1,25 +1,27 @@
-# เผยแพร่ GeoPulse บน Cloudflare Workers
+# Deploy GeoPulse on Cloudflare Workers
 
-GitHub Actions ใช้ Node.js 24 และเวอร์ชันของ Wrangler จาก `package-lock.json` ทั้งในขั้นทดสอบและขั้นเผยแพร่ ใช้บริการ Workers กับ Static Assets ในโปรเจกต์เดียว
+GitHub Actions uses Node.js 24 and the Wrangler version pinned by `package-lock.json`. A single deployment serves the Worker and its static assets.
 
-## ตั้งค่าครั้งแรก
+## First deployment
 
-1. ใน Cloudflare เปิด **Workers & Pages** ตรวจสอบว่าเปิดใช้โดเมนย่อย `workers.dev` แล้ว คัดลอก Account ID ของบัญชีที่จะใช้ ตรวจสอบด้วยว่าชื่อ Worker `geopulse` ว่างหรือเป็นแอปที่ตั้งใจอัปเดต เพราะการเผยแพร่จะอัปเดต Worker ชื่อนี้
-2. ใน **My Profile → API Tokens → Create Token** สร้างโทเคนที่มีสิทธิ์ **Account → Workers Scripts → Edit** จำกัดเฉพาะบัญชีเป้าหมาย การใช้เส้นทางบนโดเมนส่วนตัวอาจต้องเพิ่มสิทธิ์ให้โซนที่เกี่ยวข้อง
-3. ใน GitHub เปิด **Settings → Environments** สร้าง environment ชื่อ `production` กำหนด **Deployment branches and tags** ให้รับเฉพาะสาขา `main` แล้วเพิ่ม **Environment secrets** สองรายการ
+1. In Cloudflare, open **Workers & Pages**, enable a `workers.dev` subdomain and copy the target account ID. Verify that the Worker name `geopulse` is available or belongs to the app you plan to update.
+2. Under **My Profile → API Tokens → Create Token**, grant **Account → Workers Scripts → Edit** for that account only. Routes on custom domains may require extra zone permissions.
+3. In GitHub, open **Settings → Environments** and create `production`. Under **Deployment branches and tags**, allow only the `main` branch. Add both environment secrets.
 
-   | ชื่อ | ค่า |
+   | Secret | Value |
    | --- | --- |
-   | `CLOUDFLARE_ACCOUNT_ID` | Account ID จากขั้นแรก |
-   | `CLOUDFLARE_API_TOKEN` | API Token ที่เพิ่งสร้าง |
+   | `CLOUDFLARE_ACCOUNT_ID` | The target account ID |
+   | `CLOUDFLARE_API_TOKEN` | The scoped API token |
 
-   หากใช้ Environment secrets ไม่ได้ ให้ใช้ **Settings → Secrets and variables → Actions → Repository secrets** แทน เก็บโทเคนไว้ใน GitHub Secrets เท่านั้น แนะนำให้ป้องกันสาขา `main` และบังคับผ่านงาน **Check, build and test** ก่อนรวมโค้ด
+   If environment secrets are unavailable, use **Settings → Secrets and variables → Actions → Repository secrets**. Keep the token in GitHub Secrets. Consider protecting `main` and requiring the **Check, build and test** job before merging.
 
-4. เปิด **Actions → GeoPulse CI/CD → Run workflow** เลือก `main` แล้วเริ่มงาน เมื่อสำเร็จให้เปิด URL ที่ Wrangler รายงานในขั้น **Deploy to Cloudflare Workers** ตรวจสอบว่าเว็บโหลดได้และข้อมูลปรากฏตามที่คาดไว้
+4. Open **Actions → GeoPulse CI/CD → Run workflow**, select `main` and start the run. After **Deploy to Cloudflare Workers** completes, open the URL Wrangler reports. Check the map, province data and `/api/v1`.
 
-## ตรวจสอบผลและแก้ปัญหา
+## Checks and release behavior
 
-- ทุกครั้งที่ push ไปยังสาขาหรือเปิดและอัปเดต pull request ระบบจะติดตั้งด้วย `npm ci` ตรวจโค้ด รันชุดทดสอบ สร้างแอป ทดลองแพ็ก Worker ด้วย `wrangler deploy --dry-run` และรันทดสอบด้วย Playwright บน Chromium หากเบราว์เซอร์ทดสอบไม่ผ่าน ดาวน์โหลด `browser-diagnostics` ในหน้า run ได้เมื่อมีไฟล์ผลทดสอบ
-- การ push เข้า `main` และการสั่งรันเองบน `main` จะเผยแพร่เมื่อการตรวจสอบผ่านและ commit ยังตรงกับหัวสาขา งานเผยแพร่ใช้ไฟล์ `dist/` จาก artifact `web` ของรอบเดียวกัน รันได้ครั้งละหนึ่งงาน หากเปิดให้มีผู้อนุมัติ ต้องอนุมัติใน GitHub ก่อนเผยแพร่
-- เมื่อยังตั้งค่า secrets ไม่ครบ งานอัตโนมัติจะข้ามการเผยแพร่และแจ้งใน **Summary** ส่วนการสั่งรันเองบน `main` จะรายงานข้อผิดพลาด เพื่อยืนยันว่าเผยแพร่จริงให้ตรวจผลขั้น **Deploy to Cloudflare Workers** และดูเวอร์ชันที่ใช้งานอยู่ในหน้า Worker
-- หากพบปัญหาหลังเผยแพร่ ให้เลือกเวอร์ชันที่เคยทำงานได้ใน **Workers & Pages → geopulse → Deployments** แล้วย้อนกลับ จากนั้น revert การเปลี่ยนแปลงที่มีปัญหาบน GitHub เพื่อให้โค้ดและเวอร์ชันที่ให้บริการตรงกัน
+- Branch pushes and pull requests run `npm ci`, type checks, unit tests, a production build, `wrangler deploy --dry-run` and Playwright tests in Chromium. The run page offers a `browser-diagnostics` artifact when browser failures generate reports.
+- Pushes and manual runs on `main` deploy after verification if the revision still matches the head of `main`. The release job uses the `dist/` assets from the same run's `web` artifact. Production deployments run one at a time and respect required environment approvals.
+- If either secret is missing, automatic runs skip deployment and record the reason in **Summary**. Manual runs on `main` fail in that case. Check the **Deploy to Cloudflare Workers** step and the active Worker version to confirm publication.
+- To recover a broken release, restore a working version under **Workers & Pages → geopulse → Deployments** and revert the offending change on GitHub.
+
+The verification job downloads the pinned WorldCover originals during `npm run build:full`. It packs the tested build into `web.tar` to avoid uploading thousands of files individually to GitHub. After deployment, the workflow checks the public HTML, a Bangkok API observation and a native WorldCover block against the artifact. This check expects a public `geopulse.<subdomain>.workers.dev` endpoint. If you rename the Worker or manage it behind Access, adapt the check to your deployment.

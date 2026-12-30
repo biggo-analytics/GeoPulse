@@ -1,16 +1,16 @@
-# ผลิตภัณฑ์มวลรวมจังหวัด (GPP)
+# Gross Provincial Product
 
-[สำนักงานสภาพัฒนาการเศรษฐกิจและสังคมแห่งชาติ (สศช.)](https://www.nesdc.go.th/) เผยแพร่ [Gross Regional and Provincial Product 1995–2024 ฉบับปี 2024](https://www.nesdc.go.th/wp-content/uploads/2026/03/GPP-2024-On-Web-1995-2024.xlsx) ไฟล์ [gpp.json](../public/data/gpp.json) คัดเฉพาะยอดรวมรายจังหวัด ณ ราคาตลาดปัจจุบัน หน่วยล้านบาท ใช้ปีปฏิทิน ค.ศ. เป็นคีย์ เช่น `data["10"]["2024"]` มีค่า 6,351,791.655076 ล้านบาทสำหรับกรุงเทพมหานคร
+The source is the [Office of the National Economic and Social Development Council](https://www.nesdc.go.th/) (NESDC), [Gross Regional and Provincial Product 1995–2024](https://www.nesdc.go.th/wp-content/uploads/2026/03/GPP-2024-On-Web-1995-2024.xlsx). [gpp.json](../public/data/gpp.json) reports current market prices in millions of Thai baht, keyed by province code and Gregorian calendar year. For example, `data["10"]["2024"]` gives Bangkok's preliminary 2024 GPP of 6,351,791.655076 million baht.
 
-- ปี 2011–2024 (พ.ศ. 2554–2567) มีข้อมูลครบทั้ง 77 จังหวัด เริ่มในปีที่บึงกาฬมีข้อมูลแยกจากหนองคาย
-- ปี 2020–2023 เป็นข้อมูลปรับปรุง (`r`) ปี 2024 เป็นข้อมูลเบื้องต้น (`p`) ค่าปัจจุบันอาจต่างจากชุดเผยแพร่นี้หาก สศช. ปรับปรุงตัวเลขภายหลัง
-- การเปลี่ยนแปลงเป็นมูลค่าตามราคาของแต่ละปี มีผลจากทั้งราคาและปริมาณ หากวิเคราะห์การเติบโตที่ขจัดผลของราคา ให้ใช้ตารางปริมาณลูกโซ่แยกต่างหาก
-- สคริปต์อ่านตาราง `GROSS PROVINCIAL PRODUCT AT CURRENT MARKET PRICES` ในชีต NE, NO, SO, EA, WE, CE และ BKK&VIC จับคู่ชื่อภาษาอังกฤษกับ [ขอบเขตจังหวัด](boundaries.md) พร้อมบัญชีชื่อสะกดต่างกันห้ารายการ รหัสสี่หลักในตารางของ สศช. ใช้คนละระบบกับรหัสจังหวัดของแผนที่
-- สคริปต์ตรวจเลขตรวจสอบ SHA-256 ของไฟล์ต้นฉบับ รหัสจังหวัดไม่ซ้ำ ความครบถ้วน 1,078 ค่า และผลรวมทั้งประเทศเทียบกับ GDP ในชีต WK ทุกปี โดยกำหนดส่วนต่างสูงสุด 0.001 ล้านบาทเพื่อรองรับการปัดเศษ
+- The 2011–2024 series covers all 77 provinces, starting with the first separate observation for Bueng Kan after its separation from Nong Khai.
+- The workbook marks 2020–2023 as revised (`r`) and 2024 as preliminary (`p`). Later publications can revise these estimates.
+- Nominal changes reflect both prices and production. Use the separate chain-volume tables for inflation-adjusted analysis.
+- [The importer](../scripts/gpp.py) reads the current market price tables on sheets NE, NO, SO, EA, WE, CE and BKK&VIC. It matches normalized English province names with [the map](boundaries.md), including five spelling aliases. The workbook's four-digit identifiers follow a separate coding system.
+- Validation covers the source SHA-256, unique province codes, all 1,078 observations and the sum across provinces for each year. Allowing 0.001 million baht for rounding, these totals reconcile with national GDP on the WK sheet.
 
-## สร้างข้อมูลซ้ำ
+## Reproduce
 
-รันจากรากโครงการด้วย Python 3.10 ขึ้นไปภายใน virtual environment เครื่องมือเหล่านี้ใช้เฉพาะตอนจัดทำข้อมูล
+From the project root in a Python 3.10+ virtual environment, run the following commands. This dependency is used only for data preparation.
 
 ```sh
 python -m pip install openpyxl==3.1.5
@@ -18,4 +18,4 @@ python scripts/gpp.py
 git diff --exit-code -- public/data/gpp.json
 ```
 
-หากมีไฟล์ต้นฉบับอยู่แล้ว ใช้ `python scripts/gpp.py --file /path/to/GPP-2024-On-Web-1995-2024.xlsx` ทั้งสองวิธีตรวจสอบเนื้อหาไฟล์ก่อนประมวลผลเหมือนกัน
+For an existing local copy use `python scripts/gpp.py --file /path/to/GPP-2024-On-Web-1995-2024.xlsx`. Both paths verify the workbook digest before parsing.

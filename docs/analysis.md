@@ -1,94 +1,96 @@
-# วิธีอ่านและตรวจผลวิเคราะห์ GeoPulse
+# Interpreting GeoPulse
 
-GeoPulse ช่วยคัดเลือกพื้นที่สำหรับลงไปตรวจสอบต่อใน 77 จังหวัด รวมกรุงเทพมหานคร ตัวอย่างเช่น ถ้าเพิ่มหน่วยบริการสุขภาพ 20 หน่วย จังหวัดใดจะได้รับก่อน และยังมีจังหวัดเกินเกณฑ์กี่แห่ง คำตอบขึ้นอยู่กับปีฐาน นิยามโรงพยาบาล และกติกาที่ผู้วิเคราะห์เลือก
+GeoPulse helps analysts decide where to investigate further across Thailand's 77 provinces, including Bangkok. For example, with funding for 20 new health service units, which provinces would receive them first? How many would still exceed the target? The answers depend on the reference year, facility definition and allocation rule.
 
-## ข้อมูลที่ตอบคำถามแต่ละแบบ
+## Choosing a view
 
-| หน้าจอ | ใช้ตอบคำถาม | สิ่งที่ต้องระวัง |
+| View | Question | Limitation |
 | --- | --- | --- |
-| Atlas | คนและบ้านตามทะเบียนกระจายตัวอย่างไร | ประชากรแฝง ผู้เดินทาง และบ้านว่างอาจทำให้ความต้องการบริการต่างจากยอดทะเบียน |
-| People | สองจังหวัดเปลี่ยนไปอย่างไร หากแนวโน้มเดิมดำเนินต่อจะเป็นอย่างไรในปีหน้า | การเปลี่ยนทะเบียนอาจเกิดจากการย้ายชื่อหรือการปรับปรุงข้อมูล |
-| Access | จังหวัดใดมีจำนวนคนต่อโรงพยาบาลในทะเบียนสูง | สัดส่วนระดับจังหวัดบอกภาระโดยประมาณ การวัดเวลาเดินทางหรือคิวรอต้องใช้ข้อมูลเพิ่ม |
-| Signals | มูลค่าการผลิตและจำนวนคนเปลี่ยนไปอย่างไร แสงไฟกระจุกตัวที่ใด | ข้อมูลแสงไฟมีเพียงปีเดียว ส่วนมูลค่าการผลิตยังรวมผลของราคา |
-| Policy Lab | เมื่องบ ต้นทุน หรือเกณฑ์เปลี่ยน กฎการจัดสรรให้ผลอย่างไร | ใช้เปรียบเทียบสมมติฐาน การอนุมัติงบยังต้องประเมินต้นทุนและความต้องการจริง |
+| Atlas | Where are registered people and homes concentrated? | Commuters, unregistered residents and vacant homes can affect demand. |
+| People | How do two provinces compare? What if the recent trend continues? | Changes in registration records can also reflect administrative updates. |
+| Access | Which provinces have the most registered residents per eligible hospital? | This is a proxy for service load. Measuring travel or waiting time requires additional data. |
+| Signals | How have production and population changed? Where are night lights concentrated? | Imagery covers one year. Changes in nominal output include changes in prices. |
+| Policy Lab | How does changing the budget, cost or target affect resource allocation? | Budget approval requires local cost and demand estimates. |
 
-[ตัวช่วยถามข้อมูล](../src/assistant.ts) จับคู่คำสำคัญ ชื่อจังหวัด และปีกับตารางในเบราว์เซอร์ แล้วใช้กฎคำนวณและเรียงลำดับ ลองถาม “ประชากรเชียงใหม่ปี 2568 เทียบกับ 2567” ก่อนใช้คำตอบ ให้ตรวจจังหวัด ปี หน่วย และแหล่งที่แสดง โดยเฉพาะเมื่อสะกดผิดหรือถามหลายเรื่องพร้อมกัน ตัวช่วยไม่ได้ประเมินสาเหตุทางสังคมหรือผลการรักษา
+The [question assistant](../src/assistant.ts) matches terms, places and years to local tables. It calculates values and rankings in the browser. Check the returned area, year, units and source, especially with typos or questions involving several measures. It cannot establish social causes or health outcomes.
 
-## ฐานการคำนวณ
+## Data definitions
 
-[แบบจำลอง](../src/model.ts) เชื่อมตารางด้วยรหัสจังหวัดสองหลัก ใช้ ค.ศ. ใน JSON และ CSV และบวก 543 เพื่อแสดง พ.ศ. บนหน้าจอ คอลัมน์ที่มีปีต่อท้ายใน CSV ใช้ปีตามชื่อคอลัมน์ จึงอาจต่างจากปีที่เลือก เช่น `lit_share_pct_2016` ใช้ภาพปี 2559 เสมอ
+The [model](../src/model.ts) joins provincial tables on two-digit codes. JSON and CSV use Gregorian years. Thai Buddhist calendar years add 543. A year in a CSV column name overrides the row year. For example, `lit_share_pct_2016` always refers to the 2016 image.
 
-- [ประชากรและบ้าน](population.md) ใช้ข้อมูลสิ้นปี 2554–2568 กำหนดให้ `P(t)` เป็นผลรวมชายและหญิงตามทะเบียนปี t อัตราเปลี่ยนแปลงรายปีคำนวณจาก `100 × (P(t) / P(t−1) − 1)` เริ่มปี 2555
-- ความหนาแน่นเท่ากับ `P(t) / พื้นที่จังหวัด (ตร.กม.)` โดยใช้ [พื้นที่โดยประมาณชุดเดียว](boundaries.md) ทุกปี ค่าระดับประเทศใช้ผลรวมประชากรหารผลรวมพื้นที่ จังหวัดเล็กและใหญ่จึงมีน้ำหนักต่างกัน
-- [ผลิตภัณฑ์จังหวัด](gpp.md) ใช้ล้านบาท ณ ราคาประจำปี 2554–2567 ปีสุดท้ายเป็นข้อมูลเบื้องต้น หากถาม GPP ต่อคน ตัวช่วยคูณหนึ่งล้านแล้วหารด้วยประชากรตามทะเบียนของปีนั้น ตัวหารอาจต่างจากประมาณการประชากรของ สศช. และตัวเลขนี้ใช้แทนรายได้ครัวเรือนไม่ได้
-- [โรงพยาบาล](health.md) ใช้ข้อมูลปีฐาน 2565 จำนวน 1,093 แห่งที่ผ่านเกณฑ์ เมื่อนับประชากร 66,090,475 คน จะได้ประมาณ 60,467 คนต่อแห่งทั่วประเทศ จุดบนแผนที่เป็นพิกัดปี 2563 ที่จับคู่ได้ 875 แห่ง จำนวนที่จับคู่ได้ขึ้นอยู่กับชื่อและขอบเขตพื้นที่
-- สีแผนที่ทั่วไปสะท้อนลำดับจังหวัดภายในตัวชี้วัดและปีที่เลือก แบ่งเป็นเจ็ดระดับ ถ้าทุกจังหวัดเพิ่มขึ้นพร้อมกัน อันดับอาจคงเดิม เมื่อต้องการเทียบปีให้ดูตัวเลขหรือกราฟ ใน Policy Lab พื้นที่ไม่ได้รับหน่วยเพิ่มมีสีแยกต่างหาก ส่วนสีอื่นแปรตามจำนวนหน่วยที่ได้เทียบกับค่าสูงสุดของสถานการณ์นั้น
+- [Population and housing](population.md) cover year-end registrations from 2011 through 2025. Define `P(t)` as the sum of male and female registration counts in year t. Annual percentage change is `100 × (P(t) / P(t−1) − 1)`, starting in 2012. The [district and subdistrict polygons](areas.md) link to the [2025 snapshot](local-population.md). Some Bangkok shapes contain several subdistricts. Historical local tables use a different schema and require a code crosswalk before comparison.
+- Density is `P(t) / approximate province area in km²`. The [area estimates](boundaries.md) stay constant across years. National density divides the combined population by the combined area.
+- [Gross Provincial Product](gpp.md) uses current market prices in millions of baht from 2011 through 2024. The last year is preliminary. For a per-person query the assistant multiplies by one million and divides by the registered population that year. NESDC's own denominator may differ. Output per resident cannot establish household income.
+- [Hospital counts](health.md) cover 1,093 eligible facilities in the 2022 registry. With 66,090,475 registered residents, the national ratio is about 60,467 people per facility. Only 875 of these hospitals match 2020 coordinates. The broader [facility catalogue](facilities.md) has different inclusion criteria and overlaps with this registry. Adding the two counts would double-count facilities.
+- [Built-up surface](built.md) measures the modeled footprint of structures at five-year intervals from 2000 to 2020. [Poverty rates](poverty.md) follow published survey weights. A missing value is rendered separately from zero. Interpret both in light of differences in data dates.
+- The [gridded population study](grid-analysis.md) compares WorldPop with annual registrations. The [province clustering analysis](clusters.md) groups profiles using multiple measures. Similar profiles may still have different drivers, and local validation remains important.
+- Most map colors reflect provincial ranks for the selected measure and year in seven groups. If every province grows at a similar rate, ranks can stay the same. Use actual values or graphs for comparisons over time. Policy Lab distinguishes zero placements and scales other colors relative to the largest allocation in that scenario.
 
-### การอ่านแสงไฟกลางคืน
+### Reading the night-light layer
 
-[สคริปต์แผนที่](../scripts/terrain.py) ต่อภาพจากชั้น VIIRS Black Marble ปี 2559 ของ [NASA Earthdata GIBS](https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs) จำนวน 48 แผ่น ที่ระดับซูม 6 ใน Web Mercator แล้ววาดขอบเขตแต่ละจังหวัดลงบนกริดเดียวกัน ค่าแสงที่แสดงคำนวณจากภาพก่อนบีบอัดเป็น WebP
-
-```text
-สัดส่วนสว่าง (%) = 100 × จำนวนพิกเซลในจังหวัดที่ช่องสีแดง ≥ 80 / จำนวนพิกเซลในจังหวัด
-```
-
-เกณฑ์ 80 จาก 255 เป็นเกณฑ์สำรวจภาพ ปัดผลจังหวัดเป็นทศนิยมสองตำแหน่งแล้วถ่วงน้ำหนักด้วยพื้นที่เพื่อหาค่าประเทศ ผลรวมแบบถ่วงน้ำหนักได้ประมาณ 8.60% ความละเอียดภาพ การฉายแผนที่ สีพื้นหลัง และเกณฑ์ที่เลือกมีผลต่อจังหวัดขนาดเล็กและชายฝั่ง แสงอาจมาจากท่าเรือ ถนน หรือโรงงาน จึงควรตีความเป็นดัชนีของภาพชุดนี้ หลีกเลี่ยงการแปลงเป็นปริมาณรังสี จำนวนผู้อยู่อาศัย หรือระดับความยากจน
-
-ภาพพื้นหลังใช้ข้อมูลชายฝั่ง แม่น้ำ และเส้นเขตจาก [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) และความสูงแบบ Terrarium จาก [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) สร้างเงาภูมิประเทศและปรับสีเพื่อการแสดงผล เครดิตชั้นความสูงทั่วโลกตาม [ข้อกำหนดผู้ให้ข้อมูล](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) ได้แก่ Global ETOPO1 จาก U.S. National Oceanic and Atmospheric Administration และ GMTED2010 กับ SRTM จาก U.S. Geological Survey
-
-## ตรวจแนวโน้มประชากรใน People
-
-เลือกปีฐาน t ตั้งแต่ 2558 เป็นต้นไป ใช้จำนวนคนห้าปีสิ้นสุดที่ปีฐาน คำนวณเส้นถดถอยกำลังสองน้อยที่สุด โดยกำหนดแกนเวลา `x = −2, −1, 0, 1, 2` และให้ `p` เป็นจำนวนคนของปีที่ตรงกับ x
+The [terrain script](../scripts/terrain.py) mosaics 48 Web Mercator tiles from the 2016 VIIRS Black Marble layer in [NASA Earthdata GIBS](https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs) at zoom level 6. It rasterizes each province on the same grid and measures the image before display styling and WebP compression.
 
 ```text
-ความชันต่อปี = Σ(x × p) / 10
-ค่าคาดปีถัดไป = max(0, ปัดเป็นจำนวนเต็ม(ค่าเฉลี่ย p + 3 × ความชันต่อปี))
-MAPE (%) = 100 × ค่าเฉลี่ยของ |ค่าคาด / ค่าจริง − 1|
+Bright share (%) = 100 × count of province pixels with red channel ≥ 80 / province pixel count
 ```
 
-ปีถัดไปอยู่ห่างจากจุดกึ่งกลางของห้าปีสามช่วงเวลา จึงคูณความชันด้วยสาม การทดสอบย้อนหลังเลื่อนปีฐานทีละปีและใช้เฉพาะข้อมูลก่อนปีที่ต้องการทำนาย เมื่อเลือกปี 2558 มีข้อมูลพอสำหรับพยากรณ์ครั้งแรก แต่ยังคำนวณ MAPE ย้อนหลังไม่ได้
+The 80 out of 255 threshold is exploratory. The national value of roughly 8.60% uses provincial percentages rounded to two decimals and weighted by approximate province area. Resolution, projection, background color and threshold affect small provinces and coastlines. Ports, roads and factories can all emit light. This image-derived indicator cannot quantify radiance, residents or poverty. Repeated measurements would require harmonized, calibrated imagery.
 
-**ผลเปรียบเทียบกับวิธีใช้ยอดปีล่าสุดเป็นค่าคาด** คำนวณจากข้อมูลในโครงการ โดยทำนายปี 2559–2568 ทีละปี รวมสิบครั้งต่อพื้นที่ ค่ายิ่งต่ำยิ่งใกล้ผลจริง
+The backdrop combines coasts, rivers and boundaries from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) with shaded and color-adjusted Terrarium elevation from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). [Terrain credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) include global ETOPO1 terrain data from the U.S. National Oceanic and Atmospheric Administration and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
 
-| ขอบเขตการทดสอบ | แนวโน้มห้าปี | ใช้ยอดปีก่อน |
+## Evaluating the one-year population forecast
+
+For each reference year from 2015 onward, the model fits an ordinary least squares trend to the five most recent annual counts. Let x run from −2 through 2, with p the population in the corresponding year. The next year falls three steps beyond the midpoint of this window.
+
+```text
+Slope per year = Σ(x × p) / 10
+Next year = max(0, round(mean(p) + 3 × slope))
+Mean absolute percentage error (MAPE) = 100 × mean(|prediction / observation − 1|)
+```
+
+Backtesting moves forward one year at a time, using only earlier observations for each forecast. At the first reference year the model can make a prediction but has no past errors to summarize.
+
+**Historical comparison.** Each region has ten one-year predictions for 2016 through 2025. Lower percentages mean smaller errors.
+
+| Evaluation | Five-year linear trend | Previous year's count |
 | --- | ---: | ---: |
-| เฉลี่ย MAPE ของ 77 จังหวัด ให้น้ำหนักเท่ากัน | 0.376% | 0.462% |
-| MAPE ของยอดรวมประเทศ | 0.316% | 0.239% |
+| Average MAPE across 77 equally weighted provinces | 0.376% | 0.462% |
+| MAPE of the national series | 0.316% | 0.239% |
 
-แนวโน้มห้าปีคลาดเคลื่อนน้อยกว่าใน 44 จังหวัด ขณะที่ยอดรวมประเทศใช้ยอดปีก่อนแล้วคลาดเคลื่อนน้อยกว่า ผลนี้ชี้ว่าควรเลือกวิธีตามพื้นที่และวัตถุประสงค์ MAPE สรุปความคลาดเคลื่อนในอดีตเท่านั้น แบบจำลองยังไม่มีช่วงคาดการณ์ และไม่แยกการเกิด การตาย การย้ายถิ่น หรือเหตุการณ์พลิกแนวโน้ม
+The linear trend had smaller errors in 44 provinces. The previous year's count performed better for the national aggregate. Choose a baseline suited to the geographic scale. These historical errors provide no prediction interval. The model does not separately estimate births, deaths, migration or sudden changes in registration.
 
-## ทดลองจัดสรรหน่วยบริการสุขภาพ
+## Simulating health service capacity
 
-กำหนดให้ `Pᵢ` คือประชากรปี 2565 และ `Hᵢ` คือโรงพยาบาลในทะเบียนของจังหวัด i ทุกหน่วยรองรับคนได้เท่ากันตามเป้าหมาย T และมีต้นทุนต่อหน่วย C เท่ากัน งบรวม B และ C ใช้หน่วยล้านบาท
+For province i, let Pᵢ be the 2022 population and Hᵢ the eligible hospital count. All facilities are assumed to serve the same target number of people T. Budget B and the constant cost C per additional unit are both in millions of baht.
 
-1. เริ่มจากจำนวนหน่วยใหม่ `aᵢ = 0` ทุกจังหวัด คำนวณภาระ `Pᵢ / (Hᵢ + aᵢ)`
-2. เพิ่มหนึ่งหน่วยให้จังหวัดที่ภาระสูงสุดแล้วคำนวณซ้ำ หากค่าเท่ากัน ระบบเลือกจังหวัดแรกตามลำดับข้อมูล
-3. หยุดเมื่อภาระสูงสุดไม่เกิน T หรือจัดสรรครบ `⌊B / C⌋` หน่วย เงินที่ใช้เท่ากับ `C × Σaᵢ` การเลือกจังหวัดบนแผนที่เปลี่ยนเฉพาะรายละเอียดที่ดู การจัดสรรยังใช้ครบ 77 จังหวัด
-4. คำนวณจำนวนคนส่วนเกินตามสมมติฐานจาก `Σ max(0, Pᵢ − (Hᵢ + aᵢ) × T)` แยกส่วนเกินทีละจังหวัดก่อนรวม จึงไม่นำกำลังรองรับที่เหลือของจังหวัดหนึ่งไปหักอีกจังหวัด
+1. Start with zero added units aᵢ in every province and calculate `Pᵢ / (Hᵢ + aᵢ)`.
+2. Add one unit to the province with the highest ratio, then recalculate. The first province in input order wins ties.
+3. Stop when the highest ratio is at or below T or after allocating `⌊B / C⌋` units. Spending is `C × Σaᵢ`. Selecting a province shows local results while the allocation still covers all 77 provinces.
+4. Compute excess population under the assumed capacity as `Σ max(0, Pᵢ − (Hᵢ + aᵢ) × T)`. Surplus capacity in one province does not offset excess demand elsewhere.
 
-**ตัวอย่าง** ใช้ต้นทุน 25 ล้านบาทต่อหน่วย และเป้าหมาย 50,000 คนต่อหน่วย ลองเปลี่ยนเฉพาะงบรวม
+**Example.** Hold cost at 25 million baht per unit and target at 50,000 residents per unit. Change only the budget.
 
-| งบ (ล้านบาท) | เพิ่ม (หน่วย) | จังหวัดที่ได้เพิ่ม | คนส่วนเกินตามสมมติฐาน | จังหวัดยังเกินเกณฑ์ |
+| Budget (million THB) | New units | Recipient provinces | Residents above modeled capacity | Provinces above target |
 | ---: | ---: | ---: | ---: | ---: |
 | 0 | 0 | 0 | 13,628,534 | 54 |
 | 250 | 10 | 4 | 13,128,534 | 54 |
 | 500 | 20 | 5 | 12,628,534 | 54 |
 | 1,000 | 40 | 9 | 11,628,534 | 54 |
 
-ที่งบ 500 ล้านบาท กรุงเทพมหานครได้ 9 หน่วย สมุทรสาคร 4 สมุทรปราการ 3 นนทบุรี 2 และปทุมธานี 2 แม้จำนวนคนส่วนเกินตามสมมติฐานลดลงหนึ่งล้านคน ยังมี 54 จังหวัดเกินเกณฑ์เท่าเดิม หากเป้าหมายคือช่วยให้จังหวัดผ่านเกณฑ์มากที่สุด ควรทดสอบกฎจัดสรรอื่นควบคู่กัน
+With 500 million baht, Bangkok receives nine units, Samut Sakhon four, Samut Prakan three, Nonthaburi two and Pathum Thani two. Modeled excess falls by one million people while 54 provinces still exceed the target. If the objective is to bring as many provinces as possible below the threshold, compare alternative allocation rules.
 
-ตัวเลขส่วนเกินเป็นผลจากการตั้งสมมติฐานเรื่องกำลังรองรับ จึงสรุปจำนวนผู้ป่วยที่เข้าไม่ถึงบริการหรือประโยชน์ที่เกิดขึ้นจริงจากตัวเลขนี้ไม่ได้ ก่อนเลือกที่ตั้งต้องตรวจขนาดโรงพยาบาล จำนวนเตียง บุคลากร ค่าดำเนินงาน การเดินทางข้ามจังหวัด การส่งต่อ และบริการเอกชนร่วมกับผู้ปฏิบัติงานในพื้นที่
+This exercise cannot measure untreated patients or actual benefits. Before choosing sites, review bed counts, staff, recurring costs, cross-province trips, referrals and private services with local practitioners.
 
-## ตรวจสอบซ้ำและกำกับดูแลข้อมูล
+## Reproducibility and governance
 
-- รัน `npm test` ที่รากโครงการ [ชุดทดสอบแบบจำลอง](../tests/model.test.ts) ตรวจการเชื่อมรหัสจังหวัด ยอดรวมรายชุด ตำแหน่งหมุด ช่วงปี การแยกข้อมูลอนาคต การจำกัดงบ และ CSV ส่วน [ชุดทดสอบคำถาม](../tests/assistant.test.ts) ตรวจชื่อจังหวัด การเทียบปี และคำขอที่เกินขอบเขต การทดสอบโปรแกรมเหล่านี้ยังต้องเสริมด้วยการประเมินภาคสนามเมื่อออกแบบบริการจริง
-- สำหรับการตรวจผลย้อนหลัง ใช้ `forecast(row, 2025).mape` ทีละจังหวัดแล้วหาค่าเฉลี่ย และใช้ `forecast(combine(rows), 2025)` สำหรับประเทศ เปรียบเทียบกับ MAPE เมื่อแทนค่าคาดของปี y ด้วย `population(row, y−1)` ตารางงบใช้ `simulate(rows, {budget, cost: 25, target: 50000})` แล้วนับจังหวัดที่ `Pᵢ > (Hᵢ + aᵢ) × 50000`
-- ไฟล์ใน `public/data/` และผลจาก [API](../worker/index.ts) เปิดให้อ่านได้โดยตรง จัดเก็บเฉพาะข้อมูลที่เผยแพร่ได้ เช่น สถิติรวมและพิกัดสถานบริการ หลีกเลี่ยงการใส่เลขประจำตัว ที่อยู่รายบ้าน เวชระเบียน หรือคำถามที่ระบุบุคคลลงในชุดข้อมูลหรือ URL
-- เมื่อเปลี่ยนรุ่นข้อมูล ให้บันทึกเจ้าของ แหล่งที่มา วันที่อ้างอิง สิทธิ์เผยแพร่ รหัสตรวจสอบไฟล์ และรายการเปลี่ยนแปลง ตรวจยอดรวมและค่าผิดปกติกับผู้ดูแลข้อมูลก่อนเผยแพร่ เก็บรุ่นก่อนหน้าสำหรับตรวจสอบและย้อนกลับ โดยเฉพาะชั้นภาพที่ผู้ให้บริการอาจปรับปรุงใต้ URL เดิม
+- Run `npm test` at the project root. [Model tests](../tests/model.test.ts) check geographic joins, totals, coordinates, data calendars, forecast timing, budget limits and CSV output. [Assistant tests](../tests/assistant.test.ts) exercise place names, comparisons and unsupported requests. Field evaluation is a separate step.
+- To reproduce the forecast comparison, average `forecast(row, 2025).mape` across provinces and use `forecast(combine(rows), 2025)` for Thailand. Compare with the same error calculation using `population(row, y−1)` for each prediction year y. For the budget table, run `simulate(rows, {budget, cost: 25, target: 50000})` and count provinces where `Pᵢ > (Hᵢ + aᵢ) × 50000`.
+- Files under `public/data/` and responses from the [API](../worker/index.ts) are publicly readable. Publish only approved public aggregates and service locations. Keep personal identifiers, individual addresses, medical records and identifiable queries out of files and URLs.
+- For each update, record the publisher, URL, reference date, redistribution rights, checksum and changes. Review totals and outliers before release. Retain prior versions for review and rollback, particularly when imagery providers can update data at the same URL.
 
-## ขั้นถัดไปสำหรับใช้งานร่วมกับหน่วยงานรัฐ
+## Roadmap for public-sector pilots
 
-1. **เริ่มจากพื้นที่นำร่อง** เลือกจังหวัดเมืองและชนบท ตรวจสอบทะเบียนกับหน่วยบริการและท้องถิ่น วัดสัดส่วนพิกัดที่ยืนยันได้และเผยรายการข้อมูลที่ขาดให้ผู้ใช้เห็น
-2. **ประเมินการเข้าถึงจริง** เพิ่มโครงข่ายถนน เวลาเดินทาง และจำนวนบุคลากร ทดลองวัดสัดส่วนประชากรที่เดินทางถึงบริการภายในเวลาที่ตกลงร่วมกัน เทียบกับข้อมูลการเดินทางจริงที่รวมกลุ่มแล้ว
-3. **ทบทวนความเป็นธรรมและความเป็นส่วนตัว** ก่อนเพิ่มข้อมูลละเอียดขึ้น ให้ประเมินฐานกฎหมายและความเสี่ยงตาม PDPA กำหนดอายุข้อมูล ปิดบังกลุ่มขนาดเล็ก แยกข้อมูลจำกัดสิทธิ์ออกจากเว็บสาธารณะ และบันทึกการเข้าถึงตามบทบาท
-4. **ประเมินผลก่อนขยายพื้นที่** เปรียบเทียบหลายกฎการจัดสรรและหลายสมมติฐาน วัดผลต่างระหว่างพื้นที่และความคลาดเคลื่อนย้อนหลัง พร้อมให้เจ้าของบริการทบทวนข้อเสนอและบันทึกเหตุผลตัดสินใจทุกครั้ง
+1. **Verify coverage locally.** Select urban and rural pilot provinces. Reconcile service records with staff and publish the share of confirmed locations and remaining gaps.
+2. **Measure travel and capacity.** Add roads, travel times and staffing. Compare modeled access within agreed time limits with aggregated journey observations.
+3. **Review fairness and privacy.** Before adding finer-grained data, assess the lawful basis and risks under Thailand's PDPA. Set retention periods, suppress small groups, separate restricted data from the public application and audit role-based access.
+4. **Evaluate alternatives before scaling.** Compare allocation rules and assumptions across regions. Track forecast errors and require service owners to review proposals and record decisions.

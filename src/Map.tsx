@@ -168,8 +168,12 @@ export function MapView({
   });
   const drag = useRef(new Map<number, Point>());
   const moved = useRef(false);
-  const sorted = Object.values(values).sort((a, b) => a - b);
+  const missingColor = "#707d90";
+  const sorted = Object.values(values)
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
   const color = (n: number) => {
+    if (!Number.isFinite(n)) return missingColor;
     if (metric === "policy")
       return n === 0
         ? "#1e3660"
@@ -392,7 +396,9 @@ export function MapView({
                 {current!.name}
                 <strong>
                   {fmt(values[current!.code], metric)}{" "}
-                  <small>{metrics[metric][1]}</small>
+                  {Number.isFinite(values[current!.code]) && (
+                    <small>{metrics[metric][1]}</small>
+                  )}
                 </strong>
               </>
             )}
@@ -449,6 +455,12 @@ export function MapView({
             <small>{metric === "policy" ? "จำนวน" : "อันดับ"}</small>
             <small>{fmt(sorted.at(-1)!, metric)}</small>
           </div>
+          {sorted.length < rows.length && (
+            <small>
+              <span style={{ color: missingColor }}>■</span> ไม่มีข้อมูล{" "}
+              {rows.length - sorted.length} จังหวัด
+            </small>
+          )}
         </div>
       )}
     </>

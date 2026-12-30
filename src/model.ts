@@ -8,6 +8,8 @@ export type Row = {
   health: number;
   gpp: Record<number, number>;
   light: number;
+  poverty?: Record<number, number | null>;
+  built?: Record<number, number>;
 };
 export type Hospital = {
   id: string;
@@ -36,6 +38,13 @@ export const metrics = {
     "#f682aa",
   ],
   light: ["แสงไฟกลางคืน", "% พื้นที่สว่าง", "NASA VIIRS • ดัชนีภาพปี 2559", "#f5db76"],
+  poverty: [
+    "สัดส่วนคนจน",
+    "%",
+    "สศช. • ประชากรที่มีรายจ่ายเพื่อการบริโภคต่ำกว่าเส้นความยากจน",
+    "#fba3ac",
+  ],
+  built: ["พื้นที่สิ่งปลูกสร้าง", "ตร.กม.", "JRC • GHS-BUILT-S R2023A", "#fac672"],
   growth: ["การเปลี่ยนแปลงประชากร", "%", "เทียบปีก่อน • กรมการปกครอง", "#35dee9"],
   policy: ["หน่วยบริการเพิ่ม", "หน่วย", "แบบจำลอง • ฐานปี 2565", "#35dee9"],
 };
@@ -46,9 +55,20 @@ export const num = (n: number, d = 0) =>
     minimumFractionDigits: d,
   });
 export const fmt = (n: number, m: Metric) =>
-  num(n, m === "light" || m === "growth" ? 2 : m === "density" ? 1 : 0);
+  Number.isFinite(n)
+    ? num(
+        n,
+        ["light", "growth", "built", "poverty"].includes(m)
+          ? 2
+          : m === "density"
+            ? 1
+            : 0,
+      )
+    : "ไม่มีข้อมูล";
 export function period(m: Metric) {
   switch (m) {
+    case "built":
+      return [2000, 2005, 2010, 2015, 2020];
     case "gpp":
       return years.slice(0, -1);
     case "access":
@@ -70,6 +90,9 @@ export function value(
   allocation: Record<string, number> = {},
 ) {
   switch (m) {
+    case "built":
+    case "poverty":
+      return r[m]?.[y] ?? NaN;
     case "pop":
       return population(r, y);
     case "density":
@@ -88,7 +111,7 @@ export function value(
       return allocation[r.code] ?? 0;
   }
 }
-export function combine(rows: Row[]): Row {
+export function combine(rows: Row[], nationalPoverty?: Row["poverty"]): Row {
   const sum = (fn: (r: Row) => number) =>
     rows.reduce((acc, r) => acc + fn(r), 0);
   const area = sum((r) => r.area);
@@ -109,6 +132,13 @@ export function combine(rows: Row[]): Row {
       period("gpp").map((y) => [y, sum((r) => r.gpp[y])]),
     ),
     light: sum((r) => r.light * r.area) / area,
+    // Survey weights differ from the civil registration population.
+    poverty: nationalPoverty,
+    built: rows.every((r) => r.built)
+      ? Object.fromEntries(
+          period("built").map((y) => [y, sum((r) => r.built![y])]),
+        )
+      : undefined,
   };
 }
 // Five-year least-squares fit. Centring x at the middle year gives sum(x²) = 10.
@@ -167,6 +197,15 @@ export function simulate(rows: Row[], { budget, cost, target }: Params) {
 }
 export type Scenario = ReturnType<typeof simulate>;
 export function csv(rows: Row[], m: Metric, y: number, params: Params) {
+  // The built-up series extends beyond the registration calendar.
+  if (m === "built") {
+    const header =
+      "province_code,province_th,year_ce,approx_area_km2,built_surface_km2";
+    const lines = rows.map((r) =>
+      [r.code, r.name, y, r.area, r.built?.[y] ?? ""].join(","),
+    );
+    return "\uFEFF" + [header, ...lines].join("\r\n");
+  }
   const scenario = simulate(rows, params);
   const header = [
     "province_code",
@@ -192,6 +231,7 @@ export function csv(rows: Row[], m: Metric, y: number, params: Params) {
     );
   if (m === "growth") header.push("population_change_pct");
   if (m === "access") header.push("people_per_nonprivate_hospital");
+  if (m === "poverty") header.push("poverty_headcount_pct");
   const lines = rows.map((r) => {
     const row = [
       r.code,
@@ -215,6 +255,7 @@ export function csv(rows: Row[], m: Metric, y: number, params: Params) {
         params.target,
       );
     if (m === "growth" || m === "access") row.push(value(r, m, y).toFixed(3));
+    if (m === "poverty") row.push(r.poverty?.[y] ?? "");
     return row.join(",");
   });
   return "\uFEFF" + [header.join(","), ...lines].join("\r\n");

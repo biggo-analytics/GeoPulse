@@ -1,65 +1,81 @@
-# GeoPulse
-
-แผนที่วิเคราะห์ประชากร เศรษฐกิจ และบริการสุขภาพของไทยครบ 77 จังหวัด ใช้สถิติรวมที่ระบุปีได้ พร้อมเครื่องมือเปรียบเทียบทางเลือกด้านงบประมาณ
+# GeoPulse Thailand
 
 [![GeoPulse CI/CD](https://github.com/biggo-analytics/GeoPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/biggo-analytics/GeoPulse/actions/workflows/ci.yml)
 
-![หน้าจอ Atlas พร้อมแผนที่และแนวโน้มประชากรไทย](docs/atlas.png)
+GeoPulse is a Thai-language public data atlas for comparing population, economic activity, public services and land cover across Thailand. Start with national indicators, zoom into a district, or measure a neighbourhood around a point. A local model groups provinces with similar characteristics. Policy Lab lets analysts test how funding assumptions affect the allocation of service units.
 
-## ลองใช้
+![National population atlas](docs/atlas.png)
 
-| โมดูล | ตัวอย่างการใช้งาน |
+## Explore the map
+
+| View | Try this |
 | --- | --- |
-| Atlas | ค้นหาจังหวัดด้วยชื่อไทย อังกฤษ หรือรหัสสองหลัก เลื่อนปีหรือกดเล่นเพื่อดูแนวโน้ม เปิดอันดับครบทุกจังหวัด หรือดาวน์โหลด CSV |
-| People | เลือกพื้นที่บนแผนที่แล้วเทียบกับจังหวัดที่สอง ดูแนวโน้มปีหน้าจากการถดถอยเชิงเส้น 5 ปีและค่าคลาดเคลื่อนย้อนหลัง |
-| Access | เทียบจำนวนคนต่อโรงพยาบาลที่ไม่ใช่เอกชนปี 2565 เปิดดูตำแหน่งและชื่อโรงพยาบาลที่จับคู่พิกัดได้ |
-| Signals | สำรวจผลิตภัณฑ์จังหวัดตามราคาประจำปี การเปลี่ยนแปลงจำนวนประชากร และภาพแสงไฟกลางคืนปี 2559 |
-| Policy Lab | ปรับงบ ต้นทุน และเป้าหมายคนต่อหน่วย แล้วดูจังหวัดที่ได้รับการจัดสรรและผลต่อกำลังรองรับตามสมมติฐาน |
-| AI Assistant | ลองถาม “เปรียบเทียบประชากรเชียงใหม่กับภูเก็ต” หรือ “GPP ชลบุรี ปี 2567” ระบบจับคู่คำและคำนวณในเบราว์เซอร์ ไม่มีการส่งคำถามไปยัง LLM |
+| Atlas | Search in Thai or English, click a province, play the annual timeline, inspect rankings and export the full CSV. |
+| People | Compare two areas and inspect the next-year estimate from a five-year fit, including backtest error. |
+| Access | Compare registered residents per listed non-private hospital in 2022. View 875 facilities with verified matches to a separate point inventory. |
+| Signals | Switch between consumption poverty, built-up surface, GPP, registered population change and visible night lights. Missing estimates are excluded from rankings. |
+| Policy Lab | Adjust the total budget, cost and target residents per unit. Review simulated allocations and unmet capacity. |
+| Local | Select a province and district or subdistrict geography. Inspect the map, filter services, stack layers, adjust opacity, and click a site to analyze 250, 500 or 1,000 m around it. |
+| AI Assistant | Ask a short numeric question in Thai. The browser matches phrases and computes answers from local tables. It does not send questions to an external model. |
 
-คัดลอก URL หลังเลือกจังหวัด ปี ชั้นข้อมูล หรือปรับสมมติฐาน เพื่อเปิดมุมมองเดิมอีกครั้ง ไม่มีการใส่คำถามหรือประวัติสนทนาใน URL
+![District map with satellite land cover and service points](docs/local.png)
 
-**ขอบเขต** รุ่นนี้เป็น MVP สำหรับสำรวจข้อมูลและออกแบบการทดลอง การเข้าถึงใช้จำนวนคนต่อโรงพยาบาลเป็นตัวแทนภาระบริการ ยังไม่ได้วัดเวลาเดินทาง ความจุจริง หรือผลเชิงสาเหตุของนโยบาย ไม่มีข้อมูลประชากรรายบุคคลหรือข้อมูลเคลื่อนที่จากผู้ให้บริการโทรศัพท์ อ่าน [สูตร ผลทดสอบย้อนหลัง ข้อจำกัด และแผนการประเมินภาคสนาม](docs/analysis.md)
+In **Local**, zoom to level 13 for native ESA WorldCover cells. Area queries use native cells even at lower zoom. The AI analysis tab compares province profiles from deterministic k-means. To compare satellite imagery with service points, enable the desired layers in order. The last enabled raster appears on top. The database icon opens the searchable catalogue with GeoJSON, JSON, imagery and direct GeoTIFF downloads.
 
-## พัฒนาและทดสอบ
+A URL fragment records the selected province, national layer, year, Local view and policy inputs. The local camera, layer stack and point selection are transient. The application keeps questions in memory.
 
-ใช้ Node.js 24 และ npm พร้อม lockfile ระบบใช้ React 19, TypeScript, Vite 8 และ SVG บนแผนที่ Web Mercator ไฟล์ข้อมูล ภาพภูมิประเทศ และฟอนต์ให้บริการจาก Cloudflare Static Assets โดยตรง เฉพาะ API เรียกใช้ Worker การเปิดเว็บไม่ต้องใช้คีย์แผนที่หรือฐานข้อมูล
+## Run the full application
+
+Install Node.js 24, npm and curl. The source checkout includes national and local data, the 100 m population layer and an overview of land cover. The full build also verifies 18 ESA source TIFFs and extracts 6,858 native compressed blocks. Allow about 1 GB of download traffic and 2 GB of free disk space for a clean full build.
 
 ```sh
 npm ci
-npm run dev
-```
-
-หน้าเว็บสำหรับพัฒนาใช้พอร์ต 5173 หากต้องการทั้งเว็บและ API ให้สร้างไฟล์ก่อนแล้วเริ่ม Wrangler
-
-```sh
-npm run build
+npm run check
+npm test
+npm run build:full
 npm run preview
 ```
 
-Wrangler ใช้พอร์ต 8787 ทดสอบเหมือน CI ได้ด้วยคำสั่งด้านล่าง Playwright เริ่ม Wrangler เองเมื่อยังไม่มีเซิร์ฟเวอร์ บน Linux ที่มี Chromium ใน /usr/bin/chromium แล้วสามารถข้ามขั้นติดตั้งเบราว์เซอร์ได้
+Wrangler serves both the application and API on port 8787. If you already have the original WorldCover files, use the following two commands in place of the full build.
 
 ```sh
-npm run check
-npm test
 npm run build
+npm run cover -- /path/to/WorldCover
+```
+
+For fast web development, use `npm run dev` on port 5173. A plain Vite build or development server alone omits native 10 m assets. Use Wrangler with the full build for native imagery, point analysis, and release verification.
+
+### Tests and deployment
+
+```sh
 npm exec --no -- wrangler deploy --dry-run
 npm exec --no -- playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-[วิธีเผยแพร่ด้วย GitHub Actions และตั้งค่า Cloudflare](docs/deploy.md) ใช้ GitHub Secrets ชื่อ `CLOUDFLARE_API_TOKEN` และ `CLOUDFLARE_ACCOUNT_ID` ห้ามใส่ในซอร์สโค้ด งานตรวจสอบทั้งหมดรันได้โดยไม่ใช้สองค่านี้
+Playwright starts Wrangler if needed and uses a system Chromium on Linux when available outside CI. The [GitHub Actions workflow](.github/workflows/ci.yml) verifies the full build and browser flows before releasing the same assets on main. See [deployment and rollback](docs/deploy.md) for the required Cloudflare credentials. No production credentials are needed to build or run the tests.
 
-## ข้อมูลและ API
+### Architecture and API
 
-เรียก `GET /api/v1` เพื่อดูรายชื่อชุดข้อมูล หรือ `GET /api/v1/population?province=10` เพื่ออ่านประชากรกรุงเทพมหานครตามปี ค.ศ. ในรูปแบบ [ชาย, หญิง] ตัดพารามิเตอร์ province ออกเพื่อดึงครบ 77 จังหวัด รหัสจังหวัดผิดคืน HTTP 400 และชุดข้อมูลที่ไม่มีคืน HTTP 404
+The client uses React 19, TypeScript, Vite, SVG and a lazy-loaded Leaflet map. Browser computation and province-specific files keep primary navigation independent of remote map providers. The deployment serves Cloudflare Static Assets and a read-only Worker. There is no required database or third-party map key.
 
-| ชุดข้อมูล | ช่วงเวลา พ.ศ. | ที่มาและการสร้างซ้ำ |
-| --- | --- | --- |
-| population, houses | 2554–2568 | [กรมการปกครองและการเคหะแห่งชาติ](docs/population.md) |
-| gpp | 2554–2567 | [สศช. ปีล่าสุดเบื้องต้น](docs/gpp.md) |
-| health | 2565 | [สรพ. และพิกัดจาก สพร. ปี 2563](docs/health.md) |
-| brightness | 2559 | [NASA GIBS / VIIRS Black Marble](docs/analysis.md) |
-| /data/thailand.json | ขอบเขตชุดเดียวทุกปี | [OpenGISData-Thailand ดัดแปลงโดยลดรายละเอียด CC BY 4.0](docs/boundaries.md) |
+Use `GET /api/v1` for the original data index, or `GET /api/v1/population?province=10` for Bangkok. Population responses use Gregorian years and arrays of male and female counts. Omit the two-digit province parameter for the national table. Unknown codes return 400, unknown datasets 404 and writes 405. Additional geospatial data are available as same-origin static files. For example, `/data/areas/83.json` contains Phuket subdistricts and `/data/facilities/83.json` contains facility points.
 
-ชุดข้อมูลที่ผ่านการตรวจสอบเก็บไว้ใน `public/data` เพื่อให้การ build ทำซ้ำได้โดยไม่ต้องพึ่งเว็บไซต์ต้นทางในขณะรัน CI สคริปต์ Python ใช้เฉพาะตอนเตรียมข้อมูลใหม่ ให้ตรวจสิทธิ์ที่ต้นทางและทบทวนผลต่างก่อนเปลี่ยนข้อมูล การสร้างพื้นหลังและดัชนีแสงไฟซ้ำใช้ `scripts/terrain.py` จากไดเรกทอรีว่างที่เขียนได้หลังติดตั้ง Pillow, NumPy, SciPy และ Shapely ดูเครดิต Mapzen, Natural Earth และ NASA ใน [รายละเอียดข้อมูล](docs/analysis.md)
+## Data and interpretation
+
+| Data | Coverage and methods |
+| --- | --- |
+| [Population and registered houses](docs/population.md) | 77 provinces, 2011–2025. Registration differs from usual residence. |
+| [Local registers](docs/local-population.md) | 8,846 source records in 2025, plus separate historical files for 2011–2020. |
+| [Boundaries](docs/boundaries.md) and [local polygons](docs/areas.md) | 928 districts and 7,425 subdistrict geometries representing 7,436 geographic codes. Some Bangkok polygons combine several units. |
+| [Economic output](docs/gpp.md) | Provincial production at current prices, 2011–2024. The last year is preliminary. |
+| [Poverty](docs/poverty.md) | NESDC consumption poverty rates for 2011–2025. In 2025, estimates are available for 74 provinces. |
+| [Built-up surface](docs/built.md) | Satellite-derived GHSL footprint at five-year intervals from 2000 to 2020. |
+| [Hospitals](docs/health.md) and [facilities](docs/facilities.md) | 1,093 eligible hospitals in the 2022 registry. Local uses a separate set of 10,522 verified DGA service locations from 2020. |
+| [Raster data](docs/grids.md) | ESA WorldCover 2021, WorldPop 2025, MODIS Terra, VIIRS Black Marble and terrain. Includes reproduction instructions, units and attribution. |
+| [Grid analysis](docs/grid-analysis.md) and [clustering](docs/clusters.md) | Provincial comparisons across population models and registration statistics, with diagnostics and limits. |
+| [Forecasts and policy scenarios](docs/analysis.md) | Assumptions, calculations, backtests, data governance and field validation. |
+
+**Use limits.** Geographic overlays combine different years, definitions and resolutions. A tree-classified cell does not count individual trees. Light and built-up area do not identify poverty. Survey poverty estimates apply to published areas only. A straight-line distance is not travel time. Differences between modeled grid totals and registration cannot establish how many residents are unregistered. The policy results describe assumptions, not observed impacts or eligibility decisions.
+
+Source-specific licenses, modifications and required credits are documented in the linked guides. Preserve these when redistributing data. The project uses public aggregate observations and facility locations. Do not publish identifiable household records through the public asset directory.

@@ -19,6 +19,8 @@ import {
   Scan,
   Moon,
   Grid2x2,
+  HandCoins,
+  Building2,
   Activity,
 } from "lucide-react";
 import {
@@ -44,6 +46,8 @@ export const icons = {
   access: Hospital,
   light: Moon,
   growth: Activity,
+  poverty: HandCoins,
+  built: Building2,
   policy: SlidersHorizontal,
 };
 export type Mode = "Atlas" | "People" | "Access" | "Signals" | "Policy Lab";
@@ -63,6 +67,7 @@ type Props = {
   setParams: (p: Params) => void;
   locations: boolean;
   toggleLocations: () => void;
+  onSignal?: (metric: "built" | "poverty") => void;
 };
 
 function Chart({
@@ -79,17 +84,27 @@ function Chart({
   const ys = period(metric);
   const [over, hover] = useState(0);
   const data = ys.map((y) => value(row, metric, y));
-  const max = Math.max(...data),
-    min = Math.min(...data);
+  const observations = data.filter(Number.isFinite);
+  const max = Math.max(...observations),
+    min = Math.min(...observations);
   const x = (i: number) => (i / (data.length - 1)) * 280;
   const y = (i: number) => 65 - ((data[i] - min) / (max - min || 1)) * 53;
-  const path = "M" + data.map((_, i) => x(i) + "," + y(i)).join(" L");
+  // Separate time series runs so a suppressed observation stays a visible gap.
+  const runs: number[][] = [];
+  data.forEach((point, index) => {
+    if (!Number.isFinite(point)) return;
+    if (!Number.isFinite(data[index - 1])) runs.push([]);
+    runs.at(-1)!.push(index);
+  });
+  const ticks = ys.length <= 5 ? ys : [ys[0], ys[4], ys[9], ys.at(-1)!];
+  const step = x(1);
   const i = ys.indexOf(ys.includes(over) ? over : year);
   return (
     <div className="chart">
       {over > 0 && ys.includes(over) && (
         <span className="readout">
-          {over + 543} • {fmt(data[i], metric)} {metrics[metric][1]}
+          {over + 543} • {fmt(data[i], metric)}{" "}
+          {Number.isFinite(data[i]) && metrics[metric][1]}
         </span>
       )}
       <svg
@@ -114,36 +129,59 @@ function Chart({
             strokeDasharray="3 4"
           />
         ))}
-        <path fill="url(#fade)" d={path + " V76 H0Z"} />
-        <path
-          fill="none"
-          stroke="#27e2ed"
-          strokeWidth="2.3"
-          strokeLinejoin="round"
-          d={path}
-        />
+        {runs.map((run) => {
+          const start = run[0];
+          const end = run.at(-1)!;
+          if (start === end)
+            return (
+              <circle
+                key={start}
+                cx={x(start)}
+                cy={y(start)}
+                r={3}
+                fill="#27e2ed"
+              />
+            );
+          const path = "M" + run.map((j) => x(j) + "," + y(j)).join(" L");
+          return (
+            <g key={start}>
+              <path fill="url(#fade)" d={path + " V76 H" + x(start) + "Z"} />
+              <path
+                fill="none"
+                stroke="#27e2ed"
+                strokeWidth="2.3"
+                strokeLinejoin="round"
+                d={path}
+              />
+            </g>
+          );
+        })}
         <line
           x1={x(i)}
           x2={x(i)}
-          y1={y(i)}
+          y1={Number.isFinite(data[i]) ? y(i) : 0}
           y2={76}
           stroke="#3cf4fa"
           strokeDasharray="3 3"
         />
-        <circle cx={x(i)} cy={y(i)} r={7} fill="#36f5ff" opacity=".24" />
-        <circle
-          cx={x(i)}
-          cy={y(i)}
-          r={3.5}
-          fill="#3be7ec"
-          stroke="white"
-          strokeWidth={1.4}
-        />
+        {Number.isFinite(data[i]) && (
+          <>
+            <circle cx={x(i)} cy={y(i)} r={7} fill="#36f5ff" opacity=".24" />
+            <circle
+              cx={x(i)}
+              cy={y(i)}
+              r={3.5}
+              fill="#3be7ec"
+              stroke="white"
+              strokeWidth={1.4}
+            />
+          </>
+        )}
         {ys.map((v, j) => (
           <rect
             key={v}
-            x={x(j) - 10}
-            width={21}
+            x={x(j) - step / 2}
+            width={step}
             height={76}
             fill="transparent"
             cursor="pointer"
@@ -153,7 +191,7 @@ function Chart({
         ))}
       </svg>
       <div className="between">
-        {[ys[0], ys[4], ys[9], ys.at(-1)!].map((a) => (
+        {ticks.map((a) => (
           <small key={a}>{a + 543}</small>
         ))}
       </div>
@@ -165,8 +203,15 @@ function Summary(p: Props) {
   const { region: r, metric: m, year: y, setYear } = p;
   const v = value(r, m, y),
     yr = period(m);
-  const change = y > yr[0] ? (v / value(r, m, y - 1) - 1) * 100 : null;
-  const male = (r.pop[y][0] / population(r, y)) * 100;
+  const previousYear = yr[yr.indexOf(y) - 1];
+  const prior = previousYear ? value(r, m, previousYear) : NaN;
+  const change =
+    Number.isFinite(v) && Number.isFinite(prior) && prior > 0
+      ? m === "poverty"
+        ? v - prior
+        : (v / prior - 1) * 100
+      : null;
+  const male = m === "pop" ? (r.pop[y][0] / population(r, y)) * 100 : 0;
   const Icon = icons[m];
   return (
     <>
@@ -179,15 +224,22 @@ function Summary(p: Props) {
             : metrics[m][0]}
       </div>
       <div className="big">
-        {fmt(v, m)} <span>{metrics[m][1]}</span>
+        {fmt(v, m)} {Number.isFinite(v) && <span>{metrics[m][1]}</span>}
       </div>
       {change !== null && m !== "growth" && (
         <div className="change">
-          <b className={change < 0 ? "negative" : "positive"}>
+          <b
+            className={
+              (m === "poverty" ? change > 0 : change < 0)
+                ? "negative"
+                : "positive"
+            }
+          >
             {change < 0 ? <ArrowDownRight /> : <ArrowUpRight />}
-            {num(Math.abs(change), 2)}%
+            {num(Math.abs(change), 2)}
+            {m === "poverty" ? " จุดร้อยละ" : "%"}
           </b>{" "}
-          จากปี {y + 542}
+          จากปี {previousYear + 543}
         </div>
       )}
       {yr.length > 1 && (
@@ -373,6 +425,41 @@ export function Panels(p: Props) {
             )}
           </div>
         )}
+        {mode === "Signals" && p.onSignal && (
+          <div
+            role="group"
+            aria-label="ตัวชี้วัดเพิ่มเติม"
+            style={{ display: "flex", gap: 6, marginBottom: 14 }}
+          >
+            {(["built", "poverty"] as const).map((key) => {
+              const Icon = icons[key];
+              const active = metric === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => p.onSignal?.(key)}
+                  style={{
+                    flex: "1 0 auto",
+                    fontSize: 12,
+                    justifyContent: "center",
+                    height: 36,
+                    gap: 5,
+                    borderRadius: 8,
+                    border:
+                      "1px solid " + (active ? metrics[key][3] : "var(--line)"),
+                    background: active ? metrics[key][3] + "18" : "#99b9ed0e",
+                    color: active ? metrics[key][3] : undefined,
+                  }}
+                >
+                  <Icon size={15} color={metrics[key][3]} />
+                  {metrics[key][0]}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {mode === "Policy Lab" ? <Policy {...p} /> : <Summary {...p} />}
         {mode === "Access" && (
           <>
@@ -397,7 +484,13 @@ export function Panels(p: Props) {
               ? "ค่าติดลบหมายถึงประชากรตามทะเบียนลดลง"
               : metric === "gpp"
                 ? "GPP ไม่ได้ปรับเงินเฟ้อ • เลือกปีเพื่อเทียบแนวโน้ม"
-                : "แสงไฟอาจเกิดจากโรงงาน ถนน หรือแหล่งกำเนิดอื่น ไม่ใช่ตัวแทนรายได้โดยตรง"}
+                : metric === "built"
+                  ? "พื้นที่ฐานอาคารโดยประมาณจากภาพถ่ายดาวเทียม ทุก 5 ปี"
+                  : metric === "poverty"
+                    ? "มีค่าประมาณ " +
+                      ranking.length +
+                      " จาก 77 จังหวัด • สีเทาและช่วงขาดในกราฟคือปีที่ไม่มีข้อมูลหรือกลุ่มตัวอย่างไม่เพียงพอ"
+                    : "แสงไฟอาจเกิดจากโรงงาน ถนน หรือแหล่งกำเนิดอื่น ไม่ใช่ตัวแทนรายได้โดยตรง"}
           </p>
         )}
       </section>
@@ -453,7 +546,7 @@ export function Timeline({
     if (!playing) return;
     const t = setTimeout(() => {
       if (year === options.at(-1)) play(false);
-      else change(year + 1);
+      else change(options[options.indexOf(year) + 1]);
     }, 900);
     return () => clearTimeout(t);
   }, [playing, year]);
@@ -480,7 +573,8 @@ export function Timeline({
           <span className="rail">
             <i
               style={{
-                width: ((year - options[0]) / (options.length - 1)) * 100 + "%",
+                width:
+                  (options.indexOf(year) / (options.length - 1)) * 100 + "%",
               }}
             />
           </span>

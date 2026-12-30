@@ -449,3 +449,54 @@
     max-width: 80vw;
   }
 }
+.builtLayers,
+.footprint {
+  margin: 6px 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+.builtLayers > div {
+  margin-top: 8px;
+  display: flex;
+  gap: 3px;
+}
+.builtLayers button {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 6px;
+  font-size: 11px;
+  background: #20314d;
+}
+.builtLayers button[aria-pressed="true"] {
+  background: #ffcb8d;
+  color: #261538;
+  font-weight: 700;
+}
+.footprint strong,
+.builtLayers strong {
+  color: #ffcb8d;
+  font-weight: 500;
+  display: block;
+  font-size: 13px;
+}
+.footprint table {
+  width: 100%;
+  text-align: right;
+  margin-top: 7px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.footprint th {
+  color: #b5c7df;
+  font-weight: 500;
+}
+.footprint th:first-child {
+  text-align: left;
+}
+.footprint td,
+.footprint th {
+  padding: 3px 0;
+}
+.localKey .builtRamp {
+  background: linear-gradient(90deg, #9d41d2, #e69590, #ffe94d);
+}

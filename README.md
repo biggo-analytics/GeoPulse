@@ -20,13 +20,15 @@ GeoPulse is a Thai-language public data atlas for comparing population, economic
 
 ![District map with satellite land cover and service points](docs/local.png)
 
-In **Local**, zoom to level 13 for native ESA WorldCover cells. Area queries use native cells even at lower zoom. The AI analysis tab compares province profiles from deterministic k-means. To compare satellite imagery with service points, enable the desired layers in order. The last enabled raster appears on top. The database icon opens the searchable catalogue with GeoJSON, JSON, imagery and direct GeoTIFF downloads.
+In **Local**, choose two or more years under GHSL to compare the estimated footprint of buildings across time. The five layers cover 2000–2020 at approximately 90 m. Click a point to compare each year's cell, the total within the selected radius and the change between the first and last selected years. For example, within 500 m of Vachira Phuket Hospital the estimate increased from 137,876 m² in 2000 to 157,861 m² in 2020.
+
+Zoom to level 13 for native ESA WorldCover cells. Area queries use native cells even at lower zoom. The AI analysis tab compares province profiles from deterministic k-means. To compare satellite imagery with service points, enable the desired layers in order. The last enabled raster appears on top. The database icon opens the searchable catalogue with GeoJSON, JSON, imagery and direct GeoTIFF downloads.
 
 A URL fragment records the selected province, national layer, year, Local view and policy inputs. The local camera, layer stack and point selection are transient. The application keeps questions in memory.
 
 ## Run the full application
 
-Install Node.js 24, npm and curl. The source checkout includes national and local data, the 100 m population layer and an overview of land cover. The full build also verifies 18 ESA source TIFFs and extracts 6,858 native compressed blocks. Allow about 1 GB of download traffic and 2 GB of free disk space for a clean full build.
+Install Node.js 24, npm and curl. The source checkout includes national and local data, five built-up grids, the 100 m population layer and an overview of land cover. The full build also verifies 18 ESA source TIFFs and extracts 6,858 native compressed blocks. Allow about 1 GB of download traffic and 3 GB of free disk space for a clean full build.
 
 ```sh
 npm ci

@@ -1,11 +1,12 @@
 # Raster layers, downloads and reproducible builds
 
-The local map combines six raster layers. The **source pixel size** sets the finest detail available. Zooming closer enlarges the existing cells. Layers also differ in observation year, projection and units.
+The local map combines eleven raster layers. The **source pixel size** sets the finest detail available. Zooming closer enlarges the existing cells. Layers also differ in observation year, projection and units.
 
 | Layer | Source grid in Thailand | What the map shows |
 | --- | --- | --- |
 | ESA WorldCover 2021 v200 | WGS84, 1/12,000 degree, nominal 10 m | Below zoom 13 the map uses the 8× coarser overview, nominal 80 m. At zoom 13 and above it loads native cells. Point and radius queries always request native cells. |
 | WorldPop 2025 R2025A v1 | WGS84, 3 arc-seconds, nominal 100 m | Estimated people per cell, rounded to 0.01 for the browser. Color uses a logarithmic scale. |
+| JRC GHS-BUILT-S 2000, 2005, 2010, 2015 and 2020 | WGS84, 3 arc-seconds, about 90 m | Five independent overlays. Point samples and radius sums report modeled built-up area in m² for each selected year. |
 | VIIRS Black Marble 2012 and 2016 | Web Mercator zoom 8, about 573–609 m per pixel | Rendered night-light intensity on a 0–255 scale for each year. |
 | Mapzen Terrain Tiles | Web Mercator zoom 8, about 573–609 m per pixel | Whole metres of elevation, including negative values. |
 | MODIS Terra true color, January 10, 2025 | Web Mercator zoom 9, about 286–304 m per pixel | A dated JPEG mosaic for visual context. Clouds and swath gaps remain visible. |
@@ -20,10 +21,11 @@ In the [download catalogue](../src/Catalog.tsx), search for WorldPop, WorldCover
 | --- | ---: | --- |
 | [ESA WorldCover](../public/data/grids/esa.json) | 18 GeoTIFFs, 958.37 MiB | 190 overview blocks, 14.00 MiB, plus 6,858 native blocks, 302.98 MiB |
 | [WorldPop](../public/data/grids/worldpop.json) | 16 annual GeoTIFFs, 1,837.17 MiB | 327 compressed population tiles and an index, 32.19 MiB |
+| [GHS-BUILT-S](built.md) | 5 Thailand-region GeoTIFF windows, 177.53 MiB | 335 tiles and one index per epoch, 113.65 MiB combined |
 | [NASA VIIRS and Mapzen](../public/data/grids/earth.json) | 252 PNGs, 15.56 MiB | 84 tiles per layer, 1.50 MiB for 2012, 1.58 MiB for 2016 and 4.30 MiB for terrain |
 | [NASA MODIS](../public/data/grids/truecolor.json) | 299 JPEGs, 2.24 MiB | The same 299 images |
 
-The packaged `dist/data/grids/` directory totals about 56.46 MiB before native WorldCover extraction and 359.44 MiB afterwards, including indexes and summaries. These are stored bytes, with 1 MiB equal to 1,048,576 bytes. A single view loads only intersecting patches. The [browser decoder](../src/grids.ts) maintains up to 48 decoded tile entries and loads up to three patches at a time per layer. The catalogue's PNGs contain processed values. The hashes in `earth.json` refer to the source images before conversion.
+The packaged `dist/data/grids/` directory totals about 170.11 MiB before native WorldCover extraction and 473.09 MiB afterwards, including indexes and summaries. These are stored bytes, with 1 MiB equal to 1,048,576 bytes. A single view loads only intersecting patches. The [browser decoder](../src/grids.ts) maintains up to 48 decoded tile entries and loads up to three patches at a time per layer. The catalogue's PNGs contain processed values. The hashes in `earth.json` refer to the source images before conversion.
 
 For a portable web copy, take the entire `dist/` tree **after** the native build. Serve it at the root of an HTTP origin so absolute `/data/` paths resolve. Opening a single HTML file from disk cannot load the tile tree. The app's raster viewer uses same-origin assets. Source downloads still point to their publishers, and serving the separate API requires the Worker.
 
@@ -43,6 +45,12 @@ Classification errors, generalized boundaries and mixed pixels affect local resu
 
 [grid_tiles.py](../scripts/grid_tiles.py) verifies the 2025 source digest before splitting it into 512 × 512 tiles. It drops empty tiles, multiplies valid values by 100, rounds to the nearest integer and stores little-endian unsigned 16-bit values under gzip compression. The sentinel 65535 represents missing data. Zero is a valid estimate and displays as transparent. The [browser index](../public/data/grids/pop/index.json) tracks 20,576,524 valid cells. Rounding changes their combined estimate from 71,646,814.30 to 71,646,044.47. Use the source GeoTIFF for statistical totals.
 
+### Built-up surface
+
+Enable one or more [GHSL epochs](built.md) in the local map. Each year has its own index and 512 × 512 cell tiles, for example [2020](../public/data/grids/built2020/index.json). The point value is the estimated built-up footprint within one cell in square metres. The radius result sums whole cells whose centres lie within the circle, in square metres for each selected year. Comparing two totals for the same radius estimates change over that interval. Adding them would count existing structures multiple times.
+
+The [offline tile generator](../scripts/built_tiles.py) uses the same province mask as the provincial series. It preserves the original integer values under gzip compression. Zero represents an estimated zero footprint and 65535 marks a cell outside the mask. The GHSL and WorldPop grids have different origins. Each layer samples its own cells at the requested coordinates.
+
 ### Elevation, night lights and color imagery
 
 [earthgrid.py](../scripts/earthgrid.py) retains the red channel of each VIIRS image. These display values depend on the visualization treatment. They cannot establish calibrated radiance, income or electricity consumption. The [national bright-pixel indicator](analysis.md) separately uses a coarser zoom-6 mosaic and a threshold. Terrain processing retains the first two Terrarium channels. The browser decodes elevation as `256 × red + green − 32768` metres, discarding the blue channel's fractional metres. Local terrain and buildings can vary considerably within one pixel. Avoid site engineering or flood-depth decisions from these values alone.
@@ -53,7 +61,7 @@ Classification errors, generalized boundaries and mixed pixels affect local resu
 
 The browser uses the native WorldCover block index even when the display is showing overview imagery. It decompresses the original DEFLATE blocks and samples cell values. The local inspector reports land class, elevation and the 2016 night-light display value at the selected point. It also uses 250, 500 or 1,000 metre search radii to calculate population and tree, built-up and permanent water shares.
 
-A radius includes valid cell centres within a local planar circle, using 111,195 metres per degree of latitude and scaling longitude by the cosine of the centre latitude. It sums rounded population estimates and divides each land class count by the number of classified cells. The circle can cross administrative borders. Cells outside available blocks cannot contribute. Covered blocks can extend beyond Thailand. The [health facility list](facilities.md) uses a separate province and type filter. Straight-line proximity cannot establish travel time or service capacity.
+A radius includes valid cell centres within a local planar circle, using 111,195 metres per degree of latitude and scaling longitude by the cosine of the centre latitude. It sums rounded population estimates and native GHSL square metres separately. It divides each WorldCover class count by the number of classified cells. The circle can cross administrative borders. Cells outside available blocks cannot contribute. WorldCover blocks can extend beyond Thailand. GHSL samples exclude cells outside the mapped provinces. The [health facility list](facilities.md) uses a separate province and type filter. Straight-line proximity cannot establish travel time or service capacity.
 
 ## Build and reproduce
 
@@ -77,7 +85,9 @@ npm run preview
 
 ### Regenerate source-derived assets
 
-The following optional steps rewrite the generated assets and manifests. Use a fresh scratch directory for a new download. Existing raw files are reused. Review changes in hashes, dates, file counts, coverage and licenses before accepting a refreshed snapshot. The example assumes Bash, Python 3.12, curl and enough space for roughly 2.95 GB of downloaded sources plus build outputs.
+To regenerate just the five built-up layers offline, use the [GHSL instructions](built.md) and the five GeoTIFF windows in the separate dataset package. The checked-in tiles allow a normal app build without those originals.
+
+The following optional steps for the other layers rewrite the generated assets and manifests. Use a fresh scratch directory for a new download. Existing raw files are reused. Review changes in hashes, dates, file counts, coverage and licenses before accepting a refreshed snapshot. The example assumes Bash, Python 3.12, curl and enough space for roughly 2.95 GB of downloaded sources plus build outputs.
 
 ```sh
 set -eu
@@ -101,5 +111,6 @@ npm run cover -- "$raw/WorldCover"
 
 - [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221), [AWS distribution](https://registry.opendata.aws/esa-worldcover-vito/). ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GeoPulse selects blocks, applies display colors and derives provincial statistics.
 - [WorldPop](https://www.worldpop.org/), University of Southampton, Global 2015–2030, R2025A v1 constrained population counts for Thailand. The GeoTIFF metadata specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GeoPulse rounds and tiles the 2025 layer. Retain the source, license, links and modification details when redistributing these derived layers.
+- European Commission Joint Research Centre, [GHS-BUILT-S R2023A](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA), Pesaresi and Politis (2023), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GeoPulse masks and tiles native cells and derives provincial sums.
 - NASA Earth Observing System Data and Information System (EOSDIS), Global Imagery Browse Services (GIBS). Credit VIIRS Black Marble for the 2012 and 2016 night composites and MODIS Terra Corrected Reflectance True Color for January 10, 2025. See [NASA imagery use guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) and the original tile URLs in the manifests. NASA and publisher credits do not imply endorsement.
 - [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), with global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey and global ETOPO1 terrain data from the U.S. National Oceanic and Atmospheric Administration. Follow [the provider-specific attribution terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) when redistributing terrain.

@@ -12,7 +12,20 @@ export const classes: Record<number, [string, string]> = {
   95: ["ป่าชายเลน", "#23c59c"],
   100: ["มอส", "#cec6a4"],
 };
+export const epochs = [
+  "built2000",
+  "built2005",
+  "built2010",
+  "built2015",
+  "built2020",
+] as const;
+export type Epoch = (typeof epochs)[number];
 export const layers = {
+  built2000: "สิ่งปลูกสร้าง 2543",
+  built2005: "สิ่งปลูกสร้าง 2548",
+  built2010: "สิ่งปลูกสร้าง 2553",
+  built2015: "สิ่งปลูกสร้าง 2558",
+  built2020: "สิ่งปลูกสร้าง 2563",
   cover: "สิ่งปกคลุมดิน",
   pop: "ประชากรกริด",
   truecolor: "ภาพสีธรรมชาติ",
@@ -21,7 +34,13 @@ export const layers = {
   "2012": "แสงไฟ 2555",
 };
 export type Raster = keyof typeof layers;
-export const descriptions: Record<Raster, string> = {
+export function isBuilt(layer: Raster): layer is Epoch {
+  return layer.startsWith("built");
+}
+function isGrid(layer: Raster): layer is Epoch | "pop" {
+  return layer === "pop" || isBuilt(layer);
+}
+export const descriptions: Record<Exclude<Raster, Epoch>, string> = {
   cover: "ESA WorldCover 2564 • ซูมระดับ 13 เพื่อดู 10 ม.",
   pop: "WorldPop 2568 • ค่าประมาณคนต่อช่อง ~100 ม.",
   truecolor: "NASA MODIS Terra • 10 ม.ค. 2568 • ~300 ม.",
@@ -45,15 +64,25 @@ type Data = { size: number; values: Uint8Array | Uint16Array };
 type Block = [string, number, number, number, number, number, number];
 const base = "/data/grids/";
 let index: Promise<Block[]> | undefined;
-let grid:
-  | Promise<{
-      west: number;
-      north: number;
-      dx: number;
-      dy: number;
-      tiles: string[];
-    }>
-  | undefined;
+type GridIndex = {
+  west: number;
+  north: number;
+  dx: number;
+  dy: number;
+  tiles: string[];
+};
+const grids = new Map<string, Promise<GridIndex>>();
+function getGrid(layer: Epoch | "pop") {
+  let pending = grids.get(layer);
+  if (!pending) {
+    pending = json<GridIndex>("grids/" + layer + "/index").catch((error) => {
+      grids.delete(layer);
+      throw error;
+    });
+    grids.set(layer, pending);
+  }
+  return pending;
+}
 function geographic(
   url: string,
   w: number,
@@ -106,18 +135,12 @@ async function patches(layer: Raster, zoom: number, b: L.LatLngBounds) {
         ),
       );
     }
-  } else if (layer === "pop") {
-    grid ??= json<Awaited<NonNullable<typeof grid>>>("grids/pop/index").catch(
-      (e) => {
-        grid = undefined;
-        throw e;
-      },
-    );
-    const { tiles, west, north, dx, dy } = await grid;
+  } else if (isGrid(layer)) {
+    const { tiles, west, north, dx, dy } = await getGrid(layer);
     for (const key of tiles) {
       const [x, y] = key.split("-").map(Number);
       const patch = geographic(
-        base + "pop/" + key + ".bin",
+        base + layer + "/" + key + ".bin",
         512,
         512,
         512,
@@ -156,13 +179,12 @@ function read(p: Patch, m: Raster) {
   const task = (async () => {
     const r = await fetch(p.url);
     if (!r.ok || !r.body) throw Error(p.url);
-    if (m === "pop" || m === "cover") {
+    if (isGrid(m) || m === "cover") {
       const stream = r.body.pipeThrough(
-        new DecompressionStream(m === "pop" ? "gzip" : "deflate"),
+        new DecompressionStream(isGrid(m) ? "gzip" : "deflate"),
       );
       const bytes = await new Response(stream).arrayBuffer();
-      const values =
-        m === "pop" ? new Uint16Array(bytes) : new Uint8Array(bytes);
+      const values = isGrid(m) ? new Uint16Array(bytes) : new Uint8Array(bytes);
       if (values.length !== p.size ** 2) throw Error("Unexpected tile");
       return { size: p.size, values };
     }
@@ -218,6 +240,12 @@ async function render(p: Patch, m: Raster) {
         d[i] = 30 + t * 480;
         d[i + 1] = 235 - Math.abs(t - 0.42) * 260;
         d[i + 2] = 239 - 205 * t;
+      } else if (isBuilt(m)) {
+        if (n === 65535 || n === 0) continue;
+        const t = Math.min(1, Math.sqrt(n / 8000));
+        d[i] = 157 + 145 * t;
+        d[i + 1] = 65 + 168 * t;
+        d[i + 2] = 210 - 133 * t;
       } else if (m === "terrain") {
         const t = Math.sqrt(Math.max(0, n - 32768) / 2600);
         d[i] = 23 + 225 * t;
@@ -281,10 +309,16 @@ export function drawGrid(
   }
   map.on("moveend", update);
   void update();
-  return () => {
-    generation++;
-    map.off("moveend", update);
-    group.remove();
+  return {
+    setOpacity(value: number) {
+      opacity = value;
+      for (const image of visible.values()) image.setOpacity(value);
+    },
+    remove() {
+      generation++;
+      map.off("moveend", update);
+      group.remove();
+    },
   };
 }
 export async function sample(m: Raster, pt: L.LatLng) {
@@ -296,7 +330,7 @@ export async function sample(m: Raster, pt: L.LatLng) {
       ((pt.lng - b.getWest()) / (b.getEast() - b.getWest())) * p.w,
     );
     const y =
-      m === "cover" || m === "pop"
+      m === "cover" || isGrid(m)
         ? Math.floor(
             ((b.getNorth() - pt.lat) / (b.getNorth() - b.getSouth())) * p.h,
           )
@@ -306,6 +340,8 @@ export async function sample(m: Raster, pt: L.LatLng) {
     const n = (await read(p, m)).values[y * p.size + x];
     if (m === "pop")
       return n === 65535 ? "ไม่มีค่า" : (n / 100).toFixed(2) + " คน/ช่อง";
+    if (isBuilt(m))
+      return n === 65535 ? "—" : n.toLocaleString("en-US") + " ตร.ม.";
     if (m === "terrain") return n - 32768 + " ม.";
     if (m === "cover") return classes[n]?.[0] ?? "ไม่มีค่า";
     return n + " / 255";
@@ -313,7 +349,11 @@ export async function sample(m: Raster, pt: L.LatLng) {
   return "นอกขอบเขต";
 }
 // Summary of source pixels whose centres lie inside a geodesic search radius.
-export async function buffer(m: "cover" | "pop", pt: L.LatLng, radius: number) {
+export async function buffer(
+  m: "cover" | "pop" | Epoch,
+  pt: L.LatLng,
+  radius: number,
+) {
   const tiles = await patches(m, 15, pt.toBounds(radius * 2.05));
   let count = 0,
     sum = 0,
@@ -334,7 +374,8 @@ export async function buffer(m: "cover" | "pop", pt: L.LatLng, radius: number) {
         const n = values[y * size + x];
         if (m === "cover" ? n === 0 : n === 65535) continue;
         count++;
-        if (m === "pop") sum += n / 100;
+        if (isBuilt(m)) sum += n;
+        else if (m === "pop") sum += n / 100;
         else {
           if (n === 10) trees++;
           if (n === 50) built++;

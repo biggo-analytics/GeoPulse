@@ -118,6 +118,13 @@ const grids: Section = {
       "WorldPop · 2568 · กริด 100 ม.",
       "grids/pop/index.json",
     ),
+    ...[2000, 2005, 2010, 2015, 2020].map((year) =>
+      file(
+        "ดัชนีกริดสิ่งปลูกสร้าง " + (year + 543),
+        "JRC · GHSL · GHS-BUILT-S · " + year + " · ~90 ม.",
+        "grids/built" + year + "/index.json",
+      ),
+    ),
   ],
 };
 

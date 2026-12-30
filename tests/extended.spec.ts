@@ -192,3 +192,53 @@ test("built-up surface timeline includes early snapshots, five-year playback and
   await expect(page.locator(".date")).toContainText("2548");
   await page.getByTitle("หยุด").click();
 });
+
+test("stacked GHSL years reproduce native cell values and radius totals around Vachira Phuket Hospital", async ({
+  page,
+}) => {
+  await openLocal(page);
+  await page.getByRole("button", { name: "สถานบริการ", exact: true }).click();
+  await page.getByRole("textbox", { name: "ค้นหาในพื้นที่" }).fill("วชิระภูเก็ต");
+  await page.getByRole("button", { name: /โรงพยาบาลวชิระภูเก็ต/ }).click();
+  // Select out of order. The table compares earliest with latest regardless of overlay order.
+  for (const year of [2563, 2543, 2548, 2553, 2558]) {
+    const layer = page.getByRole("button", {
+      name: "สิ่งปลูกสร้าง " + year,
+      exact: true,
+    });
+    await layer.click();
+    await expect(layer).toHaveAttribute("aria-pressed", "true");
+  }
+  const table = page.getByRole("region", { name: "พื้นที่สิ่งปลูกสร้าง" });
+  // Independent Rasterio reads from the five original regional TIFFs, 7.89671 N, 98.38388 E.
+  await expect(table.getByRole("cell")).toHaveText(
+    [
+      "3,186 ตร.ม.",
+      "137,876 ตร.ม.",
+      "3,189 ตร.ม.",
+      "144,948 ตร.ม.",
+      "3,192 ตร.ม.",
+      "152,083 ตร.ม.",
+      "3,195 ตร.ม.",
+      "157,790 ตร.ม.",
+      "3,195 ตร.ม.",
+      "157,861 ตร.ม.",
+    ],
+    { timeout: 15000 },
+  );
+  await expect(table).toContainText("+19,985 ตร.ม.");
+  await page.getByRole("button", { name: "250 ม.", exact: true }).click();
+  await expect(table).toContainText("+6,911 ตร.ม.");
+  await page.getByRole("button", { name: "1000 ม.", exact: true }).click();
+  await expect(table).toContainText("+62,967 ตร.ม.");
+  await page.getByText("ความทึบแยกชั้น", { exact: true }).click();
+  const slider = page.getByRole("slider", {
+    name: "ปรับ สิ่งปลูกสร้าง 2543",
+    exact: true,
+  });
+  await slider.press("Home");
+  await expect(slider).toHaveValue("0.05");
+  await expect(
+    page.locator(".leaflet-raster2-pane img.pixelGrid").first(),
+  ).toHaveCSS("opacity", "0.05");
+});

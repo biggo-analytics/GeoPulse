@@ -29,6 +29,9 @@ import {
   sample,
   buffer,
   type Raster,
+  isBuilt,
+  epochs,
+  type Epoch,
 } from "./grids.ts";
 import "./local.css";
 
@@ -72,7 +75,7 @@ const tones = [
   "#00c8bc",
   "#54efbe",
 ];
-const types: Raster[] = [
+const types: Exclude<Raster, Epoch>[] = [
   "cover",
   "pop",
   "truecolor",
@@ -80,7 +83,7 @@ const types: Raster[] = [
   "2016",
   "2012",
 ];
-const swatches: Record<Raster, string> = {
+const swatches: Record<Exclude<Raster, Epoch>, string> = {
   cover: "#44d999",
   pop: "#ff856b",
   truecolor: "#80bcff",
@@ -148,13 +151,96 @@ function Metrics({ row }: { row: Region }) {
     </div>
   );
 }
+function Footprint({
+  point,
+  radius,
+  selection,
+}: {
+  point: L.LatLng;
+  radius: number;
+  selection: Epoch[];
+}) {
+  const [results, update] = useState<
+    { key: Epoch; cell: string; total?: number }[]
+  >([]);
+  useEffect(() => {
+    let current = true;
+    update([]);
+    Promise.all(
+      selection.map(async (key) => {
+        try {
+          const [cell, area] = await Promise.all([
+            sample(key, point),
+            buffer(key, point, radius),
+          ]);
+          return { key, cell, total: area.count ? area.sum : undefined };
+        } catch {
+          return { key, cell: "โหลดไม่ได้" };
+        }
+      }),
+    ).then((v) => {
+      if (current) update(v);
+    });
+    return () => {
+      current = false;
+    };
+  }, [point, radius, selection]);
+  const first = results[0]?.total,
+    last = results.at(-1)?.total;
+  const change =
+    results.length > 1 && first !== undefined && last !== undefined
+      ? last - first
+      : undefined;
+  return (
+    <section className="footprint" aria-label="พื้นที่สิ่งปลูกสร้าง" aria-live="polite">
+      <strong>พื้นที่สิ่งปลูกสร้าง · GHSL</strong>
+      <small>ค่าประมาณต่อช่อง ~90 ม. และผลรวมในรัศมี</small>
+      {results.length ? (
+        <>
+          <table>
+            <thead>
+              <tr>
+                <th>พ.ศ.</th>
+                <th> ณ จุด</th>
+                <th>ในรัศมี</th>
+              </tr>
+            </thead>
+            <tbody>
+              {results.map(({ key, cell, total }) => (
+                <tr key={key}>
+                  <th scope="row">{layers[key].slice(-4)}</th>
+                  <td>{cell}</td>
+                  <td>{total === undefined ? "—" : num(total) + " ตร.ม."}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {change !== undefined && (
+            <div className="field">
+              ผลต่าง {layers[results[0].key].slice(-4)}–
+              {layers[results.at(-1)!.key].slice(-4)}
+              <b>
+                {change > 0 ? "+" : ""}
+                {num(change)} ตร.ม.
+              </b>
+            </div>
+          )}
+        </>
+      ) : (
+        <p>กำลังวิเคราะห์…</p>
+      )}
+    </section>
+  );
+}
 function Inspector({
+  selection,
   target,
   sites,
   clear,
   radius,
   rad,
 }: {
+  selection: Epoch[];
   target: Target;
   sites: Site[];
   clear: () => void;
@@ -262,6 +348,9 @@ function Inspector({
               {num(near[0].d / 1000, 2)} กม.)
             </p>
           )}
+          {selection.length > 0 && (
+            <Footprint point={point} radius={radius} selection={selection} />
+          )}
           <small>
             นับเฉพาะช่องกริดที่มีค่าในวงกลม ไม่ตัดตามเขตปกครอง ระยะทางเป็นเส้นตรง
           </small>
@@ -292,6 +381,14 @@ export default function Local({
   const data =
     loaded?.level === level && loaded.code === code ? loaded : undefined;
   const [active, check] = useState<Raster[]>(["cover"]);
+  const selection = useMemo(
+    () => epochs.filter((m) => active.includes(m)),
+    [active],
+  );
+  const rasters = useRef(new Map<Raster, ReturnType<typeof drawGrid>>());
+  function toggle(m: Raster) {
+    check((a) => (a.includes(m) ? a.filter((v) => v !== m) : [...a, m]));
+  }
   const [opacity, fade] = useState(0.78);
   const [opacityByLayer, adjust] = useState<Partial<Record<Raster, number>>>(
     {},
@@ -310,6 +407,7 @@ export default function Local({
   const [housing, houses] = useState(false);
   const row = rows.find((r) => r.code === code)!;
   const side = useRef<HTMLDivElement>(null);
+  const markers = useRef<L.FeatureGroup | undefined>(undefined);
   const shapes = useRef<L.GeoJSON | undefined>(undefined);
   const picked = useRef<Record<string, L.Polygon>>({});
   const [panel, section] = useState<"area" | "ai" | "sites">("area");
@@ -462,10 +560,13 @@ export default function Local({
       }),
     );
     if (zone) picked.current[zone]?.bringToFront();
+    // Leaflet canvas hit tests follow the draw order.
+    markers.current?.bringToFront();
   }, [map, sorted, active, zone, paint]);
   useEffect(() => {
     if (!map || !data || !pins) return;
-    const g = L.layerGroup().addTo(map);
+    const g = L.featureGroup().addTo(map);
+    markers.current = g;
     for (const site of sites) {
       const p = L.latLng(site.lat, site.lon);
       L.circleMarker(p, {
@@ -484,6 +585,7 @@ export default function Local({
         .addTo(g);
     }
     return () => {
+      markers.current = undefined;
       g.remove();
     };
   }, [map, data, pins, sites]);
@@ -525,15 +627,25 @@ export default function Local({
     if (!map || !data) return;
     let current = true;
     warn("");
-    const clean = active.map((m, i) =>
-      drawGrid(map, m, i, opacityByLayer[m] ?? opacity, () => {
-        if (current) warn("โหลดกริดบางส่วนไม่ได้ • ลองซูมออกหรือโหลดซ้ำ");
-      }),
+    const views = rasters.current;
+    active.forEach((m, i) =>
+      views.set(
+        m,
+        drawGrid(map, m, i, 1, () => {
+          if (current) warn("โหลดกริดบางส่วนไม่ได้ • ลองซูมออกหรือโหลดซ้ำ");
+        }),
+      ),
     );
     return () => {
       current = false;
-      clean.forEach((f) => f());
+      views.forEach((v) => v.remove());
+      views.clear();
     };
+  }, [map, data, active]);
+  useEffect(() => {
+    rasters.current.forEach((view, m) =>
+      view.setOpacity(opacityByLayer[m] ?? opacity),
+    );
   }, [map, data, active, opacity, opacityByLayer]);
   const place = current ?? {
     male: row.pop[2025][0],
@@ -619,6 +731,7 @@ export default function Local({
           <>
             {target && (
               <Inspector
+                selection={selection}
                 target={target}
                 sites={sites}
                 clear={() => inspect(undefined)}
@@ -873,14 +986,26 @@ export default function Local({
                 <input
                   type="checkbox"
                   checked={active.includes(m)}
-                  onChange={() =>
-                    check((a) =>
-                      a.includes(m) ? a.filter((v) => v !== m) : [...a, m],
-                    )
-                  }
+                  onChange={() => toggle(m)}
                 />
               </label>
             ))}
+            <div className="builtLayers">
+              <strong>สิ่งปลูกสร้าง · GHSL</strong>
+              <small>เลือกปี พ.ศ. เพื่อซ้อนและเทียบพื้นที่</small>
+              <div>
+                {epochs.map((m) => (
+                  <button
+                    key={m}
+                    aria-pressed={active.includes(m)}
+                    aria-label={layers[m]}
+                    onClick={() => toggle(m)}
+                  >
+                    {layers[m].slice(-4)}
+                  </button>
+                ))}
+              </div>
+            </div>
             <label className="gridToggle">
               <i style={{ background: "#ff67ac" }} />
               สถานบริการ
@@ -936,8 +1061,9 @@ export default function Local({
               </details>
             )}
             <small>
-              {active.map((k) => descriptions[k]).join(" • ") ||
-                "สีเรียงตามอันดับจากน้อยไปมาก"}
+              {active
+                .map((k) => (isBuilt(k) ? layers[k] : descriptions[k]))
+                .join(" • ") || "สีเรียงตามอันดับจากน้อยไปมาก"}
               {active.length > 1 ? " • ชั้นที่เปิดล่าสุดอยู่บนสุด" : ""}
             </small>
             <button className="link" onClick={downloads}>
@@ -989,9 +1115,15 @@ export default function Local({
             โปร่งใสเมื่อไม่มีค่าหรือศูนย์
           </small>
         )}
+        {selection.length > 0 && (
+          <small>
+            JRC GHSL ~90 ม. • <i className="ramp builtRamp" /> 1 ถึง 8,000+
+            ตร.ม./ช่อง • ศูนย์หรือไม่มีค่าแสดงโปร่งใส
+          </small>
+        )}
       </div>
       <button className="credit" onClick={downloads}>
-        © GeoThai · RTSD/OCHA · ESA WorldCover · WorldPop · NASA · Mapzen
+        © GeoThai · RTSD/OCHA · ESA WorldCover · WorldPop · JRC · NASA · Mapzen
       </button>
     </div>
   );

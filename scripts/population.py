@@ -50,12 +50,12 @@ def download(url, digest):
     return io.StringIO(body.decode("utf-8-sig"))
 
 
-def extract(codes):
+def extract(codes, source=None, years=YEARS):
     population = {code: {} for code in codes.values()}
     houses = {code: {} for code in codes.values()}
-    for row in csv.DictReader(download(*REGISTRY)):
+    for row in csv.DictReader(source if source is not None else download(*REGISTRY)):
         year = int(row["Year_AD"])
-        if year not in YEARS:
+        if year not in years:
             continue
         # Province_Code in the CSV is an ordinal, not a Thai administrative code.
         code = codes[row["Province_TH"]]
@@ -70,7 +70,7 @@ def extract(codes):
         population[code][year] = [male, female]
         houses[code][year] = homes
 
-    if len(population) != 77 or any(set(v) != set(YEARS) for v in population.values()):
+    if len(population) != 77 or any(set(v) != set(years) for v in population.values()):
         raise ValueError("Incomplete coverage across 77 provinces")
     return population, houses
 
@@ -105,21 +105,24 @@ def cross_check(population, houses, codes):
         if totals != expected:
             raise ValueError(f"2025 NHA comparison failed for {column}")
 
-    # The 2024 statistical table reports the 2023 registration year.
+    check_nso(population, codes, download(*NSO_TABLE))
+
+
+def check_nso(population, codes, source, year=2023):
     matched = set()
-    for row in csv.reader(download(*NSO_TABLE)):
+    for row in csv.reader(source):
         if len(row) < 5:
             continue
         name = row[1].replace("สุราษฏร์ธานี", "สุราษฎร์ธานี")
         if name not in codes:
             continue
         code = codes[name]
-        male, female = population[code][2023]
+        male, female = population[code][year]
         if code in matched or list(map(int, row[2:5])) != [male + female, male, female]:
             raise ValueError(f"NSO Table 1.5 mismatch for {name}")
         matched.add(code)
     if matched != set(population):
-        raise ValueError("Incomplete 2023 NSO comparison")
+        raise ValueError(f"Incomplete {year} NSO comparison")
 
 
 def main():

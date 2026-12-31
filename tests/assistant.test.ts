@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { answer } from "../src/assistant.ts";
-import type { Row, Province } from "../src/model.ts";
+import { editions, type Row, type Province } from "../src/model.ts";
 
 function load<T>(file: string): T {
   return JSON.parse(
@@ -46,7 +46,8 @@ test("answers the suggested prompts with dates, units and sources", () => {
     ask("เปรียบเทียบประชากรเชียงใหม่กับภูเก็ต"),
     /เชียงใหม่ 1,798,588 คน\nภูเก็ต 432,464 คน\nต่างกัน 1,366,124 คน/,
   );
-  assert.match(ask("GPP ชลบุรี ปี 2567"), /ชลบุรี 1,234,302.75 ล้านบาท\n.*เบื้องต้น/);
+  assert.match(ask("GPP ชลบุรี ปี 2567"), /ชลบุรี 1,234,302.75 ล้านบาท/);
+  assert.match(ask("GPP ชลบุรี ปี " + (editions.gpp + 543)), /เบื้องต้น/);
   assert.match(
     ask("จังหวัดไหนมีโรงพยาบาลมากที่สุด"),
     /ปี 2565.*\n1. กรุงเทพมหานคร 51 แห่ง\nที่มา · สรพ./,
@@ -83,7 +84,10 @@ test("ranks numeric measures and calculates differences from the older year", ()
   assert.match(ask("จังหวัดไหนมีประชากรเพิ่มมากที่สุด"), /1. ชลบุรี/);
 });
 test("avoids silently substituting other years, unsupported scopes or topics", () => {
-  assert.match(ask("GPP 2568"), /2554–2567/);
+  assert.match(
+    ask("GPP " + (editions.gpp + 544)),
+    new RegExp("2554–" + (editions.gpp + 543)),
+  );
   assert.match(ask("โรงพยาบาลปี 2568"), /เฉพาะปี 2565/);
   assert.match(ask("ประชากรอำเภอเมืองเชียงใหม่"), /ระดับจังหวัด/);
   assert.match(ask("ประชากรจังหวัดสมมติ"), /ไม่พบชื่อจังหวัด/);

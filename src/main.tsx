@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { loadData, type Data } from "./data.ts";
 import {
+  editions,
   type Row,
   type Metric,
   type Hospital as Site,
@@ -71,7 +72,7 @@ const layers: Metric[] = ["pop", "density", "houses", "gpp", "access", "light"];
 const latest = (m: Metric) => period(m).at(-1)!;
 const sources = [
   [
-    "ความยากจน • 2554–2568",
+    "ความยากจน • 2554–" + (editions.poverty + 543),
     "สศช. ตาราง 1.5 และ 1.2 พื้นที่ที่ตัวอย่างไม่เพียงพอไม่มีค่า",
     "https://www.nesdc.go.th/?p=74805&ddl=124197",
   ],
@@ -86,7 +87,7 @@ const sources = [
     "https://doi.org/10.5281/zenodo.7254221",
   ],
   [
-    "กริดประชากร • 2568",
+    "กริดประชากร • 2568 และ " + (editions.projection + 543),
     "WorldPop R2025A • กริดค่าประมาณ • CC BY 4.0",
     "https://www.worldpop.org/",
   ],
@@ -96,13 +97,15 @@ const sources = [
     "https://github.com/GeoThai/boundaries",
   ],
   [
-    "ประชากรและบ้าน • 2554–2568",
+    "ประชากรและบ้าน • 2554–" + (editions.population + 543),
     "ทะเบียนราษฎร กรมการปกครอง ตรวจยอดปี 2568 กับการเคหะแห่งชาติ จำนวนผู้มีชื่อในทะเบียนอาจต่างจากจำนวนผู้อาศัยจริง",
     "https://data.go.th/dataset/popu2568",
   ],
   [
-    "ผลิตภัณฑ์จังหวัด • 2554–2567",
-    "สศช. มูลค่า ณ ราคาประจำปี หน่วยล้านบาท ปี 2567 เป็นข้อมูลเบื้องต้น",
+    "ผลิตภัณฑ์จังหวัด • 2554–" + (editions.gpp + 543),
+    "สศช. มูลค่า ณ ราคาประจำปี หน่วยล้านบาท ปี " +
+      (editions.gpp + 543) +
+      " เป็นข้อมูลเบื้องต้น",
     "https://www.nesdc.go.th/wp-content/uploads/2026/03/GPP-2024-On-Web-1995-2024.xlsx",
   ],
   [
@@ -459,7 +462,7 @@ function App({
       !selected &&
       mode === "Atlas" &&
       metric === "pop" &&
-      year === 2025;
+      year === latest("pop");
     const timer = setTimeout(
       () =>
         history.replaceState(
@@ -550,7 +553,7 @@ function App({
           className="brand"
           onClick={() => {
             change("pop", "Atlas");
-            setYear(2025);
+            setYear(latest("pop"));
             select("");
           }}
         >
@@ -581,7 +584,7 @@ function App({
             aria-pressed={local}
             onClick={() => {
               change("pop", "Atlas");
-              setYear(2025);
+              setYear(latest("pop"));
               set(selected || "10");
               explore(true);
             }}
@@ -659,7 +662,7 @@ function App({
                     className="drill panel"
                     onClick={() => {
                       change("pop", "Atlas");
-                      setYear(2025);
+                      setYear(latest("pop"));
                       explore(true);
                     }}
                   >
@@ -809,7 +812,7 @@ function App({
               nationalPoverty={nationalPoverty}
               rows={rows}
               selected={selected}
-              year={year < 2011 ? 2025 : year}
+              year={year < 2011 ? latest("pop") : year}
             />
           ) : modal === "แหล่งข้อมูล" ? (
             <>

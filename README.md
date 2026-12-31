@@ -2,9 +2,13 @@
 
 [![GeoPulse CI/CD](https://github.com/biggo-analytics/GeoPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/biggo-analytics/GeoPulse/actions/workflows/ci.yml)
 
+[Open GeoPulse](https://geopulse.biggo-analytics-tech.workers.dev/) · [Daily refresh](docs/refresh.md) · [Live source status](https://geopulse.biggo-analytics-tech.workers.dev/data/refresh.json) · [Deploy](docs/deploy.md)
+
 GeoPulse is a Thai-language public data atlas for comparing population, economic activity, public services and land cover across Thailand. Start with national indicators, zoom into a district, or measure a neighbourhood around a point. A local model groups provinces with similar characteristics. Policy Lab lets analysts test how funding assumptions affect the allocation of service units.
 
 ![National population atlas](docs/atlas.png)
+
+GitHub Actions checks 18 data sources daily at 03:17 Thailand time. Compatible releases update the map and downloads after automated tests. See [statistical release rules](docs/stat-refresh.md) for the historical vintages and the [edition manifest](public/data/editions.json) for the current years.
 
 ## Explore the map
 
@@ -15,10 +19,12 @@ GeoPulse is a Thai-language public data atlas for comparing population, economic
 | Access | Compare registered residents per listed non-private hospital in 2022. View 875 facilities with verified matches to a separate point inventory. |
 | Signals | Switch between consumption poverty, built-up surface, GPP, registered population change and visible night lights. Missing estimates are excluded from rankings. |
 | Policy Lab | Adjust the total budget, cost and target residents per unit. Review simulated allocations and unmet capacity. |
-| Local | Select a province and district or subdistrict geography. Inspect the map, filter services, stack layers, adjust opacity, and click a site to analyze 250, 500 or 1,000 m around it. |
+| Local | Drill down from province to district, subdistrict and village or community. Inspect the map, filter services, stack layers, adjust opacity, and click a site to analyze 250, 500 or 1,000 m around it. |
 | AI Assistant | Ask a short numeric question in Thai. The browser matches phrases and computes answers from local tables. It does not send questions to an external model. |
 
 ![District map with satellite land cover and service points](docs/local.png)
+
+Open [Phuket](https://geopulse.biggo-analytics-tech.workers.dev/#view=local&province=83), select Mueang Phuket, open the subdistricts and choose Talat Yai. Open the village list to inspect Saen Suk community by name, code or map pin. Export the scoped CSV. Bangkok stops at khwaeng level.
 
 In **Local**, choose two or more years under GHSL to compare the estimated footprint of buildings across time. The five layers cover 2000–2020 at approximately 90 m. Click a point to compare each year's cell, the total within the selected radius and the change between the first and last selected years. For example, within 500 m of Vachira Phuket Hospital the estimate increased from 137,876 m² in 2000 to 157,861 m² in 2020.
 
@@ -68,6 +74,7 @@ Use `GET /api/v1` for the original data index, or `GET /api/v1/population?provin
 | Data | Coverage and methods |
 | --- | --- |
 | [Population and registered houses](docs/population.md) | 77 provinces, 2011–2025. Registration differs from usual residence. |
+| [Villages and communities](docs/villages.md) | The June 2025 GIS-01 edition covers 80,397 records in 76 provinces, including 77,671 usable points. The observation year for reported counts is unspecified. |
 | [Local registers](docs/local-population.md) | 8,846 source records in 2025, plus separate historical files for 2011–2020. |
 | [Boundaries](docs/boundaries.md) and [local polygons](docs/areas.md) | 928 districts and 7,425 subdistrict geometries representing 7,436 geographic codes. Some Bangkok polygons combine several units. |
 | [Economic output](docs/gpp.md) | Provincial production at current prices, 2011–2024. The last year is preliminary. |
@@ -75,7 +82,7 @@ Use `GET /api/v1` for the original data index, or `GET /api/v1/population?provin
 | [Built-up surface](docs/built.md) | Satellite-derived GHSL footprint at five-year intervals from 2000 to 2020. |
 | [Hospitals](docs/health.md) and [facilities](docs/facilities.md) | 1,093 eligible hospitals in the 2022 registry. Local uses a separate set of 10,522 verified DGA service locations from 2020. |
 | [Site overlays](docs/site-overlays.md) | Three national CSVs combine service sites, administrative areas, population, land cover, building footprints, night lights, elevation and provincial indicators. Each file covers 10,522 points. |
-| [Raster data](docs/grids.md) | ESA WorldCover 2021, WorldPop 2025, MODIS Terra, VIIRS Black Marble and terrain. Includes reproduction instructions, units and attribution. |
+| [Raster data](docs/grids.md) | ESA WorldCover 2021, WorldPop 2025 and a rolling projection, MODIS Terra, VIIRS Black Marble and terrain. Includes reproduction instructions, units and attribution. |
 | [Grid analysis](docs/grid-analysis.md) and [clustering](docs/clusters.md) | Provincial comparisons across population models and registration statistics, with diagnostics and limits. |
 | [Forecasts and policy scenarios](docs/analysis.md) | Assumptions, calculations, backtests, data governance and field validation. |
 

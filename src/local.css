@@ -144,12 +144,129 @@
   text-align: left;
   padding: 11px 0;
 }
+.localRow span {
+  flex: 1;
+}
+.localRow small {
+  display: block;
+  font-size: 11px;
+}
+.localRow svg,
+.areaPath svg {
+  width: 14px;
+  height: 14px;
+  color: #839aba;
+}
 .local .localRow.chosen,
 .local .localRow:hover {
   color: var(--teal);
 }
 .local .zoneHead {
   margin-bottom: 5px;
+}
+.registryYear {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.registryYear select {
+  margin: 0;
+  padding: 6px 10px;
+  width: auto;
+  color: #f4f8ff;
+}
+.areaPath {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.areaPath button {
+  min-height: 26px;
+  color: var(--teal);
+}
+.areaPath button:hover {
+  text-decoration: underline;
+}
+.zoneHead button {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 9px;
+  background: #213550;
+}
+.local .drill {
+  width: 100%;
+  background: #103745;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #40e1ea40;
+  font-size: 13px;
+  color: #70f5ec;
+  font-weight: 540;
+}
+.local .drill:hover {
+  background: #16505f;
+}
+.drill svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.local .downloadAreas {
+  font-size: 11px;
+  gap: 5px;
+  color: #adc5e4;
+  min-height: 28px;
+  min-width: 28px;
+}
+.downloadAreas svg {
+  width: 16px;
+}
+.local .showAll {
+  margin: -4px 0 10px;
+}
+.local .villageNote {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0 12px;
+}
+.villageNote span {
+  display: block;
+  color: #ffde94;
+  margin-top: 6px;
+}
+.villageNote i,
+.villagePin::before {
+  content: "";
+  background-color: #ffd076;
+  border: 2px solid #271d28;
+  box-shadow:
+    0 0 0 1px #ffe0a9,
+    0 3px 7px #0009;
+  border-radius: 50%;
+}
+.villageNote i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px 0 2px;
+}
+.villagePin::before {
+  position: absolute;
+  inset: 7px;
+}
+.villagePin.selected::before,
+.villagePin:hover::before {
+  inset: 4px;
+  background: #fff4cd;
+  box-shadow:
+    0 0 0 3px #ffb452,
+    0 2px 12px #000b;
 }
 .local .big {
   margin: 8px 0 15px;
@@ -348,6 +465,7 @@
   .local {
     --rail: 0px;
     --bar: 65px;
+    --drawer: min(61dvh, calc(100% - var(--bar)));
   }
   .localBar {
     width: 100%;
@@ -367,7 +485,7 @@
     padding: 9px 5px;
   }
   .localBar .pills {
-    flex-basis: 115px;
+    flex-basis: min(46vw, 190px);
     font-size: 12px;
   }
   .localBar .toggleLocal {
@@ -392,8 +510,23 @@
     overflow: hidden;
   }
   .localSide.lowerOpen {
-    height: min(61vh, calc(100% - var(--bar)));
+    height: var(--drawer);
     border-radius: 18px 18px 0 0;
+  }
+  .local:has(.lowerOpen) .localMap {
+    bottom: var(--drawer);
+  }
+  .local:has(.lowerOpen) .localKey,
+  .local:has(.lowerOpen) .credit {
+    display: none;
+  }
+  .local:has(.lowerOpen) .localTools {
+    bottom: calc(var(--drawer) + 10px);
+  }
+  .areaPath button,
+  .zoneHead button,
+  .local .showAll {
+    min-height: 34px;
   }
   .expandSide {
     display: flex;

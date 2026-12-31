@@ -1,5 +1,7 @@
 # Provincial hospital counts and matched locations
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 GeoPulse counts **1,093 hospitals with non-private affiliations** in the selected registry across 77 provinces, including Bangkok. Of these, 875 match an earlier public location dataset. See [the full facility catalogue](facilities.md) for coverage beyond that subset.
 
 | Dataset | Publisher and vintage | License |

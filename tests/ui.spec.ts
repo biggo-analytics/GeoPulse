@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { editions } from "../src/model.ts";
 import { expect, test } from "@playwright/test";
 
 test("Worker serves the catalogue, all provinces and filtered records from its asset binding", async ({
@@ -49,7 +50,7 @@ test("Worker rejects unknown codes, unknown datasets and writes", async ({
 test("map navigation, search, sorted rankings and return to country view", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await expect(page.locator("path[data-code]")).toHaveCount(77);
   await expect(page.locator(".big")).toContainText("65,809,011");
   const zoomOut = page.getByTitle("ย่อ", { exact: true });
@@ -87,7 +88,7 @@ test("map navigation, search, sorted rankings and return to country view", async
 test("changing year and layer updates the dashboard and the downloaded 77-row CSV", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByTitle("2554", { exact: true }).click();
   await expect(page.locator(".big")).toContainText("64,076,033");
   await page.getByRole("button", { name: "จำนวนบ้าน", exact: true }).click();
@@ -111,8 +112,9 @@ test("changing year and layer updates the dashboard and the downloaded 77-row CS
 test("People compares provinces and shows a forecast only with sufficient history", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByRole("button", { name: "People" }).click();
+  await page.getByTitle("2568", { exact: true }).click();
   await page
     .getByRole("combobox", { name: "จังหวัดเปรียบเทียบ" })
     .selectOption("50");
@@ -129,7 +131,7 @@ test("People compares provinces and shows a forecast only with sufficient histor
 test("Access toggles matched locations and Signals selects the correct year per source", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByRole("button", { name: "Access", exact: true }).click();
   await expect(page.locator(".summary")).toContainText("1,093 โรงพยาบาล");
   await expect(page.locator(".date")).toContainText("2565");
@@ -138,7 +140,8 @@ test("Access toggles matched locations and Signals selects the correct year per 
   await page.getByRole("checkbox", { name: /พิกัด/ }).uncheck();
   await expect(pins).toHaveCount(0);
   await page.getByRole("button", { name: "Signals" }).click();
-  await expect(page.locator(".date")).toContainText("2567");
+  await expect(page.locator(".date")).toContainText(String(editions.gpp + 543));
+  await page.getByTitle("2567", { exact: true }).click();
   await expect(page.locator(".big")).toContainText("18,683,885");
   await page.getByRole("button", { name: "แสงไฟกลางคืน" }).click();
   await expect(page.locator(".date")).toContainText("2559");
@@ -148,13 +151,15 @@ test("Access toggles matched locations and Signals selects the correct year per 
   );
   await expect(page.getByTitle("เล่นตามปี")).toHaveCount(0);
   await page.getByRole("button", { name: "Atlas", exact: true }).click();
-  await expect(page.locator(".date")).toContainText("2568");
+  await expect(page.locator(".date")).toContainText(
+    String(editions.population + 543),
+  );
 });
 
 test("Policy Lab recalculates allocations and supports restoring the default scenario", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByRole("button", { name: "Policy Lab" }).click();
   const budget = page.getByRole("slider", { name: /งบรวม/ });
   const outcome = page.locator(".outcome");
@@ -178,7 +183,7 @@ test("Policy Lab recalculates allocations and supports restoring the default sce
 test("assistant answers a suggestion and a Thai query without sending it to a server", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByTitle("AI Assistant").click();
   const requests: string[] = [];
   page.on("request", (r) => {
@@ -209,7 +214,7 @@ test("failed data request presents a working retry action", async ({
     (route) => route.fulfill({ status: 503 }),
     { times: 1 },
   );
-  await page.goto("/");
+  await page.goto("/#year=2025");
   await page.getByRole("button", { name: "ลองอีกครั้ง" }).click();
   await expect(page.locator(".big")).toContainText("65,809,011");
 });
@@ -224,7 +229,7 @@ test.describe("phone", () => {
   test("touch navigation, layers, dashboard drawer and search fit the viewport", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/#year=2025");
     await page.getByRole("button", { name: "ชั้นข้อมูล" }).tap();
     await page.getByRole("button", { name: "ความหนาแน่น" }).tap();
     await page.getByRole("button", { name: "ประเทศไทย", exact: true }).tap();
@@ -253,7 +258,7 @@ test.describe("phone", () => {
 test("province geometry on the map responds to clicks and timeline playback advances", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#year=2025");
   const chiangMai = page.locator('path[data-code="50"]');
   await expect(chiangMai).toBeVisible();
   const point = await chiangMai.evaluate((el) => {
@@ -267,6 +272,9 @@ test("province geometry on the map responds to clicks and timeline playback adva
   await page.mouse.click(point[0], point[1]);
   await expect(page.locator(".region h2")).toContainText("เชียงใหม่");
   await expect(page.locator(".big")).toContainText("1,798,588");
+  await page
+    .getByTitle(String(editions.population + 543), { exact: true })
+    .click();
   await page.getByTitle("เล่นตามปี").click();
   await expect(page.locator(".date")).toContainText("2555");
   await page.getByTitle("หยุด").click();

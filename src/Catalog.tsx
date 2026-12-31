@@ -7,7 +7,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import type { Row } from "./model.ts";
+import { editions, modisDate, type Row } from "./model.ts";
+import { Freshness, type Report } from "./Freshness.tsx";
 import "./catalog.css";
 
 type Dataset = {
@@ -35,10 +36,26 @@ function file(
 const national: Section = {
   title: "สถิติรายจังหวัด",
   links: [
-    file("ประชากรจำแนกตามเพศ", "กรมการปกครอง · 2554–2568", "population.json"),
-    file("จำนวนบ้านตามทะเบียน", "กรมการปกครอง · 2554–2568", "houses.json"),
-    file("ผลิตภัณฑ์จังหวัด GPP", "สศช. · 2554–2567 · ราคาประจำปี", "gpp.json"),
-    file("สัดส่วนคนจนด้านรายจ่าย", "สศช. · 2554–2568", "poverty.json"),
+    file(
+      "ประชากรจำแนกตามเพศ",
+      "กรมการปกครอง · 2554–" + (editions.population + 543),
+      "population.json",
+    ),
+    file(
+      "จำนวนบ้านตามทะเบียน",
+      "กรมการปกครอง · 2554–" + (editions.population + 543),
+      "houses.json",
+    ),
+    file(
+      "ผลิตภัณฑ์จังหวัด GPP",
+      "สศช. · 2554–" + (editions.gpp + 543) + " · ราคาประจำปี",
+      "gpp.json",
+    ),
+    file(
+      "สัดส่วนคนจนด้านรายจ่าย",
+      "สศช. · 2554–" + (editions.poverty + 543),
+      "poverty.json",
+    ),
     file("พื้นที่สิ่งปลูกสร้าง", "JRC · GHS-BUILT-S · 2543–2563", "built.json"),
     file("จำนวนโรงพยาบาลที่ไม่ใช่เอกชน", "สรพ. · 2565", "health.json"),
     file("พิกัดโรงพยาบาลที่จับคู่ได้", "สรพ. และ สพร. · 875 แห่ง", "hospitals.json"),
@@ -102,6 +119,11 @@ const grids: Section = {
       "WorldPop · 2015–2030",
       "grids/worldpop.json",
     ),
+    file(
+      "ดัชนีกริดประชากรคาดการณ์",
+      "WorldPop R2025A · " + (editions.projection + 543) + " · 100 ม.",
+      "grids/projection/index.json",
+    ),
     file("รายการแผ่นภาพสิ่งปกคลุมดิน", "ESA WorldCover · 2021", "grids/esa.json"),
     file(
       "รายการภาพแสงไฟและความสูง",
@@ -110,7 +132,7 @@ const grids: Section = {
     ),
     file(
       "รายการภาพสีธรรมชาติ",
-      "NASA MODIS Terra · 10 ม.ค. 2568",
+      "NASA MODIS Terra · " + modisDate,
       "grids/truecolor.json",
     ),
     file(
@@ -128,7 +150,11 @@ const grids: Section = {
   ],
 };
 
-function catalog(rows: Row[], inventory: Inventory): Section[] {
+function catalog(
+  rows: Row[],
+  inventory: Inventory,
+  report?: Report,
+): Section[] {
   const geodata: Dataset[] = [];
   for (const r of rows) {
     const tags = `${r.en} ${r.code}`;
@@ -205,7 +231,7 @@ function catalog(rows: Row[], inventory: Inventory): Section[] {
     const source = terrain
       ? "Mapzen Terrain Tiles"
       : color
-        ? "NASA Terra · 10 ม.ค. 2568"
+        ? "NASA Terra · " + modisDate
         : "NASA VIIRS Black Marble";
     satellite.push(
       file(
@@ -230,7 +256,56 @@ function catalog(rows: Row[], inventory: Inventory): Section[] {
         ),
       ),
     },
-    local,
+    {
+      title: "หมู่บ้านและชุมชน • DOPA GIS-01",
+      links: [
+        file(
+          "ดัชนีข้อมูลหมู่บ้าน",
+          "กรมการปกครอง · พื้นที่และจำนวนจุด",
+          "villages/index.json",
+        ),
+        ...rows
+          .filter((r) => r.code !== "10")
+          .map((r) =>
+            file(
+              r.name + " · หมู่บ้านและชุมชน",
+              "กรมการปกครอง · GIS-01",
+              "villages/" + r.code + ".json",
+              "JSON",
+              r.en + " " + r.code,
+            ),
+          ),
+      ],
+    },
+    {
+      ...local,
+      links: [
+        ...(report?.local ?? [])
+          .filter((name) => name.includes("-nha-") || +name.slice(-4) > 2020)
+          .map((name) =>
+            file(
+              "ทะเบียนรายตำบล · " + (+name.slice(-4) + 543),
+              name.includes("-nha-") ? "การเคหะแห่งชาติ" : "กรมการปกครอง",
+              name + ".json",
+            ),
+          ),
+        ...local.links,
+      ],
+    },
+    ...(report?.releases.length
+      ? [
+          {
+            title: "ชุดเผยแพร่เพิ่มเติม",
+            links: report.releases.map((path) =>
+              file(
+                path.split("/").slice(1).join(" · "),
+                "ฉบับเผยแพร่ต้นทาง",
+                path,
+              ),
+            ),
+          },
+        ]
+      : []),
     { title: "ขอบเขตและจุดบริการแยกจังหวัด", links: geodata },
     grids,
     { title: "GeoTIFF ต้นฉบับ · ไฟล์ขนาดใหญ่", links: tiffs },
@@ -283,6 +358,7 @@ function Downloads({ group, expand }: { group: Section; expand: boolean }) {
 }
 
 export function Catalog({ rows }: { rows: Row[] }) {
+  const [report, setReport] = useState<Report>();
   const [search, setSearch] = useState("");
   const [inventory, setInventory] = useState<Inventory>({});
   const [failed, setFailed] = useState(false);
@@ -290,6 +366,15 @@ export function Catalog({ rows }: { rows: Row[] }) {
   useEffect(() => {
     // Only fetch small, same-origin inventories. Source rasters are opt-in.
     const ctrl = new AbortController();
+    fetch("/data/refresh.json", { signal: ctrl.signal })
+      .then(async (r) => {
+        if (!r.ok) throw Error("report");
+        const data: Report = await r.json();
+        if (!ctrl.signal.aborted) setReport(data);
+      })
+      .catch(() => {
+        if (!ctrl.signal.aborted) setFailed(true);
+      });
     for (const name of manifests) {
       fetch(`/data/grids/${name}.json`, { signal: ctrl.signal })
         .then(async (response) => {
@@ -309,7 +394,10 @@ export function Catalog({ rows }: { rows: Row[] }) {
     }
     return () => ctrl.abort();
   }, [retry]);
-  const sections = useMemo(() => catalog(rows, inventory), [rows, inventory]);
+  const sections = useMemo(
+    () => catalog(rows, inventory, report),
+    [rows, inventory, report],
+  );
   const query = search.trim().toLowerCase();
   const tokens = query.split(/\s+/);
   const filtered = sections
@@ -338,6 +426,7 @@ export function Catalog({ rows }: { rows: Row[] }) {
         <Files aria-hidden />
         คลังดาวน์โหลด
       </h3>
+      {report && !query && <Freshness report={report} />}
       <div>
         <Search size={17} aria-hidden />
         <input

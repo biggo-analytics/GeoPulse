@@ -16,36 +16,48 @@ SHA256 = "4c4bae0f8082c3022c1590c17dbd5662a4577a8ff9205f67ed9b66913e94d718"
 YEARS = range(2011, 2026)
 
 
-def extract(book):
+def extract(book, years=YEARS):
     boundaries = json.loads((DATA / "thailand.json").read_text(encoding="utf-8"))
     codes = {f["properties"]["name"]: f["properties"]["code"] for f in boundaries["features"]}
     result = {}
+    if years is None:
+        last = next(book["1.5"].iter_rows(min_row=3, max_row=3, values_only=True))[-1]
+        if type(last) is not int or last > 2100 + 543:
+            raise ValueError("Unexpected poverty reporting year")
+        years = range(2011, last - 543 + 1)
+    if not years:
+        raise ValueError("Missing reporting years")
 
     def table(key):
         rows = list(book[key].values)
-        if rows[2][-15:] != tuple(year + 543 for year in YEARS):
+        if rows[2][-len(years):] != tuple(year + 543 for year in years):
             raise ValueError(f"Unexpected reporting years on sheet {key}")
         return rows
 
     def series(row):
         rates = {}
-        for year, rate in zip(YEARS, row[-15:]):
+        for year, rate in zip(years, row[-len(years):]):
             if rate in ("-", "N/A"):
                 rates[year] = None
-            elif isinstance(rate, (int, float)) and 0 <= rate <= 100:
+            elif type(rate) in (int, float) and 0 <= rate <= 100:
                 rates[year] = round(rate, 6)
             else:
                 raise ValueError(f"Invalid rate in {row[0]} for {year}")
         return rates
 
     provinces = table("1.5")
+    if ("สัดส่วนคนจน" not in provinces[0][0] or "อุปโภคบริโภค" not in provinces[0][0]
+            or "ร้อยละ" not in provinces[1][-1]):
+        raise ValueError("Unexpected poverty definition or units")
     for row in provinces[3:80]:
         code = codes[row[0].strip()]
         if code in result:
             raise ValueError(f"Duplicate province {code}")
         result[code] = series(row)
-    if len(result) != 77 or sum(v is None for obs in result.values() for v in obs.values()) != 18:
+    if len(result) != 77 or any(sum(obs[y] is not None for obs in result.values()) < 65 for y in years):
         raise ValueError("Unexpected provincial coverage")
+    if years == YEARS and sum(v is None for obs in result.values() for v in obs.values()) != 18:
+        raise ValueError("Unexpected suppression count")
 
     # Use the survey's own weights and population base for the national series.
     regional = table("1.2")

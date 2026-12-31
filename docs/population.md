@@ -1,5 +1,7 @@
 # Annual population and registered houses
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 GeoPulse covers year-end civil registration counts for Thailand’s 77 provinces, including Bangkok, starting in 2011 when Bueng Kan was established. Counts include Thai and non-Thai people listed in house registers. A registered address can differ from someone’s usual residence. One registered house does not necessarily correspond to one occupied household.
 
 In 2025 the registers listed 65,809,011 people (32,045,088 male and 33,763,923 female) and 29,540,110 houses.

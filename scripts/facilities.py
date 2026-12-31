@@ -29,10 +29,12 @@ def kind(name):
     return "โรงพยาบาล"
 
 
-def split_locations(provinces):
+def split_locations(provinces, source=None):
     # DGA repeats ten rows exactly. Never silently merge conflicting records.
     unique = {}
-    for record in download(*LOCATIONS):
+    for record in (download(*LOCATIONS) if source is None else source):
+        if not re.fullmatch(r"\d{13}", record["รหัสหน่วยงาน"]) or not record["หน่วยงาน"].strip():
+            raise ValueError("Invalid agency ID or name")
         if unique.setdefault(record["รหัสหน่วยงาน"], record) != record:
             raise ValueError("Conflicting rows for the same CITIZENinfo ID")
     entries = []
@@ -79,19 +81,24 @@ def split_locations(provinces):
             excluded.append({"reason": reason, **record})
 
     rejected = Counter(r["reason"] for r in excluded)
-    if len(locations) != 77 or len(unique) != 10704 or rejected != {
+    if len(locations) != 77 or sum(map(len, locations.values())) < 10_000:
+        raise ValueError("Insufficient DGA coverage")
+    if source is None and (len(unique) != 10704 or rejected != {
         "missing": 92, "boundary": 14, "province": 72, "address": 1, "shared-point": 3
-    }:
+    }):
         raise ValueError(f"Unexpected coverage. Review source and boundaries. {rejected}")
     for group in locations.values():
         group.sort(key=lambda r: r["id"])
     return locations, excluded
 
 
-def hospital_registry(codes):
+def hospital_registry(codes, source=None):
     # Keep repeated source identifiers. Row numbers identify distinct HA source records.
     result = []
-    for row_number, r in enumerate(download(*REGISTRY), start=1):
+    for row_number, r in enumerate(download(*REGISTRY) if source is None else source, start=1):
+        if not r["รหัส H Code"].isdigit() or r["สถานะ"] not in ("TRUE", "FALSE"):
+            raise ValueError("Invalid H Code or activity status")
+
         def number(key):
             return float(r[key]) if r[key] not in ("NULL", "") else None
 
@@ -111,7 +118,16 @@ def hospital_registry(codes):
             "averageStay": number("วันนอนเฉลี่ยต่อคน"),
             "caseGroups": text(r["กลุ่มผู้ป่วยโรคสำคัญ"]),
         })
-    if len(result) != 1581 or len({r["id"] for r in result}) != 1574:
+        item = result[-1]
+        if not all(item[field] for field in ("name", "kind", "affiliation")):
+            raise ValueError("Incomplete HA classification")
+        for field in ("requestedBeds", "openBeds", "servicePopulation", "outpatients", "inpatients"):
+            value = item[field]
+            if value is not None and (not value.is_integer() or value < 0):
+                raise ValueError("Invalid facility count")
+    if len({r["id"] for r in result}) < 1500:
+        raise ValueError("Insufficient HA registry coverage")
+    if source is None and (len(result) != 1581 or len({r["id"] for r in result}) != 1574):
         raise ValueError("Unexpected HA registry coverage")
     return result
 

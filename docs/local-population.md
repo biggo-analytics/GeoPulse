@@ -1,5 +1,7 @@
 # Local population and registered houses
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 ## 2025 snapshot
 
 The [National Housing Authority dataset for Buddhist year 2568](https://data.go.th/dataset/popu2568) reports civil registration counts for 77 provinces. The catalogue lists the license as Open Data Common. GeoPulse normalizes the [source CSV](https://gdcatalog.nha.co.th/dataset/db4adffd-6a0c-401c-b51b-8d77ee9b68ea/resource/b122887e-d632-4c10-8b14-1ab37ba0b62e/download/population_2568.csv) into [local-population.json](../public/data/local-population.json). All 8,846 records are preserved. These represent 6,469 records outside municipalities, 2,197 within municipalities and 180 in Bangkok.

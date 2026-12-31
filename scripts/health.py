@@ -34,21 +34,21 @@ def download(url, expected, encoding):
     return csv.DictReader(io.StringIO(body.decode(encoding), newline=""))
 
 
-def main():
+def match(registry, locations, features):
     provinces = {}
-    for feature in json.loads((DATA / "thailand.json").read_text(encoding="utf-8"))["features"]:
+    for feature in features:
         props = feature["properties"]
         provinces[props["name"]] = (props["code"], shape(feature["geometry"]))
 
     by_name = defaultdict(list)
-    for entry in download(*LOCATIONS):
+    for entry in locations:
         if entry["หมุดที่ไม่พบความผิดปกติ"] == "Y":
             by_name[entry["หน่วยงาน"].strip()].append(entry)
 
     seen = set()
     counts = Counter()
     points = []
-    for row in download(*REGISTRY):
+    for row in registry:
         if row["สถานะ"] != "TRUE" or row["สังกัด"] == "เอกชน" or row["ชนิด รพ."] == "ศูนย์บริการสาธารณสุข":
             continue
         identifier = row["รหัส H Code"]
@@ -69,16 +69,24 @@ def main():
         if boundary.contains(Point(lon, lat)):
             points.append({"code": code, "name": name, "id": identifier, "lat": lat, "lon": lon})
 
-    if len(counts) != 77 or len(seen) != 1093 or len(points) != 875:
+    if len(counts) != 77 or len(seen) < 1000 or len(points) < 800:
         raise ValueError("Unexpected coverage. Check the source files and map boundaries.")
     if {p["code"] for p in points} != set(counts) or len({(p["lat"], p["lon"]) for p in points}) != len(points):
         raise ValueError("Missing province or duplicate hospital location.")
     points.sort(key=lambda p: (p["code"], p["id"]))
+    return counts, points
+
+
+def main():
+    features = json.loads((DATA / "thailand.json").read_text(encoding="utf-8"))["features"]
+    counts, points = match(download(*REGISTRY), download(*LOCATIONS), features)
+    if sum(counts.values()) != 1093 or len(points) != 875:
+        raise ValueError("Unexpected coverage in pinned hospital data")
     (DATA / "health.json").write_text(json.dumps(counts, sort_keys=True) + "\n", encoding="utf-8")
     (DATA / "hospitals.json").write_text(
         json.dumps(points, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
     )
-    print(f"{len(seen)} hospitals across {len(counts)} provinces, {len(points)} matched locations.")
+    print(f"{sum(counts.values())} hospitals across {len(counts)} provinces, {len(points)} matched locations.")
 
 
 if __name__ == "__main__":

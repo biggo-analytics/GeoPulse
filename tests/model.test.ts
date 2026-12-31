@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   combine,
+  editions,
   csv,
   defaults,
   fmt,
@@ -134,16 +135,19 @@ test("hospital pins form a unique subset of the registry within each province", 
 });
 
 test("metric calendars cover exactly the years available in each dataset", () => {
-  const full = Array.from({ length: 15 }, (_, i) => i + 2011);
+  const full = Array.from(
+    { length: editions.population - 2010 },
+    (_, i) => i + 2011,
+  );
   assert.deepEqual(years, full);
   for (const metric of ["pop", "density", "houses"] as const)
     assert.deepEqual(period(metric), full);
-  assert.deepEqual(period("gpp"), full.slice(0, -1));
+  assert.deepEqual(period("gpp"), Object.keys(gpp["10"]).map(Number));
   assert.deepEqual(period("growth"), full.slice(1));
   assert.deepEqual(period("access"), [2022]);
   assert.deepEqual(period("policy"), [2022]);
   assert.deepEqual(period("light"), [2016]);
-  assert.deepEqual(period("poverty"), full);
+  assert.deepEqual(period("poverty"), Object.keys(poverty.TH).map(Number));
   assert.deepEqual(period("built"), [2000, 2005, 2010, 2015, 2020]);
   for (const row of rows) {
     assert.deepEqual(Object.keys(row.pop), full.map(String));
@@ -298,7 +302,8 @@ test("CSV preserves Thai, year-specific fields, calendar and scenario parameters
     for (const year of period(m)) {
       const result = csv(rows, m, year, defaults);
       assert.ok(result.startsWith("\uFEFFprovince_code,province_th,year_ce,"));
-      assert.doesNotMatch(result, /undefined|NaN|Infinity|,,/);
+      assert.doesNotMatch(result, /undefined|NaN|Infinity/);
+      if (years.includes(year)) assert.doesNotMatch(result, /,,/);
       const [head, ...body] = result.slice(1).split("\r\n");
       const header = head.split(",");
       assert.equal(new Set(header).size, header.length);
@@ -314,7 +319,9 @@ test("CSV preserves Thai, year-specific fields, calendar and scenario parameters
         if (m === "built") {
           assert.equal(+cell("built_surface_km2"), row.built[year]);
           assert.ok(!header.includes("population"));
-        } else assert.equal(+cell("population"), population(row, year));
+        } else if (row.pop[year])
+          assert.equal(+cell("population"), population(row, year));
+        else assert.equal(cell("population"), "");
         if (m === "poverty") {
           const rate = row.poverty[year];
           assert.equal(
@@ -324,8 +331,8 @@ test("CSV preserves Thai, year-specific fields, calendar and scenario parameters
         }
         if (m === "gpp") {
           const field =
-            year === 2024
-              ? "gpp_million_thb_2024_preliminary"
+            year === editions.gpp
+              ? "gpp_million_thb_" + year + "_preliminary"
               : `gpp_million_thb_${year}`;
           assert.equal(+cell(field), row.gpp[year]);
         }

@@ -1,5 +1,7 @@
 # Consumption poverty headcount ratio
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 GeoPulse uses the share of people whose average monthly consumption expenditure per person falls below the poverty line. The national estimate was **3.27% in 2025**, down from **4.85% in 2024**, a decrease of 1.59 percentage points using unrounded survey estimates. Provincial estimates were available for 74 of 77 provinces in 2025. Among those with published estimates, Mae Hong Son had the highest rate at 25.37%.
 
 ## Publisher and scope

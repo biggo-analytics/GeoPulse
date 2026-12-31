@@ -1,6 +1,6 @@
 # Deploy GeoPulse on Cloudflare Workers
 
-GitHub Actions uses Node.js 24 and the Wrangler version pinned by `package-lock.json`. A single deployment serves the Worker and its static assets.
+GitHub Actions uses Python 3.12, Node.js 24 and the Wrangler version pinned by `package-lock.json`. A single deployment serves the Worker and its static assets.
 
 ## First deployment
 
@@ -19,9 +19,11 @@ GitHub Actions uses Node.js 24 and the Wrangler version pinned by `package-lock.
 
 ## Checks and release behavior
 
+- The [daily refresh](refresh.md) runs on the default branch at 20:17 UTC. Keep the refresh input enabled to fetch new data on a manual run. Disable it to release the committed snapshot. Enable GitHub Actions and allow the snapshot job to push data commits to main. The workflow uses the built-in GitHub token.
+
 - Branch pushes and pull requests run `npm ci`, type checks, unit tests, a production build, `wrangler deploy --dry-run` and Playwright tests in Chromium. The run page offers a `browser-diagnostics` artifact when browser failures generate reports.
-- Pushes and manual runs on `main` deploy after verification if the revision still matches the head of `main`. The release job uses the `dist/` assets from the same run's `web` artifact. Production deployments run one at a time and respect required environment approvals.
-- If either secret is missing, automatic runs skip deployment and record the reason in **Summary**. Manual runs on `main` fail in that case. Check the **Deploy to Cloudflare Workers** step and the active Worker version to confirm publication.
+- Pushes, scheduled runs and manual runs on `main` deploy after verification if the revision still matches the head of `main`. The release job uses the `dist/` assets from the same run's `web` artifact. Production deployments run one at a time and respect required environment approvals.
+- If either secret is missing, pushes skip deployment and record the reason in **Summary**. Scheduled and manual runs on `main` fail in that case. Check the **Deploy to Cloudflare Workers** step and the active Worker version to confirm publication.
 - To recover a broken release, restore a working version under **Workers & Pages → geopulse → Deployments** and revert the offending change on GitHub.
 
-The verification job downloads the pinned WorldCover originals during `npm run build:full`. It packs the tested build into `web.tar` to avoid uploading thousands of files individually to GitHub. After deployment, the workflow checks the public HTML, a Bangkok API observation and a native WorldCover block against the artifact. This check expects a public `geopulse.<subdomain>.workers.dev` endpoint. If you rename the Worker or manage it behind Access, adapt the check to your deployment.
+The verification job downloads the pinned WorldCover originals during `npm run build:full`. It packs the tested build into `web.tar` to avoid uploading thousands of files individually to GitHub. After deployment, the workflow checks the public HTML, a Bangkok API observation, Phuket village records, the source report, the projection index, a 500 m overlay file and a native WorldCover block against the artifact. This check expects a public `geopulse.<subdomain>.workers.dev` endpoint. If you rename the Worker or manage it behind Access, adapt the check to your deployment.

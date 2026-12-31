@@ -1,5 +1,7 @@
 # Gross Provincial Product
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 The source is the [Office of the National Economic and Social Development Council](https://www.nesdc.go.th/) (NESDC), [Gross Regional and Provincial Product 1995–2024](https://www.nesdc.go.th/wp-content/uploads/2026/03/GPP-2024-On-Web-1995-2024.xlsx). [gpp.json](../public/data/gpp.json) reports current market prices in millions of Thai baht, keyed by province code and Gregorian calendar year. For example, `data["10"]["2024"]` gives Bangkok's preliminary 2024 GPP of 6,351,791.655076 million baht.
 
 - The 2011–2024 series covers all 77 provinces, starting with the first separate observation for Bueng Kan after its separation from Nong Khai.

@@ -1,5 +1,7 @@
 # Public health facility catalogue
 
+See [automatic statistical refresh](stat-refresh.md) for current releases. This page documents the original snapshot.
+
 The [Digital Government Development Agency's CITIZENinfo release](https://data.go.th/dataset/health-citizeninfo) supplies 10,522 mapped facility records across Thailand's 77 provinces. This is a historical snapshot from March 2020, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GeoPulse adds province codes, checks geometry and classifies facility names. A point passing these checks still needs field verification to establish its current location or services.
 
 ## Data files

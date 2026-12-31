@@ -16,6 +16,10 @@ test("Local drills into Phuket districts and subdistricts and exports the active
   page,
 }) => {
   await openLocal(page);
+  const releases = JSON.parse(await readFile("public/data/refresh.json", "utf8"));
+  if (releases.local.some((key: string) => /^local-population-nha-/.test(key))) {
+    await page.getByRole("combobox", { name: "ปีทะเบียนราษฎร" }).selectOption("2025");
+  }
   const search = page.getByRole("textbox", { name: "ค้นหาในพื้นที่" });
   await search.fill("8301");
   await page.getByRole("button", { name: /เมืองภูเก็ต.*253,052/ }).click();

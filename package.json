@@ -16,7 +16,9 @@
     "preview": "wrangler dev --local --port 8787",
     "deploy": "npm run build:full && wrangler deploy",
     "cover": "node scripts/native.mjs",
-    "build:full": "npm run build && npm run cover"
+    "build:full": "npm run build && npm run cover",
+    "refresh": "python3 scripts/refresh.py",
+    "test:refresh": "python3 -m unittest discover -s tests -p 'test_*.py'"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.2",

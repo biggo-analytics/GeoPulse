@@ -26,8 +26,9 @@ test("NESDC provincial series preserve suppressed observations and Bueng Kan's f
   for (const [code, rates] of Object.entries(provinces)) {
     assert.deepEqual(Object.keys(rates), period("poverty").map(String));
     for (const [year, rate] of Object.entries(rates)) {
-      if (rate === null) (missing[code] ??= []).push(+year);
-      else assert.ok(Number.isFinite(rate) && rate > 0 && rate <= 100);
+      if (rate === null) {
+        if (+year <= 2025) (missing[code] ??= []).push(+year);
+      } else assert.ok(Number.isFinite(rate) && rate >= 0 && rate <= 100);
     }
   }
   assert.deepEqual(missing, {

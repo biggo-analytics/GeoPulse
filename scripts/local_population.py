@@ -22,7 +22,7 @@ def aggregate(index, code, name, counts):
         values[i] += count
 
 
-def build(source):
+def build(source, year=2025):
     provinces, districts, tambons, registrations = {}, {}, {}, {}
     rows, pairs = [], set()
     for row in csv.DictReader(source):
@@ -37,6 +37,7 @@ def build(source):
             and full[:2] == province
             and re.fullmatch(r"[0-9]{4}", registration)
             and registration[:2] == province
+            and row["AREA_TYPE"] in ("ในเขตเทศบาล", "นอกเขตเทศบาล", "กทม.")
         ):
             raise ValueError(f"Unexpected codes on line {len(rows) + 2}")
         key = (tambon, registration)
@@ -56,10 +57,12 @@ def build(source):
         rows.append([tambon, registration, row["AREA_TYPE"], *counts])
 
     sizes = tuple(map(len, (provinces, districts, tambons, registrations, rows)))
-    if sizes != (77, 928, 7437, 2462, 8846):
+    if year == 2025 and sizes != (77, 928, 7437, 2462, 8846):
+        raise ValueError(f"Unexpected coverage {sizes}")
+    if len(provinces) != 77 or any(size < limit for size, limit in zip(sizes[1:], (900, 7300, 2300, 8500))):
         raise ValueError(f"Unexpected coverage {sizes}")
     return {
-        "year": 2025,
+        "year": year,
         "provinces": provinces,
         "districts": districts,
         "tambons": tambons,
@@ -92,17 +95,18 @@ DOPA_LOCAL = (
 )
 
 
-def history(source):
+def history(source, people=None, homes=None):
     # The original table mixes total rows with office-by-subdistrict records.
     # Retain the source's zero codes and separate annual code/name dictionaries.
     result = {}
-    people = json.loads((DATA / "population.json").read_text(encoding="utf-8"))
-    homes = json.loads((DATA / "houses.json").read_text(encoding="utf-8"))
+    if people is None:
+        people = json.loads((DATA / "population.json").read_text(encoding="utf-8"))
+        homes = json.loads((DATA / "houses.json").read_text(encoding="utf-8"))
     for row in csv.DictReader(source, delimiter="|"):
         year = 1957 + int(row["YYMM"][:2])
         if year < 2011:
             continue
-        if not row["YYMM"].endswith("12") or row["CCAATTMM-CODE"] != "0":
+        if not re.fullmatch(r"\d{2}12", row["YYMM"]) or row["CCAATTMM-CODE"] != "0":
             raise ValueError(f"Unexpected period or village code in {year}")
         if year not in result:
             result[year] = {"year": year, "YYMM": row["YYMM"], "names": {
@@ -116,14 +120,21 @@ def history(source):
             if lookup.setdefault(code, desc) != desc:
                 raise ValueError(f"Conflicting name for {code} in {year}")
             codes.append(code)
+        c, office, tambon, _ = codes
+        if ((c != "0" and c not in people)
+                or (office != "0" and not re.fullmatch(c + r"\d{2}", office))
+                or (tambon != "0" and (office == "0" or not re.fullmatch(c + r"\d{4}00", tambon)))):
+            raise ValueError("Invalid DOPA code hierarchy")
         counts = [int(row[key].replace(",", "")) for key in ("MALE", "FEMALE", "TOTAL", "HOUSE")]
-        if sum(counts[:2]) != counts[2]:
+        if min(counts) < 0 or sum(counts[:2]) != counts[2]:
             raise ValueError(f"Invalid counts for {codes} in {year}")
         asset["rows"].append([*codes, *counts])
-    if set(result) != set(range(2011, 2021)):
+    if not result or max(result) < 2020 or set(result) != set(range(2011, max(result) + 1)):
         raise ValueError("Incomplete historical coverage")
 
     for year, asset in result.items():
+        if len({tuple(row[:4]) for row in asset["rows"]}) != len(asset["rows"]):
+            raise ValueError(f"Duplicate detail or summary records in {year}")
         expected = {
             code: [*annual[str(year)], sum(annual[str(year)]), homes[code][str(year)]]
             for code, annual in people.items()
@@ -132,6 +143,9 @@ def history(source):
                     if c != "0" and office == "0"}
         if official != expected:
             raise ValueError(f"Provincial mismatch in {year}")
+        national = [counts for c, _, _, _, *counts in asset["rows"] if c == "0"]
+        if national != [[sum(values) for values in zip(*expected.values())]]:
+            raise ValueError(f"National mismatch in {year}")
         for i in range(4):
             totals = Counter()
             for c, _, t, _, *counts in asset["rows"]:

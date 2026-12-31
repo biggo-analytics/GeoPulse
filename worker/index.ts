@@ -1,3 +1,4 @@
+import editions from "../public/data/editions.json" with { type: "json" };
 // Keep read-only datasets on Cloudflare Static Assets. Only API requests run JS.
 type Env = { ASSETS: { fetch: (r: Request) => Promise<Response> } };
 const names = ["population", "houses", "gpp", "health", "brightness"];
@@ -19,9 +20,14 @@ export default {
       return send({
         datasets: names,
         usage: "/api/v1/{dataset}?province=10",
-        population: "2011–2025 CE [male,female]",
-        houses: "2011–2025 CE registered houses",
-        gpp: "2011–2024 CE THB million, current prices (2024 preliminary)",
+        population: "2011–" + editions.population + " CE [male,female]",
+        houses: "2011–" + editions.population + " CE registered houses",
+        gpp:
+          "2011–" +
+          editions.gpp +
+          " CE THB million, current prices (" +
+          editions.gpp +
+          " preliminary)",
         health: "2022 non-private hospitals",
         brightness: "2016 bright pixel share (%)",
         sources: "https://github.com/biggo-analytics/GeoPulse/tree/main/docs",

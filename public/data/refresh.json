@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-12-31T06:50:58Z",
+  "sources": [
+    {
+      "id": "areas",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/GeoThai/boundaries/HEAD/subdistricts.geojson",
+      "asOf": "5ca5700",
+      "detail": "Current publisher file matches the validated boundary input.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "esa",
+      "status": "verified",
+      "source": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?delimiter=/&list-type=2",
+      "asOf": "2021",
+      "detail": "WorldCover v200. The full build requires 18 matching TIFF hashes and 6,858 decoded native blocks.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "facilities",
+      "asOf": "2020-03-14",
+      "source": "https://data.go.th/dataset/00170665-bda1-4f4a-ad7c-52dac7abc7a5/resource/2d45b0c6-75e9-4463-888d-ef364ad164fb/download/citizeninfo_health_20200314.csv",
+      "detail": "10522 mapped facilities, 182 excluded.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "ghsl",
+      "status": "verified",
+      "source": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=ghs-built-s/&delimiter=/",
+      "asOf": "2000–2020",
+      "detail": "Checked R2023A edition and five COG headers. Local tests reconcile all native grids.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "gpp",
+      "asOf": "2024",
+      "source": "https://www.nesdc.go.th/?p=9454&ddl=107924",
+      "detail": "GPP reconciled to GDP.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "health",
+      "asOf": "2022-12-05",
+      "source": "https://data.ha.or.th/dataset/5e44de52-ca41-4d1d-bd6a-0a0fd56d7b75/resource/4e20e752-25f8-468c-b155-33be7aecc0d4/download/ha_aod_001-2.csv",
+      "detail": "1093 eligible hospitals, 875 matches.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "local-dopa",
+      "asOf": "2020",
+      "source": "https://data.go.th/dataset/c6fb53a5-4d9d-4f21-84a7-9662b25af9c3/resource/dd242d12-5c86-4e9d-895e-374d49f10cca/download/stat_t.txt",
+      "detail": "DOPA summary and detail records reconciled by year.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "local-nha",
+      "asOf": "2025",
+      "source": "https://gdcatalog.nha.co.th/dataset/db4adffd-6a0c-401c-b51b-8d77ee9b68ea/resource/b122887e-d632-4c10-8b14-1ab37ba0b62e/download/population_2568.csv",
+      "detail": "NHA offices aggregated by district, subdistrict and province.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "modis",
+      "status": "verified",
+      "source": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml",
+      "asOf": "2026-12-01",
+      "detail": "299 same-day tiles, 10 black tiles. Latest advertised date 2026-12-02.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "natural-earth",
+      "status": "verified",
+      "source": "https://github.com/nvkelso/natural-earth-vector",
+      "asOf": "master",
+      "detail": "Verified 252 original night-light and terrain tiles. Rebuilt the national maps and light index.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "nso",
+      "asOf": "2023",
+      "source": "https://raw.githubusercontent.com/thanchanok-tan-in/Thailand_Population_Dashboard/main/data/T%201.5%202024.csv",
+      "detail": "NSO Table 1.5 matches all provincial population totals.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "population",
+      "asOf": "2025",
+      "source": "https://raw.githubusercontent.com/somprathanaa-hue/thailand-population-dashboard/main/cleaned_population_dopa_2533_2568.csv",
+      "detail": "Annual compilation checked for all 77 provinces.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "population-dopa",
+      "asOf": "2020",
+      "source": "https://data.go.th/dataset/c6fb53a5-4d9d-4f21-84a7-9662b25af9c3/resource/225ff892-3874-4072-9787-a2c30128e3f7/download/stat_c.txt",
+      "detail": "DOPA December records reconciled with national totals.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "poverty",
+      "asOf": "2025",
+      "source": "https://www.nesdc.go.th/?p=74805&ddl=124197",
+      "detail": "National rates agree across NESDC tables.",
+      "status": "verified",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "provinces",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/chingchai/OpenGISData-Thailand/HEAD/provinces.geojson",
+      "asOf": "fafcea1",
+      "detail": "Current publisher file matches the validated boundary input.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "viirs-terrain",
+      "status": "verified",
+      "source": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml",
+      "asOf": "2012 · 2016",
+      "detail": "Verified 252 original night-light and terrain tiles. Rebuilt the national maps and light index.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "villages",
+      "asOf": "2025-06-09",
+      "source": "https://data.go.th/dataset/gis-01",
+      "status": "verified",
+      "detail": "80,397 villages and communities across 76 provinces",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    },
+    {
+      "id": "worldpop",
+      "status": "verified",
+      "source": "https://data.worldpop.org/GIS/Population/Global_2015_2030/",
+      "asOf": "2026",
+      "detail": "Verified all 16 R2025A grids. Recomputed 2015, 2020 and 2025 provincial statistics. Current layer is a projection.",
+      "lastVerified": "2026-12-31T06:50:58Z"
+    }
+  ],
+  "local": [
+    "local-population-2011",
+    "local-population-2012",
+    "local-population-2013",
+    "local-population-2014",
+    "local-population-2015",
+    "local-population-2016",
+    "local-population-2017",
+    "local-population-2018",
+    "local-population-2019",
+    "local-population-2020"
+  ],
+  "releases": [],
+  "villages": 80397,
+  "villagePoints": 77671,
+  "overlays": {
+    "250": 10522,
+    "500": 10522,
+    "1000": 10522
+  }
+}

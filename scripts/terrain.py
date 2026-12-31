@@ -1,18 +1,21 @@
 """Build local relief and light layers. Run inside a scratch folder with Python, Pillow, shapely, scipy, numpy."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.request import urlretrieve
+from refresh_utils import DATA, fetch as download
+import argparse
 import math, json
 from PIL import Image, ImageDraw
 import numpy as np
 from scipy.ndimage import gaussian_filter
 from shapely.geometry import shape, box
 
-out = Path(__file__).resolve().parents[1] / 'public/data'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=DATA)
+out = parser.parse_args().output
 def fetch(item):
     url, name = item
     if not Path(name).exists():
-        urlretrieve(url, name)
+        Path(name).write_bytes(download(url))
 tiles = [(x,y) for x in range(46,54) for y in range(27,33)]
 datasets = {'countries':'admin_0_countries','rivers':'rivers_lake_centerlines','states':'admin_1_states_provinces_lines'}
 jobs = [(f'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_{kind}.geojson',f'{key}.json') for key,kind in datasets.items()]
@@ -68,7 +71,7 @@ render(base+rgb(np.maximum(0,light[:,:,0]-27)/255.)*[80,102,113],'relief.webp')
 render(base*.5+light*.91,'lights.webp')
 # Relative bright-pixel share, not calibrated radiance or population.
 values={}
-for f in json.load(open(out/'thailand.json'))['features']:
+for f in json.load(open(DATA/'thailand.json'))['features']:
     m=Image.new('L',mask.size)
     for pts in parts(shape(f['geometry'])): ImageDraw.Draw(m).polygon(pts,fill=1)
     pixels=light[:,:,0][np.asarray(m)==1]

@@ -4,7 +4,15 @@ on:
   pull_request:
   push:
     branches: ["**"]
+  schedule:
+    # 03:17 Asia/Bangkok the following day
+    - cron: "17 20 * * *"
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Refresh all source catalogues, rebuild overlays and publish tested data
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -13,7 +21,9 @@ jobs:
   verify:
     name: Check, build and test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
+    outputs:
+      refresh: ${{ steps.mode.outputs.refresh }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,9 +33,34 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Select release mode
+        id: mode
+        env:
+          REFRESH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh data]')) || (github.event_name == 'workflow_dispatch' && inputs.refresh)) }}
+        run: |
+          echo "refresh=$REFRESH" >> "$GITHUB_OUTPUT"
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: 'python3 -m pip install --only-binary=:all: -r scripts/requirements.txt'
+      - run: npm run test:refresh
+      - name: Cache immutable WorldPop downloads for one week
+        if: steps.mode.outputs.refresh == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/geopulse/WorldPop
+          key: worldpop-${{ steps.mode.outputs.week }}-${{ hashFiles('public/data/grids/worldpop.json') }}
+      - name: Refresh sources, verify rasters and rebuild neighbourhood overlays
+        if: steps.mode.outputs.refresh == 'true'
+        run: npm run refresh -- --cache "$RUNNER_TEMP/geopulse"
+      - run: node scripts/editions.mjs --check
       - run: npm run check
       - run: npm test
       - run: npm run build:full
+        if: steps.mode.outputs.refresh != 'true'
       - run: npm exec --no -- wrangler deploy --dry-run
       - run: npm exec --no -- playwright install --with-deps chromium
       - run: npm run test:e2e
@@ -39,6 +74,18 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Package tested changes under public/data only
+        if: steps.mode.outputs.refresh == 'true'
+        run: |
+          git add -- public/data
+          git diff --cached --binary --full-index -- public/data > "$RUNNER_TEMP/data.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.mode.outputs.refresh == 'true'
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/data.patch
+          if-no-files-found: error
+          retention-days: 2
       - name: Pack verified assets
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: tar -cf web.tar dist/
@@ -52,10 +99,45 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  snapshots:
+    name: Save validated data to main
+    needs: verify
+    if: github.ref == 'refs/heads/main' && needs.verify.outputs.refresh == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}
+      - name: Apply data files only and push without forcing
+        id: save
+        run: |
+          git apply --index --allow-empty --whitespace=nowarn --include='public/data/*' "$RUNNER_TEMP/data.patch"
+          if ! git diff --cached --quiet; then
+            git diff --cached --name-only -z | python3 -c '
+          import re, sys
+          for path in sys.stdin.buffer.read().split(b"\0"):
+              if path and not re.fullmatch(rb"public/data/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:json|csv|png|webp|jpg|bin)", path):
+                  sys.exit("Unsafe data path")'
+            git diff --cached --raw | awk '$2 != "100644" {exit 1}'
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refresh verified GeoPulse datasets (run $GITHUB_RUN_ID)"
+            git push origin HEAD:refs/heads/main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   release:
     name: Check release and deploy
-    needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [verify, snapshots]
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      needs.verify.result == 'success' &&
+      (needs.snapshots.result == 'success' || (needs.verify.outputs.refresh == 'false' && needs.snapshots.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: production
@@ -66,23 +148,26 @@ jobs:
       - name: Check production settings and main revision
         id: gate
         env:
+          REVISION: ${{ needs.snapshots.outputs.revision || github.sha }}
           CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "$CONFIGURED" != "true" ]]; then
             echo "Deployment skipped. Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Actions secrets." >> "$GITHUB_STEP_SUMMARY"
-            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then exit 1; fi
+            if [[ "$GITHUB_EVENT_NAME" != "push" ]]; then exit 1; fi
             exit 0
           fi
           current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')
-          if [[ "$current" != "$GITHUB_SHA" ]]; then
+          if [[ "$current" != "$REVISION" ]]; then
             echo "Deployment skipped. A newer revision is on main." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           echo "deploy=true" >> "$GITHUB_OUTPUT"
+          echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.deploy == 'true'
         with:
+          ref: ${{ steps.gate.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.gate.outputs.deploy == 'true'
@@ -100,24 +185,26 @@ jobs:
       - name: Deploy to Cloudflare Workers
         if: steps.gate.outputs.deploy == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          npm exec --no -- wrangler deploy | tee "$RUNNER_TEMP/geopulse-deploy.log"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')" = "$(git rev-parse HEAD)"
+          npm exec --no -- wrangler deploy --message "GeoPulse $(git rev-parse --short HEAD), Actions $GITHUB_RUN_ID" | tee "$RUNNER_TEMP/geopulse-deploy.log"
       - name: Verify public app, API and native raster
         if: steps.gate.outputs.deploy == 'true'
         run: |
           base=$(grep -Eo 'https://geopulse\.[A-Za-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/geopulse-deploy.log" | tail -1)
           test -n "$base"
-          for resource in index.html 'api/v1/population?province=10' data/grids/native/N12E099-0-0-0.bin; do
+          for resource in index.html 'api/v1/population?province=10' data/grids/native/N12E099-0-0-0.bin data/grids/projection/index.json data/refresh.json data/villages/83.json data/overlays/500.csv; do
             path=$resource
             if [[ "$path" == "index.html" ]]; then path=""; fi
             curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 "$base/$path" -o "$RUNNER_TEMP/response"
             case "$resource" in
-              index.html) grep -q 'GeoPulse' "$RUNNER_TEMP/response" ;;
+              index.html) cmp "$RUNNER_TEMP/response" dist/index.html ;;
               api*) jq -e '.["10"]["2025"] == [2526272,2896296]' "$RUNNER_TEMP/response" ;;
               *) cmp "$RUNNER_TEMP/response" "dist/$resource" ;;
             esac
           done
-          echo "Verified $base, registration API and 10 m imagery." >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified $base, dated source report, registration API, village data, overlays and native imagery." >> "$GITHUB_STEP_SUMMARY"

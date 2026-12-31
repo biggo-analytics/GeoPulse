@@ -37,29 +37,47 @@ def workbook(path):
     return load_workbook(io.BytesIO(body), read_only=True, data_only=True)
 
 
-def series(block, label):
+def reporting_years(header):
+    labels = (str(value).rstrip("pr") for value in header)
+    return [int(label) for label in labels if label.isdigit() and int(label) >= 2011]
+
+
+def series(block, label, years=YEARS):
+    if not any(v in ("(Million Baht)", "(Millions Baht)") for v in block[2]):
+        raise ValueError("Unexpected GPP units")
     header = block[3]
+    if reporting_years(header) != list(years):
+        raise ValueError("Inconsistent GPP years")
     totals = next(row for row in block if str(row[0]).strip().lower() == label)
     values = {}
     for i, column in enumerate(header):
         year = str(column).rstrip("pr")
-        if not year.isdigit() or int(year) not in YEARS:
+        if not year.isdigit() or int(year) not in years:
             continue
         value = totals[i]
-        if year in values or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        if year in values or type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError(f"Invalid or duplicate observation for {block[1][0]} in {year}")
         values[year] = value
-    if len(values) != len(YEARS):
+    if len(values) != len(years):
         raise ValueError(f"Missing values for {block[1][0]}")
     return values
 
 
-def extract(wb):
+def extract(wb, years=YEARS):
     boundaries = json.loads((DATA / "thailand.json").read_text(encoding="utf-8"))
     props = [feature["properties"] for feature in boundaries["features"]]
     names = {p["en"].replace(" ", "").upper(): p["code"] for p in props}
     codes = set(names.values())
     names.update(ALIASES)
+    rows = list(wb["WK"].values)
+    start = next(i for i, row in enumerate(rows)
+                 if str(row[0]).strip() == "GROSS DOMESTIC PRODUCT AT CURRENT MARKET PRICES")
+    if years is None:
+        last = max(reporting_years(rows[start + 3]))
+        if last > 2100:
+            raise ValueError("Unexpected GPP reporting year")
+        years = range(2011, last + 1)
+    gdp = series(rows[start:start + 30], "gross domestic product (gdp)", years)
     result = {}
     for sheet in SHEETS:
         rows = list(wb[sheet].values)
@@ -71,14 +89,10 @@ def extract(wb):
             code = names[province]
             if code in result:
                 raise ValueError(f"Duplicate province {code}")
-            result[code] = series(rows[i:i + 30], "gross provincial product (gpp)")
+            result[code] = series(rows[i:i + 30], "gross provincial product (gpp)", years)
     if len(codes) != 77 or set(result) != codes:
         raise ValueError("Province set mismatches GeoJSON")
 
-    rows = list(wb["WK"].values)
-    start = next(i for i, row in enumerate(rows)
-                 if str(row[0]).strip() == "GROSS DOMESTIC PRODUCT AT CURRENT MARKET PRICES")
-    gdp = series(rows[start:start + 30], "gross domestic product (gdp)")
     for year, total in gdp.items():
         if abs(math.fsum(row[year] for row in result.values()) - total) > 0.001:
             raise ValueError(f"Total GPP does not reconcile with GDP for {year}")

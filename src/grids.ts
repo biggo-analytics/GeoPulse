@@ -1,3 +1,4 @@
+import { editions, modisDate } from "./model.ts";
 import L from "leaflet";
 export const classes: Record<number, [string, string]> = {
   10: ["ไม้ยืนต้น", "#169770"],
@@ -28,6 +29,7 @@ export const layers = {
   built2020: "สิ่งปลูกสร้าง 2563",
   cover: "สิ่งปกคลุมดิน",
   pop: "ประชากรกริด",
+  projection: "คาดการณ์ " + (editions.projection + 543),
   truecolor: "ภาพสีธรรมชาติ",
   terrain: "ระดับความสูง",
   "2016": "แสงไฟ 2559",
@@ -37,13 +39,17 @@ export type Raster = keyof typeof layers;
 export function isBuilt(layer: Raster): layer is Epoch {
   return layer.startsWith("built");
 }
-function isGrid(layer: Raster): layer is Epoch | "pop" {
-  return layer === "pop" || isBuilt(layer);
+function isGrid(layer: Raster): layer is Epoch | "pop" | "projection" {
+  return layer === "pop" || layer === "projection" || isBuilt(layer);
 }
 export const descriptions: Record<Exclude<Raster, Epoch>, string> = {
   cover: "ESA WorldCover 2564 • ซูมระดับ 13 เพื่อดู 10 ม.",
   pop: "WorldPop 2568 • ค่าประมาณคนต่อช่อง ~100 ม.",
-  truecolor: "NASA MODIS Terra • 10 ม.ค. 2568 • ~300 ม.",
+  projection:
+    "WorldPop R2025A • ค่าคาดการณ์ปี " +
+    (editions.projection + 543) +
+    " • ~100 ม.",
+  truecolor: "NASA MODIS Terra • " + modisDate + " • ~300 ม.",
   terrain: "Mapzen • ระดับสูงจากน้ำทะเล • ~600 ม.",
   "2016": "NASA VIIRS • 2559 • ความสว่างภาพ ~600 ม.",
   "2012": "NASA VIIRS • 2555 • ความสว่างภาพ ~600 ม.",
@@ -72,7 +78,7 @@ type GridIndex = {
   tiles: string[];
 };
 const grids = new Map<string, Promise<GridIndex>>();
-function getGrid(layer: Epoch | "pop") {
+function getGrid(layer: Epoch | "pop" | "projection") {
   let pending = grids.get(layer);
   if (!pending) {
     pending = json<GridIndex>("grids/" + layer + "/index").catch((error) => {
@@ -234,7 +240,7 @@ async function render(p: Patch, m: Raster) {
         d[i] = palette[n] >> 16;
         d[i + 1] = (palette[n] >> 8) & 255;
         d[i + 2] = palette[n] & 255;
-      } else if (m === "pop") {
+      } else if (m === "pop" || m === "projection") {
         if (n === 65535 || n === 0) continue;
         const t = Math.min(1, Math.log1p(n / 100) / 4);
         d[i] = 30 + t * 480;
@@ -338,7 +344,7 @@ export async function sample(m: Raster, pt: L.LatLng) {
           Math.round(L.CRS.EPSG3857.latLngToPoint(b.getNorthWest(), 8).y);
     if (x < 0 || y < 0 || x >= p.w || y >= p.h) continue;
     const n = (await read(p, m)).values[y * p.size + x];
-    if (m === "pop")
+    if (m === "pop" || m === "projection")
       return n === 65535 ? "ไม่มีค่า" : (n / 100).toFixed(2) + " คน/ช่อง";
     if (isBuilt(m))
       return n === 65535 ? "—" : n.toLocaleString("en-US") + " ตร.ม.";
@@ -350,7 +356,7 @@ export async function sample(m: Raster, pt: L.LatLng) {
 }
 // Summary of source pixels whose centres lie inside a geodesic search radius.
 export async function buffer(
-  m: "cover" | "pop" | Epoch,
+  m: "cover" | "pop" | "projection" | Epoch,
   pt: L.LatLng,
   radius: number,
 ) {
@@ -375,7 +381,7 @@ export async function buffer(
         if (m === "cover" ? n === 0 : n === 65535) continue;
         count++;
         if (isBuilt(m)) sum += n;
-        else if (m === "pop") sum += n / 100;
+        else if (m === "pop" || m === "projection") sum += n / 100;
         else {
           if (n === 10) trees++;
           if (n === 50) built++;

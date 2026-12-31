@@ -1,3 +1,11 @@
+import editions from "../public/data/editions.json" with { type: "json" };
+export { editions };
+export const modisDate = new Intl.DateTimeFormat("th-TH", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(editions.modis));
 export type Row = {
   code: string;
   name: string;
@@ -25,12 +33,22 @@ export type Province = {
     | { type: "Polygon"; coordinates: Point[][] }
     | { type: "MultiPolygon"; coordinates: Point[][][] };
 };
-export const years = Array.from({ length: 15 }, (_, i) => 2011 + i);
+function series(last: number) {
+  return Array.from({ length: last - 2010 }, (_, i) => 2011 + i);
+}
+export const years = series(editions.population);
+const gppYears = series(editions.gpp),
+  povertyYears = series(editions.poverty);
 export const metrics = {
   pop: ["จำนวนประชากร", "คน", "กรมการปกครอง", "#35dee9"],
   density: ["ความหนาแน่น", "คน/ตร.กม.", "ทะเบียนราษฎร ÷ พื้นที่โดยประมาณ", "#a38bff"],
   houses: ["จำนวนบ้าน", "หลัง", "กรมการปกครอง", "#ffb957"],
-  gpp: ["ผลิตภัณฑ์จังหวัด", "ล้านบาท", "สศช. • ราคาประจำปี • 2567 เบื้องต้น", "#49dba4"],
+  gpp: [
+    "ผลิตภัณฑ์จังหวัด",
+    "ล้านบาท",
+    "สศช. • ราคาประจำปี • " + (editions.gpp + 543) + " เบื้องต้น",
+    "#49dba4",
+  ],
   access: [
     "การเข้าถึง รพ.",
     "คน/รพ.",
@@ -70,7 +88,9 @@ export function period(m: Metric) {
     case "built":
       return [2000, 2005, 2010, 2015, 2020];
     case "gpp":
-      return years.slice(0, -1);
+      return gppYears;
+    case "poverty":
+      return povertyYears;
     case "access":
     case "policy":
       return [2022];
@@ -82,7 +102,8 @@ export function period(m: Metric) {
       return years;
   }
 }
-export const population = (r: Row, y: number) => r.pop[y][0] + r.pop[y][1];
+export const population = (r: Row, y: number) =>
+  r.pop[y] ? r.pop[y][0] + r.pop[y][1] : NaN;
 export function value(
   r: Row,
   m: Metric,
@@ -124,7 +145,10 @@ export function combine(rows: Row[], nationalPoverty?: Row["poverty"]): Row {
     pop: Object.fromEntries(
       years.map((y) => [
         y,
-        [sum((r) => r.pop[y][0]), sum((r) => r.pop[y][1])] as [number, number],
+        [sum((r) => r.pop[y]?.[0]), sum((r) => r.pop[y]?.[1])] as [
+          number,
+          number,
+        ],
       ]),
     ),
     houses: Object.fromEntries(years.map((y) => [y, sum((r) => r.houses[y])])),
@@ -219,9 +243,9 @@ export function csv(rows: Row[], m: Metric, y: number, params: Params) {
     "density",
     "nonprivate_hospitals_2022",
     "lit_share_pct_2016",
-    "gpp_million_thb_2024_preliminary",
+    "gpp_million_thb_" + editions.gpp + "_preliminary",
   ];
-  if (m === "gpp" && y !== 2024) header.push("gpp_million_thb_" + y);
+  if (m === "gpp" && y !== editions.gpp) header.push("gpp_million_thb_" + y);
   if (m === "policy")
     header.push(
       "simulated_new_units",
@@ -237,16 +261,16 @@ export function csv(rows: Row[], m: Metric, y: number, params: Params) {
       r.code,
       r.name,
       y,
-      population(r, y),
-      ...r.pop[y],
+      r.pop[y] ? population(r, y) : "",
+      ...(r.pop[y] ?? ["", ""]),
       r.houses[y],
       r.area,
-      value(r, "density", y).toFixed(2),
+      r.pop[y] ? value(r, "density", y).toFixed(2) : "",
       r.health,
       r.light,
-      r.gpp[2024],
+      r.gpp[editions.gpp],
     ];
-    if (m === "gpp" && y !== 2024) row.push(r.gpp[y]);
+    if (m === "gpp" && y !== editions.gpp) row.push(r.gpp[y]);
     if (m === "policy")
       row.push(
         scenario.allocation[r.code],

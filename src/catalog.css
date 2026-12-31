@@ -116,3 +116,27 @@
 .gpCatalog details :focus-visible {
   outline-offset: -2px;
 }
+.gpCatalog details.freshness {
+  background: #10343366;
+  border-color: #3bd0cd44;
+  margin-top: 14px;
+}
+.gpCatalog .freshness small {
+  font-weight: 400;
+  display: block;
+  color: #a9bcd0;
+  font-size: 11px;
+}
+.gpCatalog .freshness em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--teal);
+  white-space: nowrap;
+}
+.gpCatalog .freshness [data-pending="true"] {
+  color: #ffbf81;
+}
+.gpCatalog .freshness p {
+  font-size: 12px;
+  padding: 0 12px;
+}

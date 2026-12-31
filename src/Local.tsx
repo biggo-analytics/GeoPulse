@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -18,8 +18,15 @@ import {
   BrainCircuit,
   ChevronRight,
 } from "lucide-react";
-import { type Row, num, population } from "./model.ts";
+import { type Row, editions, num, population } from "./model.ts";
 import { cluster } from "./clusters.ts";
+import { useVillages, useVillageMarkers, VillageSource } from "./Villages.tsx";
+import {
+  useRegistry,
+  RegistryControl,
+  type LocalData,
+  type Totals,
+} from "./LocalRegistry.tsx";
 import {
   drawGrid,
   json,
@@ -36,12 +43,10 @@ import {
 import "./local.css";
 
 type Level = "districts" | "areas";
-type Totals = [string, number, number, number];
-type LocalData = {
-  districts: Record<string, Totals>;
-  tambons: Record<string, Totals>;
-  rows: [string, string, string, number, number, number][];
-};
+type View =
+  | { level: "districts"; zone?: string }
+  | { level: "areas"; district?: string; zone?: string }
+  | { level: "villages"; district?: string; zone: string; village?: string };
 type Site = {
   name: string;
   id: string;
@@ -78,6 +83,7 @@ const tones = [
 const types: Exclude<Raster, Epoch>[] = [
   "cover",
   "pop",
+  "projection",
   "truecolor",
   "terrain",
   "2016",
@@ -86,12 +92,13 @@ const types: Exclude<Raster, Epoch>[] = [
 const swatches: Record<Exclude<Raster, Epoch>, string> = {
   cover: "#44d999",
   pop: "#ff856b",
+  projection: "#ffc074",
   truecolor: "#80bcff",
   terrain: "#bfad92",
   "2016": "#ffd778",
   "2012": "#eead64",
 };
-type Target = { point: L.LatLng; site?: Site };
+type Target = { point: L.LatLng; site?: Site; fromBoundary?: boolean };
 function textNode(s: string) {
   const el = document.createElement("div");
   el.textContent = s;
@@ -135,18 +142,24 @@ function localStats(s: Zone, table: Record<string, Totals>) {
   }
   return { ...s, male, female, houses, total: male + female };
 }
-type Region = ReturnType<typeof localStats>;
-function Metrics({ row }: { row: Region }) {
+function count(value: number | null) {
+  return value == null ? "—" : num(value);
+}
+function Metrics({
+  row,
+}: {
+  row: Record<"male" | "female" | "houses", number | null>;
+}) {
   return (
     <div className="localStats">
       <div>
-        ชาย<b>{num(row.male)}</b>
+        ชาย<b>{count(row.male)}</b>
       </div>
       <div>
-        หญิง<b>{num(row.female)}</b>
+        หญิง<b>{count(row.female)}</b>
       </div>
       <div>
-        บ้าน<b>{num(row.houses)}</b>
+        บ้าน<b>{count(row.houses)}</b>
       </div>
     </div>
   );
@@ -234,6 +247,7 @@ function Footprint({
 }
 function Inspector({
   selection,
+  projection,
   target,
   sites,
   clear,
@@ -241,6 +255,7 @@ function Inspector({
   rad,
 }: {
   selection: Epoch[];
+  projection: boolean;
   target: Target;
   sites: Site[];
   clear: () => void;
@@ -261,21 +276,25 @@ function Inspector({
     let active = true;
     set([]);
     async function run() {
-      const [pop, cover, cls, z, night] = await Promise.allSettled([
+      const [pop, cover, cls, z, night, estimate] = await Promise.allSettled([
         buffer("pop", point, radius),
         buffer("cover", point, radius),
         sample("cover", point),
         sample("terrain", point),
         sample("2016", point),
+        projection ? buffer("projection", point, radius) : undefined,
       ]);
       if (!active) return;
       const a = pop.status === "fulfilled" ? pop.value : undefined;
       const b = cover.status === "fulfilled" ? cover.value : undefined;
+      const projected =
+        estimate.status === "fulfilled" ? estimate.value : undefined;
       set([
         cls.status === "fulfilled" ? cls.value : "ภาพ 10 ม. ไม่พร้อม",
         z.status === "fulfilled" ? z.value : "—",
         night.status === "fulfilled" ? night.value : "—",
         a?.count ? num(a.sum, 1) + " คน" : "ไม่มีข้อมูล",
+        projected?.count ? num(projected.sum, 1) + " คน" : "ไม่มีข้อมูล",
         b?.count ? num((b.trees / b.count) * 100, 1) + "%" : "—",
         b?.count ? num((b.built / b.count) * 100, 1) + "%" : "—",
         b?.count ? num((b.water / b.count) * 100, 1) + "%" : "—",
@@ -286,7 +305,7 @@ function Inspector({
     return () => {
       active = false;
     };
-  }, [point, radius]);
+  }, [point, radius, projection]);
   return (
     <div className="inspect">
       <div className="between">
@@ -328,16 +347,20 @@ function Inspector({
             "ความสูงภูมิประเทศ",
             "แสงไฟ ณ จุด • 2559",
             "ประชากรในรัศมี • 2568",
+            projection ? "คาดการณ์ในรัศมี • " + (editions.projection + 543) : "",
             "ไม้ยืนต้น",
             "สิ่งปลูกสร้าง",
             "น้ำ",
             "พิกเซล 10 ม. ที่วิเคราะห์",
-          ].map((s, i) => (
-            <div key={s} className="field">
-              {s}
-              <b>{detail[i]}</b>
-            </div>
-          ))}
+          ].map(
+            (s, i) =>
+              s && (
+                <div key={s} className="field">
+                  {s}
+                  <b>{detail[i]}</b>
+                </div>
+              ),
+          )}
           <div className="field">
             สถานบริการในรัศมี • ในจังหวัด
             <b>{near.filter((s) => s.d <= radius).length} แห่ง</b>
@@ -383,7 +406,11 @@ export default function Local({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [map, ready] = useState<L.Map>();
-  const [level, choose] = useState<Level>("districts");
+  const [view, setView] = useState<View>({ level: "districts" });
+  const { zone } = view;
+  const villagesOpen = view.level === "villages";
+  const level = villagesOpen ? "areas" : view.level;
+  const district = view.level !== "districts" ? view.district : undefined;
   const [loaded, fill] = useState<Auto & { code: string; level: Level }>();
   const data =
     loaded?.level === level && loaded.code === code ? loaded : undefined;
@@ -403,7 +430,6 @@ export default function Local({
   const [pins, show] = useState(true);
   const [kind, filter] = useState("");
   const [query, search] = useState("");
-  const [zone, select] = useState("");
   const [target, inspect] = useState<Target>();
   const [radius, rad] = useState(500);
   const [zoom, scale] = useState(0);
@@ -413,18 +439,28 @@ export default function Local({
   const [lower, expand] = useState(false);
   const [housing, houses] = useState(false);
   const row = rows.find((r) => r.code === code)!;
+  const registry = useRegistry(data?.local, row);
+  const local = registry.local;
+  const year = local?.year ?? editions.population;
   const side = useRef<HTMLDivElement>(null);
   const markers = useRef<L.FeatureGroup | undefined>(undefined);
   const shapes = useRef<L.GeoJSON | undefined>(undefined);
   const picked = useRef<Record<string, L.Polygon>>({});
   const [panel, section] = useState<"area" | "ai" | "sites">("area");
   const [paint, overlay] = useState(false);
-  function resetSelection() {
-    select("");
-    inspect(undefined);
+  function visit(next: View, point?: L.LatLng) {
+    setView(next);
+    inspect(point ? { point, fromBoundary: true } : undefined);
+    if (point) rad(500);
     search("");
-    expand(false);
+    expand(true);
     section("area");
+    side.current?.scrollTo(0, 0);
+  }
+  function changeProvince(next: string) {
+    visit({ level: "districts" });
+    filter("");
+    go(next);
   }
   useEffect(() => {
     const m = L.map(ref.current!, {
@@ -462,8 +498,6 @@ export default function Local({
     let current = true;
     fill(undefined);
     warn("");
-    resetSelection();
-    filter("");
     Promise.all([
       sources(),
       json<Shapes>(level + "/" + code),
@@ -484,23 +518,67 @@ export default function Local({
     [rows, data],
   );
   const group = groups.find((g) => g.members.includes(code));
-  const sorted = useMemo(() => {
-    if (!data) return [];
-    const dict =
-      level === "districts" ? data.local.districts : data.local.tambons;
+  const provinceRows = useMemo(() => {
+    if (!data || !local) return [];
+    const dict = level === "districts" ? local.districts : local.tambons;
     return data.shapes.features
       .map((f) => localStats(f.properties, dict))
       .sort((a, b) => (housing ? b.houses - a.houses : b.total - a.total));
-  }, [data, level, housing]);
+  }, [data, local, level, housing]);
+  const scope = villagesOpen ? zone : district;
+  const sorted = useMemo(
+    () =>
+      scope
+        ? provinceRows.filter((s) => s.code.startsWith(scope))
+        : provinceRows,
+    [provinceRows, scope],
+  );
   const current = sorted.find((s) => s.code === zone);
+  const parent =
+    level === "areas" ? (current?.code.slice(0, 4) ?? district) : undefined;
+  const parentName = current?.district ?? sorted[0]?.district;
+  const parentRow =
+    parent && local
+      ? localStats(
+          {
+            code: parent,
+            codes: [parent],
+            name: parentName,
+            district: parentName,
+          },
+          local.districts,
+        )
+      : undefined;
+  const villages = useVillages(
+    code,
+    level === "areas" ? current?.codes : undefined,
+  );
+  const village = villagesOpen
+    ? villages.rows.find((v) => v.code === view.village)
+    : undefined;
+  useVillageMarkers(
+    map,
+    villagesOpen ? villages.rows : undefined,
+    village,
+    (id) => {
+      if (villagesOpen) visit({ ...view, village: id });
+    },
+  );
   const sites = useMemo(
     () => data?.sites.filter((s) => !kind || s.kind === kind) ?? [],
     [data, kind],
   );
-  const shown = sorted.filter((s) =>
-    (s.name + s.district + s.codes.join()).includes(query.trim()),
-  );
-  const total = population(row, 2025);
+  const shown = villagesOpen
+    ? villages.rows
+        .filter((v) => (v.name + v.code).includes(query.trim()))
+        .sort((a, b) =>
+          housing
+            ? (b.houses ?? -1) - (a.houses ?? -1)
+            : (b.total ?? -1) - (a.total ?? -1),
+        )
+    : sorted.filter((s) =>
+        (s.name + s.district + s.codes.join()).includes(query.trim()),
+      );
   function focus(p: L.LatLng, site?: Site) {
     if (map && map.getZoom() < 12) map.setView(p, 13, { animate: false });
     inspect({ point: p, site });
@@ -510,18 +588,38 @@ export default function Local({
     expand(true);
     side.current?.scrollTo(0, 0);
   }
+  const pickBoundary = useEffectEvent((id: string, point: L.LatLng) => {
+    if (villagesOpen || zone === id) focus(point);
+    else visit({ level, district, zone: id }, point);
+  });
   function fit() {
-    if (shapes.current)
-      map?.fitBounds(shapes.current.getBounds(), {
-        paddingTopLeft: [26, 25],
-        paddingBottomRight: [window.innerWidth > 1150 ? 215 : 26, 65],
-      });
+    if (!map || !shapes.current) return;
+    map.invalidateSize();
+    const shape = zone ? picked.current[zone] : shapes.current;
+    const bounds = L.latLngBounds([]).extend(shape.getBounds());
+    if (villagesOpen) {
+      for (const v of villages.rows) if (v.point) bounds.extend(v.point);
+    }
+    const compact = window.innerWidth <= 800 && lower;
+    map.fitBounds(
+      village?.point ? L.latLngBounds(village.point, village.point) : bounds,
+      {
+        paddingTopLeft: [24, 24],
+        paddingBottomRight: [
+          window.innerWidth > 1100 && !fold ? 275 : 24,
+          compact ? 24 : 112,
+        ],
+        maxZoom: 15,
+        animate: false,
+      },
+    );
   }
   useEffect(() => {
     if (!map || !data) return;
     const ranks = new Map(sorted.map((s) => [s.code, s]));
     const byCode: Record<string, L.Polygon> = {};
     const layer = L.geoJSON<Zone>(data.shapes, {
+      filter: (f) => ranks.has(f.properties.code),
       style: { bubblingMouseEvents: false },
       onEachFeature: (f, l) => {
         const s = ranks.get(f.properties.code)!;
@@ -536,20 +634,21 @@ export default function Local({
           ),
           { sticky: true },
         );
-        item.on("click", (e: L.LeafletMouseEvent) => {
-          select(s.code);
-          focus(e.latlng);
-        });
+        item.on("click", (e: L.LeafletMouseEvent) =>
+          pickBoundary(s.code, e.latlng),
+        );
       },
     }).addTo(map);
     picked.current = byCode;
     shapes.current = layer;
-    fit();
     return () => {
       layer.remove();
       shapes.current = undefined;
     };
   }, [map, data, sorted]);
+  useEffect(() => {
+    if (!target || target.fromBoundary) fit();
+  }, [map, data, view, lower]);
   useEffect(() => {
     sorted.forEach((r, i) =>
       picked.current[r.code]?.setStyle({
@@ -586,7 +685,6 @@ export default function Local({
       })
         .bindTooltip(textNode(site.name))
         .on("click", () => {
-          select("");
           focus(p, site);
         })
         .addTo(g);
@@ -622,7 +720,6 @@ export default function Local({
   useEffect(() => {
     if (!map) return;
     const pick = (e: L.LeafletMouseEvent) => {
-      select("");
       focus(e.latlng);
     };
     map.on("click", pick);
@@ -654,17 +751,94 @@ export default function Local({
       view.setOpacity(opacityByLayer[m] ?? opacity),
     );
   }, [map, data, active, opacity, opacityByLayer]);
-  const place = current ?? {
-    male: row.pop[2025][0],
-    female: row.pop[2025][1],
-    houses: row.houses[2025],
-    name: row.name,
-    total,
-    code,
-    codes: [code],
-    district: "",
-  };
+  const place = current ??
+    parentRow ?? {
+      male: row.pop[year][0],
+      female: row.pop[year][1],
+      houses: row.houses[year],
+      name: row.name,
+      total: population(row, year),
+      code,
+      codes: [code],
+      district: "",
+    };
+  const detail = village ?? place;
+  const areaName = code === "10" ? "แขวง" : "ตำบล";
+  const districtName = code === "10" ? "เขต" : "อำเภอ";
+  const levelName = village
+    ? "หมู่บ้าน / ชุมชน"
+    : current && level === "areas"
+      ? areaName
+      : districtName;
+  function openVillages() {
+    if (current && villages.rows.length)
+      visit({ level: "villages", district, zone: current.code });
+  }
+  function back() {
+    if (village && villagesOpen) visit({ ...view, village: undefined });
+    else if (villagesOpen) visit({ level: "areas", district, zone });
+    else if (current) visit({ level, district });
+    else visit({ level: "districts", zone: district });
+  }
+  function downloadRows() {
+    if (villagesOpen) {
+      tableDownload("geopulse-" + zone + "-villages", [
+        [
+          "code",
+          "name",
+          "tambon_code",
+          "male",
+          "female",
+          "total",
+          "houses",
+          "lat",
+          "lon",
+          "source",
+          "edition",
+        ],
+        ...villages.rows.map((v) => [
+          v.code,
+          v.name,
+          v.code.slice(0, 6),
+          v.male ?? "",
+          v.female ?? "",
+          v.total ?? "",
+          v.houses ?? "",
+          v.point?.lat ?? "",
+          v.point?.lng ?? "",
+          "DOPA GIS-01",
+          villages.year ?? "",
+        ]),
+      ]);
+    } else {
+      const suffix = year === data?.local.year ? "" : "-" + year;
+      tableDownload("geopulse-" + code + "-" + level + suffix, [
+        ["codes", "name", "district", "male", "female", "total", "houses"],
+        ...provinceRows.map((v) => [
+          v.codes.join("|"),
+          v.name,
+          v.district,
+          v.male,
+          v.female,
+          v.total,
+          v.houses,
+        ]),
+      ]);
+    }
+  }
+  const inspector = target && (
+    <Inspector
+      selection={selection}
+      projection={active.includes("projection")}
+      target={target}
+      sites={sites}
+      clear={() => inspect(undefined)}
+      radius={radius}
+      rad={rad}
+    />
+  );
   const imageStats = data?.cover[code];
+  const poverty = row.poverty?.[editions.poverty];
   const selectedSites = sites.filter((s) =>
     (s.name + s.address).includes(query.trim()),
   );
@@ -678,7 +852,7 @@ export default function Local({
         <select
           aria-label="จังหวัดพื้นที่"
           value={code}
-          onChange={(e) => go(e.target.value)}
+          onChange={(e) => changeProvince(e.target.value)}
         >
           {[...rows]
             .sort((a, b) => a.name.localeCompare(b.name, "th"))
@@ -689,15 +863,38 @@ export default function Local({
             ))}
         </select>
         <div className="pills">
-          {(["districts", "areas"] as Level[]).map((v) => (
-            <button
-              key={v}
-              className={v === level ? "on" : ""}
-              onClick={() => choose(v)}
-            >
-              {v === "areas" ? "ตำบล" : "อำเภอ"}
-            </button>
-          ))}
+          <button
+            aria-pressed={level === "districts"}
+            className={level === "districts" ? "on" : ""}
+            onClick={() => visit({ level: "districts", zone: parent })}
+          >
+            {districtName}
+          </button>
+          <button
+            aria-pressed={view.level === "areas"}
+            className={view.level === "areas" ? "on" : ""}
+            onClick={() =>
+              visit(
+                villagesOpen
+                  ? { level: "areas", district, zone }
+                  : {
+                      level: "areas",
+                      district: level === "districts" ? zone : undefined,
+                    },
+              )
+            }
+          >
+            {areaName}
+          </button>
+          <button
+            aria-pressed={villagesOpen}
+            disabled={!villages.rows.length}
+            title={"เลือก" + areaName + "ที่มีรายชื่อหมู่บ้านหรือชุมชน"}
+            className={villagesOpen ? "on" : ""}
+            onClick={openVillages}
+          >
+            หมู่บ้าน
+          </button>
         </div>
         <button
           className="toggleLocal"
@@ -709,8 +906,16 @@ export default function Local({
       </div>
       <div className="localMap" ref={ref} aria-label="แผนที่รายละเอียดพื้นที่" />
       <div className={"localSide " + (lower ? "lowerOpen" : "")} ref={side}>
-        <button className="expandSide" onClick={() => expand(!lower)}>
-          {lower ? "กลับไปแผนที่" : "ข้อมูลและผลวิเคราะห์"} <ChevronRight />
+        <button
+          className="expandSide"
+          aria-expanded={lower}
+          onClick={() => expand(!lower)}
+        >
+          {lower
+            ? "กลับไปแผนที่"
+            : (zone || district ? (detail.name || detail.code) + " · " : "") +
+              "ข้อมูลและผลวิเคราะห์"}{" "}
+          <ChevronRight />
         </button>
         <div className="sections">
           {(
@@ -736,79 +941,144 @@ export default function Local({
         {!data && !error && <p>กำลังโหลดข้อมูล…</p>}
         {data && panel === "area" && (
           <>
-            {target && (
-              <Inspector
-                selection={selection}
-                target={target}
-                sites={sites}
-                clear={() => inspect(undefined)}
-                radius={radius}
-                rad={rad}
-              />
+            {!target?.fromBoundary && inspector}
+            {!villagesOpen && <RegistryControl registry={registry} />}
+            {(current || district) && (
+              <div className="areaPath" role="navigation" aria-label="ลำดับพื้นที่">
+                <button onClick={() => visit({ level: "districts" })}>
+                  {row.name}
+                </button>
+                <ChevronRight />
+                {current && parent && (
+                  <>
+                    <button
+                      onClick={() =>
+                        visit({ level: "areas", district: parent })
+                      }
+                    >
+                      {parentName}
+                    </button>
+                    <ChevronRight />
+                  </>
+                )}
+                {village && (
+                  <>
+                    <button onClick={openVillages}>{place.name}</button>
+                    <ChevronRight />
+                  </>
+                )}
+                <span>{levelName}</span>
+              </div>
             )}
             <div className="zoneHead between">
-              <h2>{place.name}</h2>
-              {current && (
-                <button
-                  title="ยกเลิกพื้นที่"
-                  onClick={() => {
-                    resetSelection();
-                    fit();
-                  }}
-                >
-                  <X />
+              <h2>{detail.name || "ไม่ระบุชื่อ"}</h2>
+              {(current || district) && (
+                <button title="ย้อนกลับหนึ่งระดับ" onClick={back}>
+                  <ArrowLeft />
                 </button>
               )}
             </div>
             <small>
-              {current && level === "areas" ? place.district + " • " : ""}
-              ทะเบียนราษฎร พ.ศ. 2568
+              {village
+                ? "รหัส " + village.code
+                : "ทะเบียนราษฎร พ.ศ. " + (year + 543)}
+              {village ? (
+                <>
+                  {" "}
+                  · <VillageSource year={villages.year} />
+                </>
+              ) : (
+                place.codes.length === 1 && " · " + place.code
+              )}
             </small>
             <div className="big">
-              {num(place.total)} <span>คน</span>
+              {count(detail.total)} <span>คน</span>
             </div>
-            <Metrics row={place} />
+            <Metrics row={detail} />
             {place.codes.length > 1 && (
               <p>รวม {place.codes.length} แขวงตามรูปแปลงเดิม</p>
             )}
             {current && level === "districts" && (
-              <button className="link" onClick={() => choose("areas")}>
-                สำรวจระดับตำบล <ChevronRight />
+              <button
+                className="drill"
+                onClick={() =>
+                  visit({ level: "areas", district: current.code })
+                }
+              >
+                สำรวจระดับ{areaName} <ChevronRight />
               </button>
             )}
+            {current &&
+              view.level === "areas" &&
+              (villages.failed ? (
+                <button className="link drill" onClick={villages.retry}>
+                  โหลดรายชื่อหมู่บ้านไม่ได้ · ลองอีกครั้ง
+                </button>
+              ) : villages.loading ? (
+                <p role="status">กำลังโหลดรายชื่อหมู่บ้าน…</p>
+              ) : villages.rows.length ? (
+                <button className="drill" onClick={openVillages}>
+                  สำรวจระดับหมู่บ้าน <b>{villages.rows.length}</b> <ChevronRight />
+                </button>
+              ) : (
+                <p className="villageNote" role="status">
+                  ไม่มีรายชื่อหมู่บ้านหรือชุมชนสำหรับ{areaName}นี้ในชุดข้อมูล{" "}
+                  <VillageSource year={villages.year} />
+                </p>
+              ))}
+            {village &&
+              (village.point ? (
+                <button className="drill" onClick={() => focus(village.point!)}>
+                  <ScanSearch /> วิเคราะห์รอบจุดนี้ <ChevronRight />
+                </button>
+              ) : (
+                <p className="villageNote">
+                  ไม่มีพิกัดที่ตรวจสอบได้ แผนที่แสดงขอบเขต{areaName}
+                </p>
+              ))}
+            {target?.fromBoundary && inspector}
             <div className="between listTitle">
               <h3>
                 <ChartColumn />
-                {sorted.length} {level === "areas" ? "พื้นที่ตำบล" : "อำเภอ / เขต"}
+                {villagesOpen
+                  ? villages.rows.length + " หมู่บ้าน / ชุมชน"
+                  : (district ? sorted.length + " จาก " : "") +
+                    provinceRows.length +
+                    " " +
+                    (level === "areas" ? "พื้นที่" + areaName : districtName)}
               </h3>
               <button
                 title="ดาวน์โหลดข้อมูลพื้นที่"
-                onClick={() =>
-                  tableDownload("geopulse-" + code + "-" + level, [
-                    [
-                      "codes",
-                      "name",
-                      "district",
-                      "male",
-                      "female",
-                      "total",
-                      "houses",
-                    ],
-                    ...sorted.map((v) => [
-                      v.codes.join("|"),
-                      v.name,
-                      v.district,
-                      v.male,
-                      v.female,
-                      v.total,
-                      v.houses,
-                    ]),
-                  ])
-                }
+                className="downloadAreas"
+                onClick={downloadRows}
               >
                 <Download />
+                {district && !villagesOpen && "ทั้งจังหวัด"}
               </button>
             </div>
+            {district && !villagesOpen && (
+              <button
+                className="link showAll"
+                onClick={() => visit({ level: "areas" })}
+              >
+                ดู{areaName}ทั้งจังหวัด <ChevronRight />
+              </button>
+            )}
+            {villagesOpen && (
+              <p className="villageNote">
+                {!village && (
+                  <>
+                    <VillageSource year={villages.year} />
+                    <br />
+                  </>
+                )}
+                ตัวเลขตามชุดข้อมูล GIS ไม่ระบุวันนับประชากร อาจต่างจากยอดทะเบียน{areaName}
+                <span>
+                  <i /> จุดที่มีพิกัด {villages.rows.filter((v) => v.point).length}{" "}
+                  จาก {villages.rows.length} แห่ง
+                </span>
+              </p>
+            )}
             <div className="pills">
               <button
                 className={!housing ? "on" : ""}
@@ -858,7 +1128,11 @@ export default function Local({
                 value={query}
                 onChange={(e) => search(e.target.value)}
                 placeholder={
-                  panel === "sites" ? "ค้นหาสถานบริการ…" : "ค้นหาชื่อหรือรหัสพื้นที่…"
+                  panel === "sites"
+                    ? "ค้นหาสถานบริการ…"
+                    : villagesOpen
+                      ? "ค้นหาหมู่บ้าน ชุมชน หรือรหัส…"
+                      : "ค้นหาชื่อหรือรหัสพื้นที่…"
                 }
               />
             </label>
@@ -866,20 +1140,30 @@ export default function Local({
               ? shown.map((s) => (
                   <button
                     key={s.code}
-                    className={"localRow " + (s.code === zone ? "chosen" : "")}
-                    onClick={() => {
-                      select(s.code);
-                      inspect(undefined);
-                      expand(false);
-                      side.current?.scrollTo(0, 0);
-                      map?.fitBounds(picked.current[s.code].getBounds(), {
-                        padding: [42, 42],
-                        maxZoom: 15,
-                      });
-                    }}
+                    className={
+                      "localRow " +
+                      (villagesOpen ? "villageRow " : "") +
+                      (s.code === (villagesOpen ? village?.code : zone)
+                        ? "chosen"
+                        : "")
+                    }
+                    onClick={() =>
+                      visit(
+                        villagesOpen
+                          ? { ...view, village: s.code }
+                          : { level, district, zone: s.code },
+                      )
+                    }
                   >
-                    <span>{s.name}</span>
-                    <b>{num(housing ? s.houses : s.total)}</b>
+                    <span>
+                      {s.name || "ไม่ระบุชื่อ"}
+                      {villagesOpen && <small>{s.code}</small>}
+                      {view.level === "areas" &&
+                        !district &&
+                        "district" in s && <small>{s.district}</small>}
+                    </span>
+                    <b>{count(housing ? s.houses : s.total)}</b>
+                    <ChevronRight />
                   </button>
                 ))
               : selectedSites.map((s) => (
@@ -889,7 +1173,6 @@ export default function Local({
                     onClick={() => {
                       const p = L.latLng(s.lat, s.lon);
                       show(true);
-                      select("");
                       map?.setView(p, 15);
                       focus(p, s);
                     }}
@@ -937,15 +1220,11 @@ export default function Local({
               WorldPop 2568 <b>{num(data.grid[code][2025])} คน</b>
             </div>
             <div className="field">
-              ทะเบียน 2568 <b>{num(total)} คน</b>
+              ทะเบียน 2568 <b>{num(population(row, 2025))} คน</b>
             </div>
             <div className="field">
-              สัดส่วนคนจน 2568
-              <b>
-                {row.poverty?.[2025] == null
-                  ? "ไม่มีการเผยแพร่"
-                  : num(row.poverty[2025], 2) + "%"}
-              </b>
+              สัดส่วนคนจน {editions.poverty + 543}
+              <b>{poverty == null ? "ไม่มีการเผยแพร่" : num(poverty, 2) + "%"}</b>
             </div>
             <p>
               WorldPop เป็นแบบจำลอง ผลต่างจากทะเบียนไม่ใช่จำนวนประชากรแฝง
@@ -968,7 +1247,11 @@ export default function Local({
             {group.members
               .filter((c) => c !== code)
               .map((c) => (
-                <button className="localRow" key={c} onClick={() => go(c)}>
+                <button
+                  className="localRow"
+                  key={c}
+                  onClick={() => changeProvince(c)}
+                >
                   {rows.find((r) => r.code === c)?.name}
                   <ChevronRight />
                 </button>
@@ -1087,7 +1370,10 @@ export default function Local({
         <button title="ซูมออก" onClick={() => map?.zoomOut()}>
           <Minus />
         </button>
-        <button title="พอดีจังหวัด" onClick={fit}>
+        <button
+          title={zone || district ? "พอดีพื้นที่ที่เลือก" : "พอดีจังหวัด"}
+          onClick={fit}
+        >
           <LocateFixed />
         </button>
       </div>
@@ -1116,10 +1402,11 @@ export default function Local({
               ))}
           </div>
         )}
-        {active.includes("pop") && (
+        {(active.includes("pop") || active.includes("projection")) && (
           <small>
-            WorldPop • <i className="ramp" /> 0 ถึง 54+ คน/ช่อง •
-            โปร่งใสเมื่อไม่มีค่าหรือศูนย์
+            WorldPop {active.includes("pop") && "2568"}{" "}
+            {active.includes("projection") && layers.projection} •{" "}
+            <i className="ramp" /> 0 ถึง 54+ คน/ช่อง • โปร่งใสเมื่อไม่มีค่าหรือศูนย์
           </small>
         )}
         {selection.length > 0 && (

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T07:03:20Z",
+  "checkedAt": "2026-12-31T07:10:08Z",
   "sources": [
     {
       "id": "areas",
@@ -7,7 +7,7 @@
       "source": "https://raw.githubusercontent.com/GeoThai/boundaries/HEAD/subdistricts.geojson",
       "asOf": "5ca5700",
       "detail": "Current publisher file matches the validated boundary input.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "esa",
@@ -15,13 +15,13 @@
       "source": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?delimiter=/&list-type=2",
       "asOf": "2021",
       "detail": "WorldCover v200. The full build requires 18 matching TIFF hashes and 6,858 decoded native blocks.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "facilities",
       "asOf": "2020-03-14",
       "status": "unavailable",
-      "detail": "Download failed. Previous data retained.",
+      "detail": "Catalogue or data download failed. Retained the previously verified edition.",
       "source": "https://data.go.th/dataset/00170665-bda1-4f4a-ad7c-52dac7abc7a5/resource/2d45b0c6-75e9-4463-888d-ef364ad164fb/download/citizeninfo_health_20200314.csv",
       "lastVerified": "2026-12-31T06:50:58Z"
     },
@@ -31,7 +31,7 @@
       "source": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=ghs-built-s/&delimiter=/",
       "asOf": "2000–2020",
       "detail": "Checked R2023A edition and five COG headers. Local tests reconcile all native grids.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "gpp",
@@ -39,7 +39,7 @@
       "source": "https://www.nesdc.go.th/?p=9454&ddl=107924",
       "detail": "GPP reconciled to GDP.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "health",
@@ -47,13 +47,13 @@
       "source": "https://data.ha.or.th/dataset/5e44de52-ca41-4d1d-bd6a-0a0fd56d7b75/resource/4e20e752-25f8-468c-b155-33be7aecc0d4/download/ha_aod_001-2.csv",
       "detail": "Verified original CSV against SHA-256. Existing hospital joins retained.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "local-dopa",
       "asOf": "2020",
       "status": "unavailable",
-      "detail": "Download failed. Previous data retained.",
+      "detail": "Catalogue or data download failed. Retained the previously verified edition.",
       "source": "https://data.go.th/dataset/c6fb53a5-4d9d-4f21-84a7-9662b25af9c3/resource/dd242d12-5c86-4e9d-895e-374d49f10cca/download/stat_t.txt",
       "lastVerified": "2026-12-31T06:50:58Z"
     },
@@ -63,7 +63,7 @@
       "source": "https://gdcatalog.nha.co.th/dataset/db4adffd-6a0c-401c-b51b-8d77ee9b68ea/resource/b122887e-d632-4c10-8b14-1ab37ba0b62e/download/population_2568.csv",
       "detail": "NHA offices aggregated by district, subdistrict and province.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "modis",
@@ -71,7 +71,7 @@
       "source": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml",
       "asOf": "2026-12-01",
       "detail": "299 same-day tiles, 10 black tiles. Latest advertised date 2026-12-02.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "natural-earth",
@@ -79,7 +79,7 @@
       "source": "https://github.com/nvkelso/natural-earth-vector",
       "asOf": "master",
       "detail": "Verified 252 original night-light and terrain tiles. Rebuilt the national maps and light index.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "nso",
@@ -87,7 +87,7 @@
       "source": "https://raw.githubusercontent.com/thanchanok-tan-in/Thailand_Population_Dashboard/main/data/T%201.5%202024.csv",
       "detail": "NSO Table 1.5 matches all provincial population totals.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "population",
@@ -95,13 +95,13 @@
       "source": "https://raw.githubusercontent.com/somprathanaa-hue/thailand-population-dashboard/main/cleaned_population_dopa_2533_2568.csv",
       "detail": "Annual compilation checked for all 77 provinces.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "population-dopa",
       "asOf": "2020",
       "status": "unavailable",
-      "detail": "Download failed. Previous data retained.",
+      "detail": "Catalogue or data download failed. Retained the previously verified edition.",
       "source": "https://data.go.th/dataset/c6fb53a5-4d9d-4f21-84a7-9662b25af9c3/resource/225ff892-3874-4072-9787-a2c30128e3f7/download/stat_c.txt",
       "lastVerified": "2026-12-31T06:50:58Z"
     },
@@ -111,7 +111,7 @@
       "source": "https://www.nesdc.go.th/?p=74805&ddl=124197",
       "detail": "National rates agree across NESDC tables.",
       "status": "verified",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "provinces",
@@ -119,7 +119,7 @@
       "source": "https://raw.githubusercontent.com/chingchai/OpenGISData-Thailand/HEAD/provinces.geojson",
       "asOf": "fafcea1",
       "detail": "Current publisher file matches the validated boundary input.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "viirs-terrain",
@@ -127,14 +127,15 @@
       "source": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml",
       "asOf": "2012 · 2016",
       "detail": "Verified 252 original night-light and terrain tiles. Rebuilt the national maps and light index.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     },
     {
       "id": "villages",
       "asOf": "2025-06-09",
       "source": "https://data.go.th/dataset/gis-01",
       "status": "unavailable",
-      "detail": "DOPA download failed (CalledProcessError)",
+      "detail": "Edition discovery unavailable. The dated archive still matches its reviewed SHA-256.",
+      "archive": "https://codeload.github.com/ChangSittikon/Villages_Thailand/zip/79929ddf810cfb04d40f78a8cc50e0d2e14564bb",
       "lastVerified": "2026-12-31T06:50:58Z"
     },
     {
@@ -143,7 +144,7 @@
       "source": "https://data.worldpop.org/GIS/Population/Global_2015_2030/",
       "asOf": "2026",
       "detail": "Verified all 16 R2025A grids. Recomputed 2015, 2020 and 2025 provincial statistics. Current layer is a projection.",
-      "lastVerified": "2026-12-31T07:03:20Z"
+      "lastVerified": "2026-12-31T07:10:08Z"
     }
   ],
   "local": [

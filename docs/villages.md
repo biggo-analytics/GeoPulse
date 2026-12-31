@@ -4,6 +4,14 @@ GeoPulse uses the Thai Department of Provincial Administration (DOPA) [GIS-01 da
 
 The June edition includes 80,397 village and urban community records across 878 districts and 7,255 subdistricts. Each record belongs to a mapped subdistrict. Bangkok is outside this dataset. Its province file contains an empty list so the application can distinguish absent coverage from a failed download. Outside Bangkok, Pak Phanang (801201) is the only mapped subdistrict without entries. The separate Mae Mo registration code 520200 has no subdistrict polygon.
 
+## Navigate and share
+
+Select a province in **Local**, select a district by its outline or row, then open the subdistrict list. Choose a subdistrict and open the village list. Select a point or search within the list by code or name. Use the trail to return to a broader level. A point with coordinates supports 250, 500 and 1,000 metre analysis. The CSV includes the full selected subdistrict, including records without coordinates.
+
+The link button beside the heading copies a URL for the selected geography. If clipboard access is disabled, copy the selected text instead. For example, [this link to Saen Suk](https://geopulse.biggo-analytics-tech.workers.dev/#view=local&province=83&level=villages&district=8301&zone=830101&village=83010150) contains the province, district, mapped feature code and DOPA record ID. If the village is retired, the link opens the list for the surviving subdistrict. Invalid feature codes return to the province. Search terms and analysis points stay out of the link.
+
+![Local map showing the selected Saen Suk community, its parent subdistrict and a land cover overlay](villages.png)
+
 ## File layout
 
 The [index](../public/data/villages/index.json) contains the source link, latest resource date, source SHA-256, coverage counts and row count by province. Each file under `public/data/villages/<province>.json` contains the two-digit province code, the year its source file was modified, and an array of rows. For example, Phuket's first record is
@@ -41,6 +49,6 @@ python -m unittest discover -s tests -p 'test_villages.py'
 node --test tests/villages.test.ts
 ```
 
-The importer queries the [government catalogue API](https://data.go.th/api/3/action/package_show?id=705402d4-2715-4ece-9166-22b54c6c3476) each time and checks the publisher, resource IDs, file sizes and modification dates. For the reviewed June edition it downloads the 76 original JSON files together from a [pinned mirror](https://github.com/ChangSittikon/Villages_Thailand/tree/79929ddf810cfb04d40f78a8cc50e0d2e14564bb). It checks every file size against the catalogue and verifies the SHA-256 of the unmodified bytes concatenated in ascending province-code order. The mirror's separate Bangkok supplement lacks DOPA codes and is excluded.
+The importer queries the [government catalogue API](https://data.go.th/api/3/action/package_show?id=705402d4-2715-4ece-9166-22b54c6c3476) each time, falls back to the DOPA agency catalogue on network failure, and checks the publisher, resource IDs, file sizes and modification dates. For the reviewed June edition it downloads the 76 original JSON files together from a [pinned mirror](https://github.com/ChangSittikon/Villages_Thailand/tree/79929ddf810cfb04d40f78a8cc50e0d2e14564bb). It checks every file size against the catalogue and verifies the SHA-256 of the unmodified bytes concatenated in ascending province-code order. The mirror's separate Bangkok supplement lacks DOPA codes and is excluded.
 
 If the mirror is unreachable or the catalogue announces a different edition, the importer requests the provincial files directly from DOPA. It validates every code against its parents and the local map, checks coverage, and builds the entire release before writing files. It refuses older releases. The report distinguishes `updated`, `verified`, `unavailable` and `review`. Failed downloads and validation leave the installed files in place. A strict `--check` exits unsuccessfully on either failure or a source difference.

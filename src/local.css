@@ -163,6 +163,8 @@
 }
 .local .zoneHead {
   margin-bottom: 5px;
+  position: relative;
+  gap: 6px;
 }
 .registryYear {
   display: flex;
@@ -465,7 +467,7 @@
   .local {
     --rail: 0px;
     --bar: 65px;
-    --drawer: min(61dvh, calc(100% - var(--bar)));
+    --drawer: min(61dvh, calc(100% - var(--bar) - 140px));
   }
   .localBar {
     width: 100%;
@@ -639,4 +641,47 @@
   align-items: center;
   margin: 8px 0;
   min-height: 34px;
+}
+.zoneHead .shareArea {
+  margin-left: auto;
+  color: var(--teal);
+}
+.zoneHead button:hover {
+  background: #2b4666;
+}
+.zoneHead .shareArea + input,
+.zoneHead .shareArea + [role="status"] {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 2px);
+  padding: 7px 10px;
+  background: #16344a;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.zoneHead .shareArea + input {
+  width: 100%;
+}
+@media (min-width: 560px) and (max-width: 800px) and (max-height: 490px) {
+  .local {
+    --side-width: min(48vw, 320px);
+  }
+  .localSide.lowerOpen {
+    width: var(--side-width);
+    top: var(--bar);
+    height: auto;
+    border-radius: 0;
+    padding-inline: 10px;
+  }
+  .lowerOpen .expandSide {
+    height: 36px;
+  }
+  .local:has(.lowerOpen) .localMap {
+    left: var(--side-width);
+    bottom: 0;
+  }
+  .local:has(.lowerOpen) .localTools {
+    bottom: 10px;
+  }
 }

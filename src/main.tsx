@@ -1,3 +1,4 @@
+import { readArea, writeArea } from "./localRoute.ts";
 import { lazy, Suspense } from "react";
 
 import { Catalog } from "./Catalog.tsx";
@@ -389,10 +390,12 @@ function App({
       mode,
       metric,
       code,
+      area: readArea(state, code),
       year: period(metric).includes(year) ? year : latest(metric),
       params,
     };
   });
+  const [area, setArea] = useState(view.area);
   const [local, explore] = useState(
     () => new URLSearchParams(location.hash.slice(1)).get("view") === "local",
   );
@@ -452,7 +455,7 @@ function App({
       layer: metric,
       year: String(year),
     });
-    if (local) paramsURL.set("view", "local");
+    if (local) writeArea(paramsURL, area);
     if (selected) paramsURL.set("province", selected);
     if (metric === "policy")
       for (const [name, v] of Object.entries(params))
@@ -473,7 +476,7 @@ function App({
       120,
     );
     return () => clearTimeout(timer);
-  }, [mode, metric, year, selected, params, local]);
+  }, [mode, metric, year, selected, params, local, area]);
   const country = useMemo(
     () => combine(rows, nationalPoverty),
     [rows, nationalPoverty],
@@ -500,6 +503,7 @@ function App({
   }
   function change(m: Metric, next: Mode) {
     explore(false);
+    setArea({ level: "districts" });
     tab(next);
     layer(m);
     setYear(
@@ -619,8 +623,11 @@ function App({
             rows={rows}
             code={selected || "10"}
             go={set}
+            view={area}
+            setView={setArea}
             exit={() => {
               explore(false);
+              setArea({ level: "districts" });
               select("");
             }}
             downloads={() => show("แหล่งข้อมูล")}

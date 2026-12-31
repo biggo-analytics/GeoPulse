@@ -24,13 +24,13 @@ GitHub Actions checks 18 data sources daily at 03:17 Thailand time. Compatible r
 
 ![District map with satellite land cover and service points](docs/local.png)
 
-Open [Phuket](https://geopulse.biggo-analytics-tech.workers.dev/#view=local&province=83), select Mueang Phuket, open the subdistricts and choose Talat Yai. Open the village list to inspect Saen Suk community by name, code or map pin. Export the scoped CSV. Bangkok stops at khwaeng level.
+Open [Phuket](https://geopulse.biggo-analytics-tech.workers.dev/#view=local&province=83), select Mueang Phuket, open the subdistricts and choose Talat Yai. Open the village list to inspect [Saen Suk community](https://geopulse.biggo-analytics-tech.workers.dev/#view=local&province=83&level=villages&district=8301&zone=830101&village=83010150) by name, code or map pin. Use the link button beside the selected name to share that area. Export the scoped CSV. Bangkok stops at khwaeng level.
 
 In **Local**, choose two or more years under GHSL to compare the estimated footprint of buildings across time. The five layers cover 2000–2020 at approximately 90 m. Click a point to compare each year's cell, the total within the selected radius and the change between the first and last selected years. For example, within 500 m of Vachira Phuket Hospital the estimate increased from 137,876 m² in 2000 to 157,861 m² in 2020.
 
 Zoom to level 13 for native ESA WorldCover cells. Area queries use native cells even at lower zoom. The AI analysis tab compares province profiles from deterministic k-means. To compare satellite imagery with service points, enable the desired layers in order. The last enabled raster appears on top. The database icon opens the searchable catalogue with GeoJSON, JSON, imagery and direct GeoTIFF downloads.
 
-A URL fragment records the selected province, national layer, year, Local view and policy inputs. The local camera, layer stack and point selection are transient. The application keeps questions in memory.
+A URL fragment records the selected province, national layer, year, Local administrative level, selected village and policy inputs. The local camera, layer stack and point selection are transient. The application keeps questions in memory.
 
 ## Run the full application
 

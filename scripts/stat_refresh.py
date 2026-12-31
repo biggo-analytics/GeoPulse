@@ -243,10 +243,12 @@ def province_codes():
     return {f["properties"]["name"]: f["properties"]["code"] for f in read("thailand")["features"]}
 
 
-def clinical(codes):
+def clinical(codes, inputs=None):
     """An exact-name match needs the original DGA rows, including repeated names."""
-    registry_date, ha_url, ha = sources.health_source("health")
-    location_date, dga_url, dga = sources.health_source("facilities")
+    if inputs is None:
+        inputs = {key: sources.health_source(key) for key in ("health", "facilities")}
+    registry_date, ha_url, ha = inputs["health"]
+    location_date, dga_url, dga = inputs["facilities"]
     features = read("thailand")["features"]
     registry = facilities.hospital_registry(codes, ha)
     locations, excluded = facilities.split_locations(features, dga)
@@ -308,6 +310,30 @@ def process(keys, task, previous):
                  source=sources.CATALOGS[k]) for k in keys]
 
 
+def clinical_reports(codes, previous):
+    """A missing peer blocks new joins, but not verification of an unchanged file."""
+    expected = {"health": health.REGISTRY[1], "facilities": health.LOCATIONS[1]}
+    inputs, failures = {}, {}
+    for key in expected:
+        try:
+            inputs[key] = sources.health_source(key, with_digest=True)
+        except Exception as exc:
+            failures[key] = exc
+    if not failures:
+        tables = {key: values[:3] for key, values in inputs.items()}
+        return process(expected, lambda: clinical(codes, tables), previous)
+
+    def single(key):
+        if key in failures:
+            raise failures[key]
+        edition, url, _, digest = inputs[key]
+        if edition != BASELINE[key] or digest != expected[key]:
+            raise Review("New health data requires both source tables to rebuild matches.")
+        return {key: (edition, url, "Verified original CSV against SHA-256. Existing hospital joins retained.", {})}
+
+    return [process([key], lambda: single(key), previous)[0] for key in expected]
+
+
 def refresh():
     previous = BASELINE.copy()
     if (DATA / "refresh.json").is_file():
@@ -328,7 +354,7 @@ def refresh():
     report = []
     for key, job in jobs.items():
         report.extend(process([key], lambda: {key: job()}, previous))
-    report.extend(process(["health", "facilities"], lambda: clinical(codes), previous))
+    report.extend(clinical_reports(codes, previous))
     return report
 
 

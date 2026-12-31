@@ -220,3 +220,92 @@ test.describe("mobile drilldown", () => {
     );
   });
 });
+
+test("a copied link reopens the same village, even after a phone rotation", async ({
+  page,
+  context,
+}) => {
+  const { id, name } = await villages("830101");
+  const route =
+    "/#view=local&province=83&level=villages&district=8301&zone=830101&village=" +
+    id;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(route);
+  const side = page.locator(".localSide");
+  await expect(side.getByRole("heading", { name, exact: true })).toBeVisible();
+  await side.getByTitle("คัดลอกลิงก์พื้นที่").click();
+  await expect(side.getByText("คัดลอกแล้ว")).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(link).hash).toContain("village=" + id);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("about:blank");
+  await page.goto(link);
+  for (const [width, height] of [
+    [320, 568],
+    [667, 375],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(
+      side.getByRole("heading", { name, exact: true }),
+    ).toBeInViewport();
+    await expect(page.locator(".villagePin.selected")).toBeInViewport();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const map = document
+            .querySelector(".localMap")!
+            .getBoundingClientRect();
+          const tools = document
+            .querySelector(".localTools")!
+            .getBoundingClientRect();
+          const label = document
+            .querySelector(".leaflet-tooltip")
+            ?.getBoundingClientRect();
+          return (
+            map.height >= 134 &&
+            tools.top >= map.top &&
+            !!label &&
+            label.top >= map.top
+          );
+        }),
+      )
+      .toBe(true);
+  }
+  await side.getByTitle("ย้อนกลับหนึ่งระดับ").click();
+  await expect(page).not.toHaveURL(/village=/);
+  await page.reload();
+  await expect(side.getByRole("heading", { name: "ตลาดใหญ่" })).toBeVisible();
+  await expect(page.locator(".villagePin.selected")).toHaveCount(0);
+});
+
+test("unknown subdistrict links fall back to a usable province", async ({
+  page,
+}) => {
+  await page.goto(
+    "/#view=local&province=83&level=villages&zone=839999&village=83999901",
+  );
+  await expect(page.locator(".localSide .localRow")).toHaveCount(3);
+  await expect(page).not.toHaveURL(/839999/);
+  await expect(page.locator(".villagePin")).toHaveCount(0);
+});
+
+test("a tambon link works when the browser blocks clipboard access", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.goto(
+    "/#view=local&province=83&level=areas&district=8301&zone=830101",
+  );
+  const side = page.locator(".localSide");
+  await expect(side.getByRole("heading", { name: "ตลาดใหญ่" })).toBeVisible();
+  await side.getByTitle("คัดลอกลิงก์พื้นที่").click();
+  const input = side.getByRole("textbox", { name: "ลิงก์พื้นที่" });
+  await expect(input).toHaveValue(/level=areas&district=8301&zone=830101$/);
+  await expect(input).toBeFocused();
+  await page.getByRole("combobox", { name: "จังหวัดพื้นที่" }).selectOption("10");
+  await expect(page).toHaveURL(/province=10/);
+  await expect(page).not.toHaveURL(/zone=830101/);
+  await expect(input).toHaveCount(0);
+});

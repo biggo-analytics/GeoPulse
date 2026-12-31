@@ -31,7 +31,12 @@ def compact(data):
 
 
 def catalogue(local):
-    dataset = json.loads(fetch(CATALOGUE))["result"]
+    try:
+        metadata = fetch(CATALOGUE)
+    except NETWORK_ERRORS:
+        # GIS-01 is also listed by the agency that hosts the provincial files.
+        metadata = fetch(f"https://catalog.dopa.go.th/api/3/action/package_show?id={DATASET}")
+    dataset = json.loads(metadata)["result"]
     if dataset["id"] != DATASET or dataset["organization"]["name"] != "dopa":
         raise ValueError("DOPA catalogue identity changed")
     provinces = {name.removeprefix("จังหวัด"): code

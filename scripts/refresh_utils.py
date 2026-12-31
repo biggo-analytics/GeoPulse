@@ -1,9 +1,11 @@
 """Shared HTTPS and JSON utilities for the data refresh job."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.parse import urlsplit
 
 PROJECT = Path(__file__).resolve().parents[1]
 DATA = PROJECT / "public/data"
@@ -16,9 +18,20 @@ def fetch(url, *, limit=40_000_000, timeout=60, output=None):
             "--max-redirs", "4", "--retry", "2", "--retry-delay", "2",
             "--connect-timeout", "12", "--max-time", str(timeout), "--max-filesize", str(limit),
             "--user-agent", "GeoPulse/1.0 (+https://github.com/biggo-analytics/GeoPulse)"]
+    if urlsplit(url).hostname in {"data.go.th", "catalog.dopa.go.th"}:
+        args += ["--http1.1"]
+        if "/api/3/action/" in url:
+            args += ["--header", "Accept: application/json"]
     if output is not None:
         args += ["--output", str(output)]
-    return subprocess.run([*args, url], capture_output=True, check=True, timeout=timeout*3+15).stdout
+    try:
+        return subprocess.run([*args, url], capture_output=True, check=True, timeout=timeout*3+15).stdout
+    except subprocess.CalledProcessError as exc:
+        # Log only the public host and numeric failure codes, never response bodies.
+        status = re.search(rb"returned error: (\d{3})", exc.stderr or b"")
+        print("Source request failed", urlsplit(url).hostname, "curl", exc.returncode,
+              "HTTP " + status[1].decode() if status else "", flush=True)
+        raise
 
 
 def download_checked(record, directory):

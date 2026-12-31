@@ -1,5 +1,6 @@
 """Discover published statistical releases. Only follow recognized HTTPS resources."""
 import csv
+import hashlib
 import io
 import json
 import re
@@ -72,7 +73,7 @@ def housing():
     return releases
 
 
-def health_source(key):
+def health_source(key, *, with_digest=False):
     if key == "health":
         resources = ckan(key, r"/ha_aod_001[\w.-]*\.csv$")
 
@@ -96,7 +97,8 @@ def health_source(key):
         if key != "health":
             raise
         rows = list(csv.DictReader(text(body, "cp874")))
-    return as_of.isoformat(), url, rows
+    result = as_of.isoformat(), url, rows
+    return (*result, hashlib.sha256(body).hexdigest()) if with_digest else result
 
 
 class ExcelLinks(HTMLParser):

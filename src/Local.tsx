@@ -1,8 +1,11 @@
+import { areaLink, type LocalView as View } from "./localRoute.ts";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
   ArrowLeft,
+  Check,
+  Link2,
   Layers,
   Leaf,
   Download,
@@ -43,10 +46,6 @@ import {
 import "./local.css";
 
 type Level = "districts" | "areas";
-type View =
-  | { level: "districts"; zone?: string }
-  | { level: "areas"; district?: string; zone?: string }
-  | { level: "villages"; district?: string; zone: string; village?: string };
 type Site = {
   name: string;
   id: string;
@@ -391,22 +390,64 @@ function Inspector({
     </div>
   );
 }
+function ShareArea({ url }: { url: string }) {
+  const [result, setResult] = useState<"ready" | "copied" | "manual">("ready");
+  useEffect(() => {
+    if (result !== "copied") return;
+    const timer = setTimeout(() => setResult("ready"), 2200);
+    return () => clearTimeout(timer);
+  }, [result]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      setResult("manual");
+    }
+  }
+  return (
+    <>
+      <button
+        title="คัดลอกลิงก์พื้นที่"
+        aria-label="คัดลอกลิงก์พื้นที่"
+        className="shareArea"
+        onClick={copy}
+      >
+        {result === "copied" ? <Check /> : <Link2 />}
+      </button>
+      {result === "copied" && <span role="status">คัดลอกแล้ว</span>}
+      {result === "manual" && (
+        <input
+          readOnly
+          aria-label="ลิงก์พื้นที่"
+          value={url}
+          onFocus={(e) => e.currentTarget.select()}
+          autoFocus
+        />
+      )}
+    </>
+  );
+}
+
 export default function Local({
   rows,
   code,
   go,
+  view,
+  setView,
   exit,
   downloads,
 }: {
   rows: Row[];
   code: string;
   go: (code: string) => void;
+  view: View;
+  setView: (view: View) => void;
   exit: () => void;
   downloads: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [map, ready] = useState<L.Map>();
-  const [view, setView] = useState<View>({ level: "districts" });
   const { zone } = view;
   const villagesOpen = view.level === "villages";
   const level = villagesOpen ? "areas" : view.level;
@@ -436,7 +477,7 @@ export default function Local({
   const [error, warn] = useState("");
   const [retry, reload] = useState(0);
   const [fold, collapse] = useState(window.innerWidth < 980);
-  const [lower, expand] = useState(false);
+  const [lower, expand] = useState(!!zone || !!district);
   const [housing, houses] = useState(false);
   const row = rows.find((r) => r.code === code)!;
   const registry = useRegistry(data?.local, row);
@@ -556,6 +597,33 @@ export default function Local({
   const village = villagesOpen
     ? villages.rows.find((v) => v.code === view.village)
     : undefined;
+  useEffect(() => {
+    if (!data || !local) return;
+    // Links can outlive a change in administrative boundaries or GIS coverage.
+    if ((zone && !current) || (district && !sorted.length)) {
+      setView({ level: "districts" });
+    } else if (
+      view.level === "villages" &&
+      (!villages.loading || villages.failed)
+    ) {
+      if (!villages.rows.length) setView({ level: "areas", district, zone });
+      else if (view.village && !village)
+        setView({ ...view, village: undefined });
+    }
+  }, [
+    data,
+    local,
+    view,
+    zone,
+    current,
+    district,
+    sorted,
+    villages.loading,
+    villages.failed,
+    villages.rows,
+    village,
+    setView,
+  ]);
   useVillageMarkers(
     map,
     villagesOpen ? villages.rows : undefined,
@@ -596,6 +664,7 @@ export default function Local({
     if (!map || !shapes.current) return;
     map.invalidateSize();
     const shape = zone ? picked.current[zone] : shapes.current;
+    if (!shape || !shape.getBounds().isValid()) return;
     const bounds = L.latLngBounds([]).extend(shape.getBounds());
     if (villagesOpen) {
       for (const v of villages.rows) if (v.point) bounds.extend(v.point);
@@ -648,7 +717,7 @@ export default function Local({
   }, [map, data, sorted]);
   useEffect(() => {
     if (!target || target.fromBoundary) fit();
-  }, [map, data, view, lower]);
+  }, [map, data, view, lower, villages.loading, village]);
   useEffect(() => {
     sorted.forEach((r, i) =>
       picked.current[r.code]?.setStyle({
@@ -765,6 +834,7 @@ export default function Local({
   const detail = village ?? place;
   const areaName = code === "10" ? "แขวง" : "ตำบล";
   const districtName = code === "10" ? "เขต" : "อำเภอ";
+  const shareURL = areaLink(code, view);
   const levelName = village
     ? "หมู่บ้าน / ชุมชน"
     : current && level === "areas"
@@ -973,9 +1043,12 @@ export default function Local({
             <div className="zoneHead between">
               <h2>{detail.name || "ไม่ระบุชื่อ"}</h2>
               {(current || district) && (
-                <button title="ย้อนกลับหนึ่งระดับ" onClick={back}>
-                  <ArrowLeft />
-                </button>
+                <>
+                  <ShareArea key={shareURL} url={shareURL} />
+                  <button title="ย้อนกลับหนึ่งระดับ" onClick={back}>
+                    <ArrowLeft />
+                  </button>
+                </>
               )}
             </div>
             <small>

@@ -94,6 +94,19 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual((date, url), ("2025-01-01", rows[1]["url"]))
         self.assertEqual(result[0]["ชื่อ"], "หน่วยงาน")
 
+    def test_health_verifies_an_unchanged_peer_without_publishing_partial_joins(self):
+        for key, peer, reference in [("health", "facilities", stats.health.REGISTRY),
+                                     ("facilities", "health", stats.health.LOCATIONS)]:
+            for digest, expected in [(reference[1], "verified"), ("different", "review")]:
+                def get(name, **kwargs):
+                    if name == peer:
+                        raise TimeoutError("unavailable")
+                    return stats.BASELINE[name], reference[0], [], digest
+                with patch.object(sources, "health_source", side_effect=get):
+                    reports = stats.clinical_reports(self.codes, stats.BASELINE)
+                self.assertEqual({r["id"]: r["status"] for r in reports}, {key: expected, peer: "unavailable"})
+                self.assertFalse((self.data / "hospitals.json").exists())
+
     def test_future_health_release_has_dated_paths_and_keeps_original_sites(self):
         dates = {"health": "2024-12-05", "facilities": "2023-03-14"}
         locations = {code: [{"id": code}] for code in self.codes.values()}

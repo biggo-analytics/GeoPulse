@@ -18,6 +18,8 @@ The in-app data catalogue and [public report](https://geopulse.biggo-analytics-t
 | unavailable | A download or processing step failed. GeoPulse kept the prior release and verification date. |
 | review | An unexpected edition, schema, coverage change or inconsistent figure needs investigation. The earlier release stays visible. |
 
+When a catalogue is unavailable, the job also attempts the published historical file for that edition. A matching SHA-256 adds an `archive` URL to the report. An archive match does not establish that the publisher has no newer release. The live check remains `unavailable` and its last successful verification date is preserved.
+
 The job rejects a missing or duplicate source report, a complete outage, a failed build or any failing test. Partial upstream failures generate warnings, allowing independent validated updates to ship. Recheck a temporary outage by running the workflow again. For a changed schema, compare the publisher's methodology, units, grid alignment, code crosswalks and overlap years. Update the importer and fixtures together before accepting the change.
 
 ## What gets refreshed

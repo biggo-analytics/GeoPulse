@@ -8,6 +8,7 @@ export type Report = {
     asOf: string;
     status: "verified" | "updated" | "unavailable" | "review";
     lastVerified: string | null;
+    archive?: string;
   }[];
   local: string[];
   releases: string[];
@@ -72,6 +73,7 @@ export function Freshness({ report }: { report: Report }) {
             {names[s.id] ?? s.id}
             <small>
               {s.asOf}
+              {s.archive && " · ไฟล์เดิมตรงกับต้นฉบับ"}
               {s.lastVerified !== report.checkedAt && s.lastVerified
                 ? " · ตรวจผ่าน " + stamp(s.lastVerified)
                 : ""}

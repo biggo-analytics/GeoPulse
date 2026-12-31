@@ -12,6 +12,12 @@ The link button beside the heading copies a URL for the selected geography. If c
 
 ![Local map showing the selected Saen Suk community, its parent subdistrict and a land cover overlay](villages.png)
 
+## Excel download
+
+The [national workbook](https://geopulse.biggo-analytics-tech.workers.dev/data/villages.xlsx) contains a guide, a province summary and four filterable regional sheets. Click the village ID to open the corresponding record in Local. Leading zeros are preserved. Missing or suppressed values are blank. DOPA counts have no reported observation year.
+
+The [workbook generator](../scripts/village_workbook.py) runs before the website build on each full refresh. It checks the ZIP archive, link destinations and all rows against the JSON shards before replacing the previous workbook. After installing the [refresh dependencies](../scripts/requirements.txt), run `python3 scripts/village_workbook.py --output public/data/villages.xlsx` to reproduce it.
+
 ## File layout
 
 The [index](../public/data/villages/index.json) contains the source link, latest resource date, source SHA-256, coverage counts and row count by province. Each file under `public/data/villages/<province>.json` contains the two-digit province code, the year its source file was modified, and an array of rows. For example, Phuket's first record is

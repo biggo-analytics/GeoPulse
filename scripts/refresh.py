@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+from archive_checks import audit
 from refresh_utils import DATA, PROJECT, write_json
 
 STATUS = {"updated", "verified", "unavailable", "review"}
@@ -53,6 +54,7 @@ def reconcile(rows, previous, checked):
 def report(rows):
     path = DATA / "refresh.json"
     previous = load(path) if path.exists() else {}
+    audit(rows)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     sources = reconcile(rows, previous, now)
     local = [p.stem for p in sorted(DATA.glob("local-population-*.json"))
@@ -96,6 +98,7 @@ def main():
             imagery.extend(["--cache", args.cache.resolve()])
         with ThreadPoolExecutor(3) as pool:
             reports = list(pool.map(collect, [["stat_refresh"], ["villages"], imagery]))
+    run(sys.executable, "scripts/village_workbook.py", "--output", DATA / "villages.xlsx")
     run("node", "scripts/editions.mjs")
     run("npm", "run", "build")
     archive = args.cache.resolve()/"WorldCover" if args.cache else None

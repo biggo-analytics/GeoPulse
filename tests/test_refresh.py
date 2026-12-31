@@ -1,4 +1,5 @@
 import datetime as dt
+from unittest.mock import patch
 import json
 import sys
 import tempfile
@@ -7,10 +8,30 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import refresh
+import archive_checks
 import truecolor
 
 
 class RefreshTests(unittest.TestCase):
+    def test_archive_cannot_override_catalogue_outage_or_advance_timestamp(self):
+        row = dict(id="villages", status="unavailable", asOf="2025-06-09")
+        with (patch.object(archive_checks, "fetch", return_value=b"local fixture"),
+              patch.object(archive_checks, "village_digest", return_value=archive_checks.villages.CONTENT_PIN)):
+            archive_checks.audit([row])
+        self.assertIn("archive", row)
+        self.assertEqual(row["status"], "unavailable")
+        self.assertNotIn("lastVerified", row)
+
+    def test_archive_revisions_require_review_and_never_replace_newer_data(self):
+        row = dict(id="population-dopa", status="unavailable", asOf="2021")
+        with patch.object(archive_checks, "fetch", return_value=b"changed") as get:
+            archive_checks.audit([row])
+            get.assert_not_called()
+            row.update(asOf="2020")
+            archive_checks.audit([row])
+            self.assertEqual(row["status"], "review")
+            self.assertNotIn("archive", row)
+
     def reports(self):
         return [dict(id=key, source="https://example.org/test", status="verified",
                      asOf="2025", detail="Valid source") for key in sorted(refresh.REQUIRED)]

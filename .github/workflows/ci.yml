@@ -123,7 +123,7 @@ jobs:
             git diff --cached --name-only -z | python3 -c '
           import re, sys
           for path in sys.stdin.buffer.read().split(b"\0"):
-              if path and not re.fullmatch(rb"public/data/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:json|csv|png|webp|jpg|bin)", path):
+              if path and path != b"public/data/villages.xlsx" and not re.fullmatch(rb"public/data/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:json|csv|png|webp|jpg|bin)", path):
                   sys.exit("Unsafe data path")'
             git diff --cached --raw | awk '$2 != "100644" {exit 1}'
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refresh verified GeoPulse datasets (run $GITHUB_RUN_ID)"
@@ -197,14 +197,5 @@ jobs:
         run: |
           base=$(grep -Eo 'https://geopulse\.[A-Za-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/geopulse-deploy.log" | tail -1)
           test -n "$base"
-          for resource in index.html 'api/v1/population?province=10' data/grids/native/N12E099-0-0-0.bin data/grids/projection/index.json data/refresh.json data/villages/83.json data/overlays/500.csv; do
-            path=$resource
-            if [[ "$path" == "index.html" ]]; then path=""; fi
-            curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 "$base/$path" -o "$RUNNER_TEMP/response"
-            case "$resource" in
-              index.html) cmp "$RUNNER_TEMP/response" dist/index.html ;;
-              api*) jq -e '.["10"]["2025"] == [2526272,2896296]' "$RUNNER_TEMP/response" ;;
-              *) cmp "$RUNNER_TEMP/response" "dist/$resource" ;;
-            esac
-          done
+          bash scripts/smoke.sh "$base"
           echo "Verified $base, dated source report, registration API, village data, overlays and native imagery." >> "$GITHUB_STEP_SUMMARY"
